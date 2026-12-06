@@ -1,0 +1,56 @@
+import { useStore } from '../store/store';
+import type { Screen } from '../store/types';
+
+const NAV: { screen: Screen; label: string; icon: string }[] = [
+  { screen: 'brand', label: 'Brand & Identity', icon: 'M9.53 16.122a3 3 0 0 0-5.78 1.128 2.25 2.25 0 0 1-2.4 2.245 4.5 4.5 0 0 0 8.4-2.245c0-.399-.078-.78-.22-1.128Zm0 0a15.998 15.998 0 0 0 3.388-1.62m-5.043-.025a15.994 15.994 0 0 1 1.622-3.395m3.42 3.42a15.995 15.995 0 0 0 4.764-4.648l3.876-5.814a1.151 1.151 0 0 0-1.597-1.597L14.146 6.32a15.996 15.996 0 0 0-4.649 4.763m3.42 3.42a6.776 6.776 0 0 0-3.42-3.42' },
+  { screen: 'team', label: 'Team', icon: 'M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z' },
+  { screen: 'templates', label: 'Templates', icon: 'M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z' },
+  { screen: 'guardrails', label: 'Guardrails', icon: 'M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z' },
+  { screen: 'integrations', label: 'Integrations', icon: 'M13.19 8.688a4.5 4.5 0 0 1 1.242 7.244l-4.5 4.5a4.5 4.5 0 0 1-6.364-6.364l1.757-1.757m9.86-2.54a4.5 4.5 0 0 0-1.242-7.244l4.5-4.5a4.5 4.5 0 1 1 6.364 6.364l-1.757 1.757' },
+  { screen: 'export', label: 'Export Bundle', icon: 'M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3' },
+];
+
+export function Sidebar() {
+  const { currentScreen, setScreen, brand } = useStore();
+
+  return (
+    <aside className="w-64 min-h-screen bg-navy-700 text-white flex flex-col">
+      <div className="p-6 flex items-center gap-3">
+        <div
+          className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-lg"
+          style={{ background: brand.brandColor || '#1F3864' }}
+        >
+          {brand.short ? brand.short[0].toUpperCase() : 'A'}
+        </div>
+        <div>
+          <div className="font-semibold text-sm leading-tight">{brand.short || 'Atlas'} Admin</div>
+          <div className="text-xs text-navy-200">{brand.company || 'Configure your plugin'}</div>
+        </div>
+      </div>
+
+      <nav className="flex-1 px-3 space-y-1">
+        {NAV.map(({ screen, label, icon }) => (
+          <button
+            key={screen}
+            onClick={() => setScreen(screen)}
+            className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+              currentScreen === screen
+                ? 'bg-white/15 text-white'
+                : 'text-navy-200 hover:bg-white/10 hover:text-white'
+            }`}
+          >
+            <svg className="w-5 h-5 flex-shrink-0" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" d={icon} />
+            </svg>
+            {label}
+          </button>
+        ))}
+      </nav>
+
+      <div className="p-4 mx-3 mb-4 bg-white/10 rounded-lg">
+        <div className="text-xs text-navy-200">Bundle version</div>
+        <div className="text-sm font-semibold">{useStore.getState().bundleVersion}</div>
+      </div>
+    </aside>
+  );
+}
