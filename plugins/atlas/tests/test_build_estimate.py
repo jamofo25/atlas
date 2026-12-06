@@ -68,21 +68,21 @@ class Build(BuildBase):
         self.ok(sample())
         wb = self.wb()
         f, t, i = wb["Functional"], wb["Technical NetSuite"], wb["Integration"]
-        self.assertEqual([f.cell(r, 1).value for r in (2, 3, 4)], ["MRD.001", "MRD.002", "Total"])
+        self.assertEqual([f.cell(r, 1).value for r in (2, 3, 4)], ["ZY.001", "ZY.002", "Total"])
         self.assertEqual([f.cell(r, 2).value for r in (2, 3)], ["Func task 1", "Func task 2"])
         self.assertEqual([f.cell(2, c).value for c in range(3, 9)], [1, 2, 0.5, 0, 0.5, 1])
         self.assertEqual(f["D3"].value, 3)
         self.assertEqual(f["I2"].value, "=SUM(C2:H2)")
         self.assertEqual([f.cell(4, c).value for c in range(3, 10)],
                          ["=SUM(%s2:%s3)" % (L, L) for L in "CDEFGHI"])
-        self.assertEqual([t.cell(r, 1).value for r in (2, 3, 4, 5)], ["MRD.001", "MRD.002", "MRD.003", "Total"])
+        self.assertEqual([t.cell(r, 1).value for r in (2, 3, 4, 5)], ["ZY.001", "ZY.002", "ZY.003", "Total"])
         self.assertEqual([t.cell(r, 3).value for r in (2, 3, 4)], ["Client", "Map/Reduce", "Suitelet"])
         self.assertEqual(t["E4"].value, 4.5)
         self.assertEqual(t["J3"].value, "=SUM(D3:I3)")
         self.assertEqual([t.cell(5, c).value for c in range(4, 11)],
                          ["=SUM(%s2:%s4)" % (L, L) for L in "DEFGHIJ"])
         # empty tab: one "None" row of zeros, then Total
-        self.assertEqual((i["A2"].value, i["B2"].value), ("MRD.001", "None"))
+        self.assertEqual((i["A2"].value, i["B2"].value), ("ZY.001", "None"))
         self.assertEqual([i.cell(2, c).value for c in range(9, 15)], [0] * 6)
         self.assertEqual(i["A3"].value, "Total")
         self.assertEqual(i["I3"].value, "=SUM(I2:I2)")
@@ -155,7 +155,7 @@ class Build(BuildBase):
     def test_more_rows_than_template(self):
         s = self.ok(sample(functional=[func_row(n) for n in range(1, 13)]))
         f = self.wb()["Functional"]
-        self.assertEqual(f["A13"].value, "MRD.012")
+        self.assertEqual(f["A13"].value, "ZY.012")
         self.assertEqual(f["A14"].value, "Total")
         self.assertEqual(f["C14"].value, "=SUM(C2:C13)")
         self.assertIsNone(f["A15"].value)
@@ -184,7 +184,7 @@ class Build(BuildBase):
         s = self.ok(sample(integration=[row]))
         i = self.wb()["Integration"]
         self.assertEqual([i.cell(2, c).value for c in range(1, 9)],
-                         ["MRD.001", "Orders to NS", "REST API", "Scheduled", "Shopify", "Order", "NetSuite", "Sales Order"])
+                         ["ZY.001", "Orders to NS", "REST API", "Scheduled", "Shopify", "Order", "NetSuite", "Sales Order"])
         self.assertEqual([i.cell(2, c).value for c in range(9, 15)], [2, 10, 3, 0, 1, 2])
         self.assertEqual(i["O2"].value, "=SUM(I2:N2)")
         self.assertEqual(s["rows"]["integration"], 1)

@@ -1,9 +1,9 @@
 #!/usr/bin/env perl
-# meridian-docx-build.pl - builds an Meridian-branded .docx from a constrained Markdown spec (core Perl only).
+# zypheryon-docx-build.pl - builds an Zypheryon-branded .docx from a constrained Markdown spec (core Perl only).
 #
-# Usage: meridian-docx-build.pl <spec.md> <output.docx> [--branding <dir>]
+# Usage: zypheryon-docx-build.pl <spec.md> <output.docx> [--branding <dir>]
 #
-# The branding folder holds the parts copied from the Meridian SDD template (styles, theme, header with the
+# The branding folder holds the parts copied from the Zypheryon SDD template (styles, theme, header with the
 # logo, footer with page numbers, numbering). This script writes only document.xml, the package
 # plumbing and the document properties, so colors, fonts and layout always match the template.
 #
@@ -37,7 +37,7 @@ binmode(STDERR, ':encoding(UTF-8)');
 my ($specfile, $outfile, @rest) = @ARGV;
 my $branding = "$FindBin::Bin/../templates/branding";
 while (@rest) { my $a = shift @rest; $branding = shift @rest if $a eq '--branding'; }
-unless (defined $specfile && defined $outfile) { print STDERR "usage: meridian-docx-build.pl <spec.md> <output.docx> [--branding dir]\n"; exit 2; }
+unless (defined $specfile && defined $outfile) { print STDERR "usage: zypheryon-docx-build.pl <spec.md> <output.docx> [--branding dir]\n"; exit 2; }
 unless (-f $specfile) { print STDERR "ERROR: spec not found: $specfile\n"; exit 2; }
 unless (-f "$branding/word/styles.xml") { print STDERR "ERROR: branding folder is incomplete: $branding\n"; exit 2; }
 
@@ -80,9 +80,9 @@ sub runs {
 }
 
 # ---------- type rule ----------
-# Meridian type: Calibri 11pt text, table header cells 11pt and other table cells 10pt (cell() above). The template's TOC styles use
+# Zypheryon type: Calibri 11pt text, table header cells 11pt and other table cells 10pt (cell() above). The template's TOC styles use
 # the Aptos theme font; make them Calibri 11pt too. Heading sizes and the TOC heading size stay as the template ships them.
-sub meridian_type_styles {
+sub zypheryon_type_styles {
     my ($x) = @_;
     my $cal = '<w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/>';
     $x =~ s{(<w:style [^>]*w:styleId="TOC[12]">.*?)<w:rFonts [^>]*/>(.*?)</w:style>}{
@@ -330,9 +330,9 @@ my $now = sprintf('%04d-%02d-%02dT%02d:%02d:%02dZ', $t[5] + 1900, $t[4] + 1, $t[
 my $docname = $fm{customization} // $fm{title} // 'Deployment Package';
 my $core = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
     . '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:dcmitype="http://purl.org/dc/dcmitype/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-    . '<dc:title>' . esc($docname) . '</dc:title><dc:creator>' . esc($fm{author} // 'Meridian Consulting') . '</dc:creator>'
+    . '<dc:title>' . esc($docname) . '</dc:title><dc:creator>' . esc($fm{author} // 'Zypheryon Ltd') . '</dc:creator>'
     . "<dcterms:created xsi:type=\"dcterms:W3CDTF\">$now</dcterms:created><dcterms:modified xsi:type=\"dcterms:W3CDTF\">$now</dcterms:modified></cp:coreProperties>";
-my $app = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n" . '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Office Word</Application><Company>Meridian Consulting</Company></Properties>';
+my $app = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n" . '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties"><Application>Microsoft Office Word</Application><Company>Zypheryon Ltd</Company></Properties>';
 my $ctypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' . "\n"
     . '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="png" ContentType="image/png"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>'
     . '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
@@ -378,7 +378,7 @@ my @parts = (
 );
 for my $p (qw(word/styles.xml word/settings.xml word/webSettings.xml word/fontTable.xml word/footnotes.xml word/endnotes.xml word/header1.xml word/footer1.xml word/theme/theme1.xml word/_rels/header1.xml.rels word/media/image1.png)) {
     my $raw = slurp_raw("$branding/$p");
-    $raw = meridian_type_styles($raw) if $p eq 'word/styles.xml';
+    $raw = zypheryon_type_styles($raw) if $p eq 'word/styles.xml';
     push @parts, [$p, $raw];
 }
 

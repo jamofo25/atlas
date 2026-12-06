@@ -1,10 +1,10 @@
 #!/usr/bin/env perl
-# meridian-zip.pl - create, verify and list .zip files using core Perl only (no zip/unzip binaries needed).
+# zypheryon-zip.pl - create, verify and list .zip files using core Perl only (no zip/unzip binaries needed).
 #
 # Usage:
-#   meridian-zip.pl create <source_dir> <dest_zip> [--require <entry> ...]
-#   meridian-zip.pl verify <zip> [--require <entry> ...]
-#   meridian-zip.pl list   <zip>
+#   zypheryon-zip.pl create <source_dir> <dest_zip> [--require <entry> ...]
+#   zypheryon-zip.pl verify <zip> [--require <entry> ...]
+#   zypheryon-zip.pl list   <zip>
 #
 # The archive root is the CONTENTS of <source_dir> (no wrapping folder). Entry names use '/' and must be
 # printable ASCII. Finder and Explorer metadata files are skipped. Exit codes:
@@ -72,7 +72,7 @@ my $cmd = shift @ARGV // '';
 if ($cmd eq 'create') {
     my ($src, $dest) = splice(@ARGV, 0, 2);
     my @req = parse_required(@ARGV);
-    fail(2, 'usage: meridian-zip.pl create <source_dir> <dest_zip> [--require entry ...]') unless defined $src && defined $dest;
+    fail(2, 'usage: zypheryon-zip.pl create <source_dir> <dest_zip> [--require entry ...]') unless defined $src && defined $dest;
     fail(2, "source folder not found: $src") unless -d $src;
     $src = abs_path($src);
     my $destdir = dirname($dest);
@@ -125,7 +125,7 @@ if ($cmd eq 'create') {
 }
 elsif ($cmd eq 'verify') {
     my $zip = shift @ARGV;
-    fail(2, 'usage: meridian-zip.pl verify <zip> [--require entry ...]') unless defined $zip;
+    fail(2, 'usage: zypheryon-zip.pl verify <zip> [--require entry ...]') unless defined $zip;
     fail(2, "archive not found: $zip") unless -f $zip;
     my @names = verify_zip($zip, parse_required(@ARGV));
     printf "OK %s entries=%d\n", $zip, scalar(@names);
@@ -133,7 +133,7 @@ elsif ($cmd eq 'verify') {
 }
 elsif ($cmd eq 'list') {
     my $zip = shift @ARGV;
-    fail(2, 'usage: meridian-zip.pl list <zip>') unless defined $zip;
+    fail(2, 'usage: zypheryon-zip.pl list <zip>') unless defined $zip;
     fail(2, "archive not found: $zip") unless -f $zip;
     my $u = IO::Uncompress::Unzip->new($zip) or fail(5, "cannot open archive: $UnzipError");
     my $status;
@@ -143,5 +143,5 @@ elsif ($cmd eq 'list') {
     exit 0;
 }
 else {
-    fail(2, 'usage: meridian-zip.pl create|verify|list ...');
+    fail(2, 'usage: zypheryon-zip.pl create|verify|list ...');
 }

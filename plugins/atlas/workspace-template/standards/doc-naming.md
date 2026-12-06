@@ -4,24 +4,24 @@ One naming pattern for every deliverable Atlas saves. Skills and format files po
 
 ## Pattern
 
-`Meridian - <Client> - <Project> <Type>.<ext>`
+`Zypheryon - <Client> - <Project> <Type>.<ext>`
 
 - Client and Project are the real names in Title Case with spaces: never a slug, never hyphenated, never a client code.
-- The only dashes in the name are the two separators, after "Meridian" and after the client name.
+- The only dashes in the name are the two separators, after "Zypheryon" and after the client name.
 - No dates and no version suffix (`v2`, `v3`) in the name. One name for the life of the document.
 - Internal decks use "Internal" in the client position.
 
 | Type | Name example |
 |---|---|
-| SDD | `Meridian - Acme Industries - Order Sync SDD.docx` |
-| SOW | `Meridian - Acme Industries - Order Sync SOW.docx` |
-| CO | `Meridian - Acme Industries - Order Sync CO.docx` |
-| One Pager | `Meridian - Acme Industries - Order Sync One Pager.docx` |
-| Estimate | `Meridian - Acme Industries - Order Sync Estimate.xlsx` |
-| Deployment Package (document) | `Meridian - Acme Industries - Order Sync Deployment Package.docx` |
-| Package (zip in Downloads) | `Meridian - Acme Industries - Order Sync Package.zip` |
-| Deck | `Meridian - Acme Industries - Quarterly Review Deck.pptx` |
-| Flow (PNG) | `Meridian - Acme Industries - Order Sync Flow.png` |
+| SDD | `Zypheryon - Acme Industries - Order Sync SDD.docx` |
+| SOW | `Zypheryon - Acme Industries - Order Sync SOW.docx` |
+| CO | `Zypheryon - Acme Industries - Order Sync CO.docx` |
+| One Pager | `Zypheryon - Acme Industries - Order Sync One Pager.docx` |
+| Estimate | `Zypheryon - Acme Industries - Order Sync Estimate.xlsx` |
+| Deployment Package (document) | `Zypheryon - Acme Industries - Order Sync Deployment Package.docx` |
+| Package (zip in Downloads) | `Zypheryon - Acme Industries - Order Sync Package.zip` |
+| Deck | `Zypheryon - Acme Industries - Quarterly Review Deck.pptx` |
+| Flow (PNG) | `Zypheryon - Acme Industries - Order Sync Flow.png` |
 | Draft | the final name with ` Draft` before the extension, kept in `~/.atlas/work/`, never saved to the shared drive |
 
 ## Versions live in the document, not the name

@@ -1,7 +1,7 @@
 #!/usr/bin/env perl
-# meridian-docx2txt.pl - read a Word .docx as plain text for the interview intake (core Perl only).
+# zypheryon-docx2txt.pl - read a Word .docx as plain text for the interview intake (core Perl only).
 #
-# Usage: meridian-docx2txt.pl <file.docx> [markup|accept|reject] [output.txt]
+# Usage: zypheryon-docx2txt.pl <file.docx> [markup|accept|reject] [output.txt]
 #   markup (default): tracked changes shown as {+inserted+} and {-deleted-}
 #   accept: keep insertions, drop deletions;  reject: the reverse
 # Output sections: BODY, then HEADER, FOOTER, FOOTNOTES, ENDNOTES and COMMENTS when they have text.
@@ -18,7 +18,7 @@ binmode(STDERR, ':encoding(UTF-8)');
 my ($file, $mode, $outfile) = @ARGV;
 $mode //= 'markup';
 if (!defined $file || $mode !~ /^(?:markup|accept|reject)$/) {
-    print STDERR "usage: meridian-docx2txt.pl <file.docx> [markup|accept|reject] [output.txt]\n";
+    print STDERR "usage: zypheryon-docx2txt.pl <file.docx> [markup|accept|reject] [output.txt]\n";
     exit 2;
 }
 unless (-f $file) { print STDERR "ERROR: file not found: $file\n"; exit 2; }

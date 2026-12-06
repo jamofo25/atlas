@@ -31,8 +31,8 @@ Result is PASS, WARN, FAIL, or CRITICAL. Fix is blank on PASS. End with one line
 
 - **Sync conflict copies.** Files like `name (1).md`, `name-MacBook-Pro.md`, or "conflicted copy" mean two people edited the same file at the same time and shared drive kept both. Open the original and the copy side by side, keep the lines from both that are right, save the original, then delete the copy. Do not delete the copy first.
 - **Missing workspace or standards.** The shared folder is not synced to this Mac yet. Open the folder in sync client or shared drive and choose "Always keep on this device", wait for the sync to finish, then run doctor again.
-- **sync client app or sign-in.** Install Microsoft sync client from the Mac App Store and sign in with the Meridian account.
-- **the shared drive not synced.** In shared drive, open the Meridian Consulting site > Documents, select General, and choose Add shortcut to My files. Then wait for "General - Meridian Consulting" to appear under sync client in Finder.
+- **sync client app or sign-in.** Install Microsoft sync client from the Mac App Store and sign in with the Zypheryon account.
+- **the shared drive not synced.** In shared drive, open the Zypheryon Ltd site > Documents, select General, and choose Add shortcut to My files. Then wait for "General - Zypheryon Ltd" to appear under sync client in Finder.
 - **Missing tool (node, soffice, pdftoppm).** Run setup; it offers to install them. Without them, documents cannot be built or checked.
 - **CRITICAL denial test.** Stop and tell the user to contact a lead before using Outlook or Smartsheet through Atlas. Do not try to edit hooks or settings.
 

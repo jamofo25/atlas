@@ -18,11 +18,11 @@ import argparse, hashlib, json, os, re, shutil, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from atlas_config import atlas_home  # noqa: E402
-from meridian_readme_scan import check_readme  # noqa: E402
+from zypheryon_readme_scan import check_readme  # noqa: E402
 
-SELFCHECK = os.path.join(HERE, "meridian-selfcheck.pl")
-PREFLIGHT = os.path.join(HERE, "meridian-preflight.pl")
-CONVENTIONS = os.path.join(os.path.dirname(HERE), "conventions", "meridian-suitescript-conventions.md")
+SELFCHECK = os.path.join(HERE, "zypheryon-selfcheck.pl")
+PREFLIGHT = os.path.join(HERE, "zypheryon-preflight.pl")
+CONVENTIONS = os.path.join(os.path.dirname(HERE), "conventions", "zypheryon-suitescript-conventions.md")
 PROTECTED = re.compile(r"^(main|master|develop|release.*)$")
 CHECKED_EXT = (".js", ".html")
 
@@ -158,9 +158,9 @@ def preflight_delta(repo, base_sha, files):
     return findings
 
 
-SOLUTION_FILE = re.compile(r"^(.*?)/?src/FileCabinet/SuiteScripts/Meridian/([^/]+)/(.+)$")
+SOLUTION_FILE = re.compile(r"^(.*?)/?src/FileCabinet/SuiteScripts/Zypheryon/([^/]+)/(.+)$")
 OBJECT_FILE = re.compile(r"^(.*?)/?src/Objects/[^/]+\.xml$")
-SCRIPTFILE = re.compile(r"<scriptfile>\[/SuiteScripts/Meridian/([^/\]]+)/")
+SCRIPTFILE = re.compile(r"<scriptfile>\[/SuiteScripts/Zypheryon/([^/\]]+)/")
 
 
 def touched_solutions(repo, files):
@@ -185,7 +185,7 @@ def readme_findings(repo, files, readme_ok=()):
     findings = []
     ok = set(readme_ok)
     for root, sol in touched_solutions(repo, files):
-        rel = "/".join(x for x in (root, "src/FileCabinet/SuiteScripts/Meridian", sol, "README.md") if x)
+        rel = "/".join(x for x in (root, "src/FileCabinet/SuiteScripts/Zypheryon", sol, "README.md") if x)
         folder = os.path.join(repo, os.path.dirname(rel))
         if not os.path.isdir(folder):
             continue

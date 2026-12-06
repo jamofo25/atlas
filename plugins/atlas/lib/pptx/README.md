@@ -1,4 +1,4 @@
-# lib/pptx: Meridian deck builder
+# lib/pptx: Zypheryon deck builder
 
 Builds a branded 16:9 deck (20 x 11.25 in) from a `deck.json`. The default look is a neutral blue-and-ink theme in Calibri; edit `tokens.json` to match your brand. Every color, size, and position lives in `tokens.json` and `build.js`; content never sets styling. pptxgenjs is vendored in `vendor/` (jszip comes from `lib/docx/vendor`), so there is no npm install.
 
@@ -72,7 +72,7 @@ Cards, split stacks, asides, the steps lead card, and architecture side columns 
 ### Types and capacities
 | type | Fields | Capacity |
 |---|---|---|
-| cover | headline (accent markup), subtitle?, badges? (default: the three Meridian badges; `[]` hides them) | Headline two lines; subtitle two lines; 3 badges |
+| cover | headline (accent markup), subtitle?, badges? (default: the three Zypheryon badges; `[]` hides them) | Headline two lines; subtitle two lines; 3 badges |
 | closing | Same as cover; headline defaults to "Let's talk about what's next." | Same |
 | section | Dark divider. eyebrow?, headline, items? (panels, numbered) | Headline two lines; 0 to 4 items |
 | agenda | items: {title, text?}[] | 2 to 6 items |

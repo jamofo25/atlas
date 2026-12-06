@@ -114,8 +114,8 @@ class Audit(unittest.TestCase):
             self.assertNotIn("SECRET", f.read())
 
     def test_dev_package(self):
-        self.fire("Bash", {"command": 'perl "${CLAUDE_PLUGIN_ROOT}/scripts/meridian-zip.pl" create "/pkg dir" "/dl/My Pkg.zip" --require a.docx'}, {"stdout": ""})
-        self.fire("Bash", {"command": "perl meridian-zip.pl list /dl/x.zip"}, {"stdout": ""})
+        self.fire("Bash", {"command": 'perl "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon-zip.pl" create "/pkg dir" "/dl/My Pkg.zip" --require a.docx'}, {"stdout": ""})
+        self.fire("Bash", {"command": "perl zypheryon-zip.pl list /dl/x.zip"}, {"stdout": ""})
         self.assertEqual(self.rows(), [("Dev package", "/dl/My Pkg.zip", "")])
 
     def test_workspace_context_write(self):

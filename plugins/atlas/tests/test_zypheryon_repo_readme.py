@@ -1,7 +1,7 @@
 import os, shutil, subprocess, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = os.path.join(ROOT, "scripts", "meridian-repo.sh")
+SCRIPT = os.path.join(ROOT, "scripts", "zypheryon-repo.sh")
 HAVE = shutil.which("bash") is not None and shutil.which("git") is not None
 
 
@@ -29,7 +29,7 @@ class RepoReadme(unittest.TestCase):
         git(self.repo, "push", "-q", "-u", "origin", "main")
         git(self.repo, "remote", "set-head", "origin", "main")
         sdf = os.path.join(self.pkg, "sdf-project", "src")
-        write(os.path.join(sdf, "FileCabinet", "SuiteScripts", "Meridian", "Demo", "a.js"), "x")
+        write(os.path.join(sdf, "FileCabinet", "SuiteScripts", "Zypheryon", "Demo", "a.js"), "x")
         write(os.path.join(sdf, "Objects", "o.xml"), "<o/>")
         write(os.path.join(self.pkg, "solution-readme", "Demo", "README.md"), "# Demo\n")
 
@@ -41,25 +41,25 @@ class RepoReadme(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("README: committed to GitHub, never deployed", r.stdout)
         self.assertFalse(os.path.exists(os.path.join(self.repo, "proj", "src", "FileCabinet")))
-        r = self.run_sh("stage", self.repo, "feature/MRD-0001", "proj", self.pkg)
+        r = self.run_sh("stage", self.repo, "feature/ZY-0001", "proj", self.pkg)
         self.assertEqual(r.returncode, 0, r.stderr)
-        dest = os.path.join(self.repo, "proj", "src", "FileCabinet", "SuiteScripts", "Meridian", "Demo", "README.md")
+        dest = os.path.join(self.repo, "proj", "src", "FileCabinet", "SuiteScripts", "Zypheryon", "Demo", "README.md")
         self.assertEqual(open(dest).read(), "# Demo\n")
         self.assertIn("readmes=1", r.stdout)
 
     def test_existing_readme_is_never_overwritten(self):
-        dest = os.path.join(self.repo, "proj", "src", "FileCabinet", "SuiteScripts", "Meridian", "Demo", "README.md")
+        dest = os.path.join(self.repo, "proj", "src", "FileCabinet", "SuiteScripts", "Zypheryon", "Demo", "README.md")
         write(dest, "# Confirmed by the developer\n")
         git(self.repo, "add", "-A")
         git(self.repo, "commit", "-q", "-m", "readme")
         git(self.repo, "push", "-q", "origin", "main")
-        r = self.run_sh("stage", self.repo, "feature/MRD-0002", "proj", self.pkg)
+        r = self.run_sh("stage", self.repo, "feature/ZY-0002", "proj", self.pkg)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("not overwritten", r.stdout)
         self.assertEqual(open(dest).read(), "# Confirmed by the developer\n")
 
     def test_readme_is_not_part_of_the_sdf_project_copy(self):
-        self.assertFalse(os.path.exists(os.path.join(self.pkg, "sdf-project", "src", "FileCabinet", "SuiteScripts", "Meridian", "Demo", "README.md")))
+        self.assertFalse(os.path.exists(os.path.join(self.pkg, "sdf-project", "src", "FileCabinet", "SuiteScripts", "Zypheryon", "Demo", "README.md")))
 
 
 if __name__ == "__main__":

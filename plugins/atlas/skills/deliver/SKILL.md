@@ -41,7 +41,7 @@ Never create a folder without the user's yes. If the target folder doesn't exist
 
 ## 5. Save
 `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/deliver.py" place --src "<file>" --dest-dir "<folder>" --name "<standard file name>" --slug <slug>`
-- The file name comes from `standards/doc-naming.md` (`Meridian - <Client> - <Project> <Type>.<ext>`). Never add a date or `v2`. `WARN name` lines mean the name breaks the standard; fix it and save again.
+- The file name comes from `standards/doc-naming.md` (`Zypheryon - <Client> - <Project> <Type>.<ext>`). Never add a date or `v2`. `WARN name` lines mean the name breaks the standard; fix it and save again.
 - It never overwrites silently. Standard output is the path actually saved; warnings go to standard error.
 - **Exit 2:** a secret was found, or the file couldn't be read to scan for one. Fix it and rebuild; never retry as is.
 - **Exit 3:** the folder is missing; go back to step 4.

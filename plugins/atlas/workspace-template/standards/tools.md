@@ -5,11 +5,11 @@ Leads and the technical team are the ones listed in `team/roles.md`. Anyone else
 
 | Rule | Detail |
 |---|---|
-| Who, where | Leads (marked lead in `team/roles.md`): Meridian production (1234567) and sandbox accounts. Technical team (technical: yes): sandbox accounts only, through the connector and the SuiteCloud CLI; Meridian production is blocked for them. Client production accounts: SuiteCloud reads only, open to everyone with Atlas whether or not they have a role; everything else on a client production account is blocked for everyone |
-| Connector | One NetSuite connector per account. Name it after the account: the account ID, or `meridian` for Meridian's own account, or `sandbox`/`_SB1` for a sandbox (`1234567_SB1`, `acme-sandbox`). A connector whose account can't be identified from its name is blocked |
-| SuiteCloud | Name every authid the same way (`meridian`, `acme-sb`). A client production authid must contain `prod`, `production`, or `prd` (`acme-prod`); without that marker the account can't be identified and is blocked. A name containing both `sb` and `prod` is blocked outright. The account itself comes from `--authid`, or from `defaultAuthId` in the project's `project.json` |
+| Who, where | Leads (marked lead in `team/roles.md`): Zypheryon production (1234567) and sandbox accounts. Technical team (technical: yes): sandbox accounts only, through the connector and the SuiteCloud CLI; Zypheryon production is blocked for them. Client production accounts: SuiteCloud reads only, open to everyone with Atlas whether or not they have a role; everything else on a client production account is blocked for everyone |
+| Connector | One NetSuite connector per account. Name it after the account: the account ID, or `zypheryon` for Zypheryon's own account, or `sandbox`/`_SB1` for a sandbox (`1234567_SB1`, `acme-sandbox`). A connector whose account can't be identified from its name is blocked |
+| SuiteCloud | Name every authid the same way (`zypheryon`, `acme-sb`). A client production authid must contain `prod`, `production`, or `prd` (`acme-prod`); without that marker the account can't be identified and is blocked. A name containing both `sb` and `prod` is blocked outright. The account itself comes from `--authid`, or from `defaultAuthId` in the project's `project.json` |
 | Reads | Run through the normal permission flow |
-| Writes and deploys | Always ask first, naming the account. Meridian's production account gets an extra warning. An unrecognized tool name is treated as a write |
+| Writes and deploys | Always ask first, naming the account. Zypheryon's production account gets an extra warning. An unrecognized tool name is treated as a write |
 | Deletes | Blocked entirely. Do them by hand in NetSuite |
 | Client production reads | `object:import`, `file:import`, `object:list`, `file:list`, `project:validate` on a `prod` authid run through the normal permission flow and get logged. Every other command on that authid is blocked, `file:upload`, `object:update`, and `project:deploy` included. The connector itself stays blocked there |
 | Audit | Connector writes, SuiteCloud deploys, and SuiteCloud reads against client production all get logged in `state-shared/audit/` |
@@ -48,7 +48,7 @@ Leads and the technical team are the ones listed in `team/roles.md`. Anyone else
 - Tool capability has shifted over time; confirm a given call still works before building a workflow around it.
 
 ## Smartsheet
-- Used for RAIDE logs (one per client), the Meridian Development Tracker, project plans, and tasks.
+- Used for RAIDE logs (one per client), the Zypheryon Development Tracker, project plans, and tasks.
 - Get row and column IDs with `get_sheet_summary` / `get_columns` before any write.
 - Skip columns you're not using rather than passing them blank.
 - Every write gets a mapped preview and an explicit confirmation first. Deletes (rows, columns, attachments, folders) ask first and show exactly what will go.
@@ -56,7 +56,7 @@ Leads and the technical team are the ones listed in `team/roles.md`. Anyone else
 ## Teams
 - Reading is unrestricted. Posting (`teams_send_chat_message`, `teams_send_channel_message`, `teams_reply_channel_message`) and starting a new chat (`teams_create_chat`) all ask first. Show the target chat or channel and the full message text in chat, get a yes from the user, then call the tool; the hook asks again regardless. Never post text the user hasn't seen. Client-facing chats follow the same voice rules as email, and nothing from `internal.md` goes into them.
 - Attachments: the connector only attaches a link (`attach_url`); it never uploads a local file. The user either drags the file onto the message, or hands over a shared-drive link to attach (confirmed working 2026-10-19).
-- The Dev Tracker's Project column is a non-strict picklist: adding a new value needs `strict: false` on the cell (confirmed working 2026-10-19, MRD.0557).
+- The Dev Tracker's Project column is a non-strict picklist: adding a new value needs `strict: false` on the cell (confirmed working 2026-10-19, ZY.0557).
 - Record each client's key sheet IDs in their `client.md`.
 
 ### Sheet registry (fill in your own IDs)
@@ -64,7 +64,7 @@ Atlas ships with no tracker IDs of its own. Build the sheets and reports below i
 
 | Sheet | ID | Notes |
 |---|---|---|
-| Development Tracker | `<sheet id>` | Your dev ticket sheet. The row ID (e.g. `MRD.####`, from the auto-number column) is the ticket number used in branch names |
+| Development Tracker | `<sheet id>` | Your dev ticket sheet. The row ID (e.g. `ZY.####`, from the auto-number column) is the ticket number used in branch names |
 | External partner tracker (optional) | `<sheet id>` | Where an outside dev partner's work is tracked. Skip this row if you don't use one |
 | Client RAIDEs and project plans | per client | Record the RAIDE sheet in each `client.md`; the project's RAIDE and plan sheet in each `project.md` |
 

@@ -1,22 +1,22 @@
 /**
- * Meridian loader helper. Plain browser JS, no dependencies.
- * Markup lives in the page (mrd_loader.html); this only shows, retitles and hides it.
+ * Zypheryon loader helper. Plain browser JS, no dependencies.
+ * Markup lives in the page (zy_loader.html); this only shows, retitles and hides it.
  *
- *   mrdLoader.show('Loading reconciliation data');   // before the first data call
- *   mrdLoader.hide();                                // after success or error
+ *   zyLoader.show('Loading reconciliation data');   // before the first data call
+ *   zyLoader.hide();                                // after success or error
  */
 (function (root) {
   'use strict';
   var FADE_MS = 200;
 
-  function node() { return document.getElementById('mrd-loader'); }
+  function node() { return document.getElementById('zy-loader'); }
 
-  var mrdLoader = {
+  var zyLoader = {
     /** @param {string} [message] Caption that says what is loading. */
     show: function (message) {
       var el = node();
       if (!el) return;
-      if (message) document.getElementById('mrd-loader-caption').textContent = message;
+      if (message) document.getElementById('zy-loader-caption').textContent = message;
       el.classList.remove('is-leaving');
       el.hidden = false;
       el.setAttribute('aria-busy', 'true');
@@ -36,10 +36,10 @@
      * @returns {Promise}
      */
     wrap: function (message, work) {
-      mrdLoader.show(message);
-      return Promise.resolve().then(work).finally(mrdLoader.hide);
+      zyLoader.show(message);
+      return Promise.resolve().then(work).finally(zyLoader.hide);
     }
   };
 
-  root.mrdLoader = mrdLoader;
+  root.zyLoader = zyLoader;
 })(window);

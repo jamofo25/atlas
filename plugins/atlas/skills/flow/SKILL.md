@@ -1,6 +1,6 @@
 ---
 name: flow
-description: "Build a Meridian-standard process flow diagram in Lucid, verify it, export PNG. Used by SDD and SOW skills and for standalone flow requests."
+description: "Build a Zypheryon-standard process flow diagram in Lucid, verify it, export PNG. Used by SDD and SOW skills and for standalone flow requests."
 argument-hint: "[client] [feature]"
 ---
 

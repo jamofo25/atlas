@@ -76,10 +76,10 @@ Lets `suitecloud` run in the terminal and lets the dev skills report accurate va
 - If Homebrew is missing, use the brew.sh instruction from step e. Declining either install is fine; doctor shows a WARN and setup continues.
 
 ## f. Technical team
-If the effective profile (from `show`) is technical or its role is developer, if the standalone meridian-dev plugin is installed (look under `~/.claude/plugins/` for an `meridian-dev` folder), tell the user to uninstall it, since Atlas now includes it and both would run the same build gate. Then mention the Forge built into Atlas: `/atlas:forge` turns an approved One-Pager or SDD into SuiteScript, an SDF project, and a deployment package.
+If the effective profile (from `show`) is technical or its role is developer, if the standalone zypheryon-dev plugin is installed (look under `~/.claude/plugins/` for an `zypheryon-dev` folder), tell the user to uninstall it, since Atlas now includes it and both would run the same build gate. Then mention the Forge built into Atlas: `/atlas:forge` turns an approved One-Pager or SDD into SuiteScript, an SDF project, and a deployment package.
 
 ## f2. NetSuite SuiteCloud plugin (everyone)
-Tell the user what Oracle's plugin adds and how to ask it: field IDs, types, and search support for 272 record types ("what's the field ID for X on a sales order"), permission IDs for SDF roles and deployments, and the SAFE Guide for governance, performance, and security. Its SAFE Guide, OWASP, and upgrade skills load a lot of text, so ask them one specific thing at a time instead of open-ended reviews. Where Oracle's guidance differs from the Meridian conventions, the Meridian conventions win.
+Tell the user what Oracle's plugin adds and how to ask it: field IDs, types, and search support for 272 record types ("what's the field ID for X on a sales order"), permission IDs for SDF roles and deployments, and the SAFE Guide for governance, performance, and security. Its SAFE Guide, OWASP, and upgrade skills load a lot of text, so ask them one specific thing at a time instead of open-ended reviews. Where Oracle's guidance differs from the Zypheryon conventions, the Zypheryon conventions win.
 
 ## g. Doctor
 Run the doctor skill. Fix nothing silently; explain any FAIL in plain words.

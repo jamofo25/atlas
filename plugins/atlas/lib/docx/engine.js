@@ -1,5 +1,5 @@
 'use strict';
-// Template-fill engine. Opens a real Meridian .docx template, locates anchors by text,
+// Template-fill engine. Opens a real Zypheryon .docx template, locates anchors by text,
 // clones the template's own paragraphs, rows and cells as prototypes, and replaces text.
 // The engine never invents fonts, sizes, colors, spacing or borders.
 
@@ -359,7 +359,7 @@ function setNodeSz(node, halfPts) {
     }
   }
 }
-// Meridian table type rule: header cells 11pt (sz 22), every other cell 10pt (sz 20). A header cell is any cell with a shaded
+// Zypheryon table type rule: header cells 11pt (sz 22), every other cell 10pt (sz 20). A header cell is any cell with a shaded
 // fill (the navy header rows and the navy or gray label cells); fill of FFFFFF or auto is not shaded. headerRows forces the
 // first n rows to header size even when unshaded (default 0; the templates shade every header).
 function setTableType(tbl, { headerRows = 0, headerSz = 22, bodySz = 20 } = {}) {
@@ -380,7 +380,7 @@ function setAllTablesType(body, skip = new Set(), opts = {}) {
 }
 const isNested = (t) => { for (let n = t.parentNode; n; n = n.parentNode) if (isEl(n) && local(n) === 'tc') return true; return false; };
 
-// Package-wide Meridian type: Calibri 11pt default, Normal in Calibri, and TOC styles in Calibri 11pt (they ship in the Aptos
+// Package-wide Zypheryon type: Calibri 11pt default, Normal in Calibri, and TOC styles in Calibri 11pt (they ship in the Aptos
 // theme font). Heading sizes, footers and the TOC heading size are left as the template ships them.
 function applyBrandType(pkg) {
   const doc = pkg.dom('word/styles.xml');
@@ -567,7 +567,7 @@ function imageRun(pkg, buf, widthIn, descr, rPrNode) {
   const { w, h } = pngSize(buf);
   const cx = Math.round(widthIn * 914400);
   const cy = Math.round((cx * h) / w);
-  const rId = addImageRel(pkg, buf, 'meridian_img');
+  const rId = addImageRel(pkg, buf, 'zypheryon_img');
   const id = nextDocPrId(pkg);
   const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
   const xml = `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/>` +

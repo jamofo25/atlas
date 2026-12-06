@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hook that keeps Atlas on the Meridian Claude plan, never an Anthropic API key.
+"""Hook that keeps Atlas on the Zypheryon Claude plan, never an Anthropic API key.
 
 SessionStart: reports (never prints values) API key env vars, cloud-provider env vars,
 apiKeyHelper in settings files, and a non-default ANTHROPIC_BASE_URL host.
@@ -13,7 +13,7 @@ from urllib.parse import urlparse
 KEY_VARS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")
 PROVIDER_VARS = ("CLAUDE_CODE_USE_BEDROCK", "CLAUDE_CODE_USE_VERTEX", "CLAUDE_CODE_USE_FOUNDRY")
 API_HOST = "api.anthropic" + ".com"
-HEAD = ("BLOCKED by guard_auth: Atlas must use the Meridian Claude plan, never an "
+HEAD = ("BLOCKED by guard_auth: Atlas must use the Zypheryon Claude plan, never an "
         "Anthropic API key or the Anthropic API directly.")
 
 KEY_LITERAL = re.compile(r"sk-ant-[A-Za-z0-9]")
@@ -107,7 +107,7 @@ def session_start():
     msg = "; ".join(found)
     out = {"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext":
            "AUTH GUARD: " + msg + ". Stop. Tell the user this session may be billing an API key "
-           "instead of the Meridian Claude plan, name the findings, and do no other work until they confirm."}}
+           "instead of the Zypheryon Claude plan, name the findings, and do no other work until they confirm."}}
     print(json.dumps(out))
     sys.stderr.write("AUTH GUARD: possible API billing: " + msg + "\n")
 

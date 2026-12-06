@@ -1,14 +1,14 @@
-# Meridian Deck Format
+# Zypheryon Deck Format
 
-Every Meridian deck (prospect intros, pitches, kickoffs, steering committee, status, training, internal) is built with the `deck` skill through the plugin's `lib/pptx/` builder. The look follows the November 2026 Meridian Introduction decks. Builder schema, slide types, and per-slide capacities: `${CLAUDE_PLUGIN_ROOT}/lib/pptx/README.md`.
+Every Zypheryon deck (prospect intros, pitches, kickoffs, steering committee, status, training, internal) is built with the `deck` skill through the plugin's `lib/pptx/` builder. The look follows the November 2026 Zypheryon Introduction decks. Builder schema, slide types, and per-slide capacities: `${CLAUDE_PLUGIN_ROOT}/lib/pptx/README.md`.
 
 ## Look
 | Item | Value |
 |---|---|
 | Canvas | 16:9, 20 x 11.25 in |
 | Font | Calibri everywhere, since it ships with every Office install; replaces the Archivo used in the original source decks |
-| Colors | Ink 0B0D12, Meridian blue 4A7BE8, cyan 53C7ED, grays 374151 / 4B5563 / 6B7280 / 9CA3AF, panels F5F7FA with E0E5EE lines. Nothing outside this set |
-| Title slide | White background, Meridian logo, a large headline with accent words in blue, three partner badges |
+| Colors | Ink 0B0D12, Zypheryon blue 4A7BE8, cyan 53C7ED, grays 374151 / 4B5563 / 6B7280 / 9CA3AF, panels F5F7FA with E0E5EE lines. Nothing outside this set |
+| Title slide | White background, Zypheryon logo, a large headline with accent words in blue, three partner badges |
 | Content slides | Cyan bar plus an eyebrow label, uppercase title, optional lede, content, footer bar with tagline and slide number |
 | Section slides | Ink background, cyan accent words, optional numbered cards, cyan footer bar |
 | Type | Fixed sizes. Content that overflows splits across slides; it's never shrunk to fit |
@@ -45,7 +45,7 @@ Every Meridian deck (prospect intros, pitches, kickoffs, steering committee, sta
 ## Files
 | Item | Rule |
 |---|---|
-| File name | `Meridian - [Client] - [Deck Title] Deck.pptx`; internal decks use `Meridian - Internal - [Deck Title] Deck.pptx`. No version in the name; log revisions in the project's `Artifacts` table (see `standards/doc-naming.md`) |
+| File name | `Zypheryon - [Client] - [Deck Title] Deck.pptx`; internal decks use `Zypheryon - Internal - [Deck Title] Deck.pptx`. No version in the name; log revisions in the project's `Artifacts` table (see `standards/doc-naming.md`) |
 | Client decks | Saved with the deliver skill (type Deck) into the client's shared drive project folder |
 | Internal decks | Saved wherever the user says, asked every time |
 | PDF | Offered alongside the .pptx for sending |

@@ -5,7 +5,7 @@
  */
 
 /**
- * MRD | Bulk Export SL
+ * ZY | Bulk Export SL
  *
  * Purpose
  * -------
@@ -22,28 +22,28 @@
  *
  * Script Parameters
  * -----------------
- * custscript_mrd_xyz_search   (List/Record - Saved Search)
+ * custscript_zy_xyz_search   (List/Record - Saved Search)
  *     Rows to choose from. Columns must be labeled: internal_id, name.
  */
-define(['N/redirect', 'N/runtime', 'N/task', 'N/ui/serverWidget', 'SuiteScripts/Meridian/CommonFunctions/mrd_common_functions'],
-    (redirect, runtime, task, ui, meridianFunctions) => {
+define(['N/redirect', 'N/runtime', 'N/task', 'N/ui/serverWidget', 'SuiteScripts/Zypheryon/CommonFunctions/zy_common_functions'],
+    (redirect, runtime, task, ui, zypheryonFunctions) => {
 
-    const PARAM_SEARCH = 'custscript_mrd_xyz_search';
-    const REQUEST_PARAM_TASK_ID = 'custscript_mrd_xyz_task_id';
+    const PARAM_SEARCH = 'custscript_zy_xyz_search';
+    const REQUEST_PARAM_TASK_ID = 'custscript_zy_xyz_task_id';
 
-    const MR_SCRIPT_ID = 'customscript_mrd_mr_xyz_bulk_export';
-    const MR_DEPLOYMENT_ID = 'customdeploy_mrd_mr_xyz_bulk_export';
-    const MR_PARAM_IDS = 'custscript_mrd_xyz_ids';
-    const MR_PARAM_EMAIL = 'custscript_mrd_xyz_email';
+    const MR_SCRIPT_ID = 'customscript_zy_mr_xyz_bulk_export';
+    const MR_DEPLOYMENT_ID = 'customdeploy_zy_mr_xyz_bulk_export';
+    const MR_PARAM_IDS = 'custscript_zy_xyz_ids';
+    const MR_PARAM_EMAIL = 'custscript_zy_xyz_email';
 
-    const SL_SCRIPT_ID = 'customscript_mrd_sl_xyz_bulk_export';
-    const SL_DEPLOYMENT_ID = 'customdeploy_mrd_sl_xyz_bulk_export';
+    const SL_SCRIPT_ID = 'customscript_zy_sl_xyz_bulk_export';
+    const SL_DEPLOYMENT_ID = 'customdeploy_zy_sl_xyz_bulk_export';
 
-    const SUBLIST_ID = 'custpage_mrd_xyz_results';
-    const FIELD_SELECT = 'custpage_mrd_xyz_select';
-    const FIELD_INTERNAL_ID = 'custpage_mrd_xyz_internalid';
-    const FIELD_NAME = 'custpage_mrd_xyz_name';
-    const FIELD_STATUS = 'custpage_mrd_xyz_status';
+    const SUBLIST_ID = 'custpage_zy_xyz_results';
+    const FIELD_SELECT = 'custpage_zy_xyz_select';
+    const FIELD_INTERNAL_ID = 'custpage_zy_xyz_internalid';
+    const FIELD_NAME = 'custpage_zy_xyz_name';
+    const FIELD_STATUS = 'custpage_zy_xyz_status';
 
     const STATUS_REFRESH_MS = 5000;
 
@@ -57,11 +57,11 @@ define(['N/redirect', 'N/runtime', 'N/task', 'N/ui/serverWidget', 'SuiteScripts/
      */
     const buildSelectionForm = () => {
         const searchId = runtime.getCurrentScript().getParameter({ name: PARAM_SEARCH });
-        if (meridianFunctions.isNullOrEmpty(searchId)) {
+        if (zypheryonFunctions.isNullOrEmpty(searchId)) {
             throw new Error(`Missing script parameter: ${PARAM_SEARCH}`);
         }
 
-        const rows = meridianFunctions.getSavedSearchData(searchId);
+        const rows = zypheryonFunctions.getSavedSearchData(searchId);
         const form = ui.createForm({ title: 'Bulk Export' });
         const sublist = form.addSublist({ id: SUBLIST_ID, type: ui.SublistType.LIST, label: 'Rows to export' });
         sublist.addMarkAllButtons();

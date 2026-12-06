@@ -1,6 +1,6 @@
 ---
 name: devboard
-description: "Triage the Meridian Development Tracker in Smartsheet: unassigned, blocked, aging, missing one-pagers, mismatched status. Use for dev board review or assignment planning."
+description: "Triage the Zypheryon Development Tracker in Smartsheet: unassigned, blocked, aging, missing one-pagers, mismatched status. Use for dev board review or assignment planning."
 argument-hint: "[client] [details]"
 ---
 # Dev Tracker Triage
@@ -9,7 +9,7 @@ Read `~/.atlas/config.json` and the profile it names. If either is missing, stop
 
 First, check the effective role with `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/atlas_config.py" show` (roles come from `team/roles.md`, never the profile file). If it is not `pm` or `lead`, reply "Triage is for leads and PMs. Use dev-ticket to submit a ticket." and stop.
 
-Sheet: Meridian Development Tracker (ID in `standards/tools.md`). Row IDs are MRD.####, the same ticket number used in branch names (`feature/MRD-####`). `scout` fetches the rows (filtered by client if given) and returns a compact table; you apply the flags below.
+Sheet: Zypheryon Development Tracker (ID in `standards/tools.md`). Row IDs are ZY.####, the same ticket number used in branch names (`feature/ZY-####`). `scout` fetches the rows (filtered by client if given) and returns a compact table; you apply the flags below.
 
 Flag, in this order:
 1. Status Submitted or Backlog with no Assigned To.

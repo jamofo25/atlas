@@ -28,20 +28,20 @@ my %seen;
 for my $c (@candidates) {
     next unless defined $c && length $c;
     (my $n = $c) =~ s{\\}{/}g;
-    while ($n =~ m{((?:[A-Za-z]:)?[^\s"'`;|&<>]*?/meridian-dev-sessions/[^/\s"'`;|&<>]+)/build(?:/|\b)}ig) {
+    while ($n =~ m{((?:[A-Za-z]:)?[^\s"'`;|&<>]*?/zypheryon-dev-sessions/[^/\s"'`;|&<>]+)/build(?:/|\b)}ig) {
         my $session = $1;
         next if $seen{$session}++;
         # List-form open: no shell is invoked, so $session can never be interpreted as shell syntax.
         my $out = '';
         my $rc = 1;
-        if (open(my $fh, '-|', 'perl', "$FindBin::Bin/meridian-session.pl", 'gate', $session)) {
+        if (open(my $fh, '-|', 'perl', "$FindBin::Bin/zypheryon-session.pl", 'gate', $session)) {
             local $/;
             $out = <$fh> // '';
             close($fh);
             $rc = $? >> 8;
         }
         if ($rc != 0) {
-            print STDERR "meridian-forge gate: this session is not ready, so writing into build/ is blocked.\n$out";
+            print STDERR "zypheryon-forge gate: this session is not ready, so writing into build/ is blocked.\n$out";
             print STDERR "Finish the interview and get the user's explicit approval of the design first.\n";
             exit 2;
         }

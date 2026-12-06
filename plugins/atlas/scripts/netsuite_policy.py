@@ -2,8 +2,8 @@
 """NetSuite access policy shared by guard_tools (connector) and guard_git (SuiteCloud CLI).
 
 Who (team/roles.md, matched to the signed-in Claude account):
-  lead            Meridian' own account (1234567, production) and sandbox accounts
-  technical: yes  sandbox accounts only (developers); Meridian production is denied
+  lead            Zypheryon' own account (1234567, production) and sandbox accounts
+  technical: yes  sandbox accounts only (developers); Zypheryon production is denied
   everyone else   denied
 Client production accounts (authid names a "prod" token) allow SuiteCloud reads only, for everyone with
 Atlas, role or not; every other command, and the connector, stays denied. Anything unidentifiable is denied.
@@ -13,8 +13,8 @@ deletes are denied. Failures (no config, no roles, odd input) count as no access
 The account is read from the connector (server) name, or from the SuiteCloud authid (the --authid
 option, or defaultAuthId in the project's project.json). Name those so the account shows up:
   sandbox     contains the word "sandbox", or a token "sb" / "sb1" / "sb2" (1234567_SB1, acme-sb)
-  Meridian       contains the token "1234567" or "meridian"
-  client prod contains the token "prod", "production" or "prd" (acme-prod), and is not Meridian. A name that
+  Zypheryon       contains the token "1234567" or "zypheryon"
+  client prod contains the token "prod", "production" or "prd" (acme-prod), and is not Zypheryon. A name that
               says both sandbox and prod is ambiguous and counts as unidentifiable
 Tokens are the pieces left after splitting on anything that is not a letter or digit, so a bare
 "SB" inside another word (WEBSTER, SBX) does not match."""
@@ -33,7 +33,7 @@ def _own_account():
     return str(cfg.get("own_account") or "1234567").strip().lower()
 
 
-MERIDIAN_ACCOUNT = _own_account()
+ZYPHERYON_ACCOUNT = _own_account()
 
 DELETE_WORDS = {"delete", "remove", "destroy", "purge", "drop"}
 WRITE_WORDS = {"create", "update", "upsert", "set", "submit", "deploy", "upload", "transform", "attach",
@@ -55,13 +55,13 @@ def tokens(text):
 
 
 def classify_account(text):
-    """'meridian', 'sandbox' or None for a connector name, authid or account label."""
+    """'zypheryon', 'sandbox' or None for a connector name, authid or account label."""
     toks = tokens(text)
     prod = any(t in PROD_TOKENS for t in toks)
     if any(t == "sandbox" or re.fullmatch(r"sb\d*", t) for t in toks):
         return None if prod else "sandbox"
-    if MERIDIAN_ACCOUNT in toks or "meridian" in toks:
-        return "meridian"
+    if ZYPHERYON_ACCOUNT in toks or "zypheryon" in toks:
+        return "zypheryon"
     return "client-prod" if prod else None
 
 
@@ -82,7 +82,7 @@ def is_lead():
     return access_level() == "lead"
 
 
-MERIDIAN_PROD_DENY = ("Meridian production (1234567) is for leads only. Developers can use sandbox accounts; "
+ZYPHERYON_PROD_DENY = ("Zypheryon production (1234567) is for leads only. Developers can use sandbox accounts; "
                    "ask a lead for production.")
 
 
@@ -101,7 +101,7 @@ def tool_kind(tool):
 
 
 def label(kind):
-    return "Meridian production" if kind == "meridian" else "a client production account" if kind == "client-prod" else "a sandbox"
+    return "Zypheryon production" if kind == "zypheryon" else "a client production account" if kind == "client-prod" else "a sandbox"
 
 
 def mcp_decision(server, tool):
@@ -113,20 +113,20 @@ def mcp_decision(server, tool):
                         "Ask a lead, or log a dev ticket.")
     acct = classify_account(server)
     if not acct:
-        return "deny", ("Atlas can't tell which NetSuite account this connector uses. Only Meridian (1234567) "
-                        "and sandbox accounts are allowed: name the connector with the account ID, meridian, "
+        return "deny", ("Atlas can't tell which NetSuite account this connector uses. Only Zypheryon (1234567) "
+                        "and sandbox accounts are allowed: name the connector with the account ID, zypheryon, "
                         "or sandbox / _SB1. Client production accounts stay blocked on the connector.")
     if acct == "client-prod":
         return "deny", ("The NetSuite connector is not allowed on client production accounts. Only SuiteCloud "
                         "reads are (object:import, file:import and the other read commands).")
-    if acct == "meridian" and level != "lead":
-        return "deny", MERIDIAN_PROD_DENY
+    if acct == "zypheryon" and level != "lead":
+        return "deny", ZYPHERYON_PROD_DENY
     kind = tool_kind(tool)
     if kind == "delete":
         return "deny", "Atlas does not delete NetSuite records or configuration. Do it in NetSuite."
     if kind == "read":
         return None, ""
-    extra = " This is the Meridian production account." if acct == "meridian" else ""
+    extra = " This is the Zypheryon production account." if acct == "zypheryon" else ""
     return "ask", f"NetSuite write on {label(acct)} ({tool}). Confirm the change before it runs.{extra}"
 
 
@@ -167,14 +167,14 @@ def readme_deploy_block(cwd, args):
     except OSError:
         pass
     for cab in cabinets:
-        root = os.path.join(cab, "SuiteScripts", "Meridian")
+        root = os.path.join(cab, "SuiteScripts", "Zypheryon")
         try:
             names = os.listdir(root)
         except OSError:
             continue
         if any(os.path.isfile(os.path.join(root, n, "README.md")) for n in names):
             return ("This project keeps solution READMEs in its File Cabinet, so a whole-project deploy would upload them to "
-                    "NetSuite. Deploy from a scratch project instead: python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/meridian_scratch_sdf.py\" "
+                    "NetSuite. Deploy from a scratch project instead: python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon_scratch_sdf.py\" "
                     "build <repo> <solution> (the scratch skill runs it), then deploy from that folder.")
     return ""
 
@@ -195,7 +195,7 @@ def suitecloud_decision(args, cwd):
     if sub in SC_SETUP:
         if sub == "account:manageauth" and any(a in ("--list", "-l", "--info") for a in args):
             return "allow", ""
-        return "ask", f"SuiteCloud {sub} creates or changes an account connection. Confirm it, and name the authid with the account ID, meridian, or sandbox / sb."
+        return "ask", f"SuiteCloud {sub} creates or changes an account connection. Confirm it, and name the authid with the account ID, zypheryon, or sandbox / sb."
     if sub == "project:deploy":
         why = readme_deploy_block(cwd, args)
         if why:
@@ -204,7 +204,7 @@ def suitecloud_decision(args, cwd):
     acct = classify_account(authid) if authid else None
     if not acct:
         return "deny", ("Atlas can't tell which NetSuite account this SuiteCloud command targets. Pass --authid, or set "
-                        "defaultAuthId in project.json, to an authid naming Meridian (1234567 or meridian) or a sandbox "
+                        "defaultAuthId in project.json, to an authid naming Zypheryon (1234567 or zypheryon) or a sandbox "
                         "(sandbox, sb, _SB1), or a client production authid containing prod (acme-prod, reads only).")
     if acct == "client-prod":
         if sub in SC_READ:
@@ -212,11 +212,11 @@ def suitecloud_decision(args, cwd):
         return "deny", (f"SuiteCloud {sub or 'command'} is blocked on a client production account (authid {authid}). "
                         "Only reads are allowed there: " + ", ".join(sorted(SC_READ)) + ". "
                         "Deploy through a sandbox, then the release path.")
-    if acct == "meridian" and level != "lead":
-        return "deny", MERIDIAN_PROD_DENY
+    if acct == "zypheryon" and level != "lead":
+        return "deny", ZYPHERYON_PROD_DENY
     if sub in SC_READ:
         return "allow", ""
-    extra = " This is the Meridian production account." if acct == "meridian" else ""
+    extra = " This is the Zypheryon production account." if acct == "zypheryon" else ""
     return "ask", f"SuiteCloud {sub or 'command'} on {label(acct)} (authid {authid}). Confirm before it runs.{extra}"
 
 

@@ -5,7 +5,7 @@
  */
 
 /**
- * MRD | Print Button UE
+ * ZY | Print Button UE
  *
  * Purpose
  * -------
@@ -18,8 +18,8 @@
  */
 define([], () => {
 
-    const BUTTON_ID = 'custpage_mrd_xyz_print';
-    const CLIENT_SCRIPT_PATH = './mrd_cs_xyz_print.js';
+    const BUTTON_ID = 'custpage_zy_xyz_print';
+    const CLIENT_SCRIPT_PATH = './zy_cs_xyz_print.js';
 
     /**
      * @param {Object} scriptContext
@@ -36,7 +36,7 @@ define([], () => {
             scriptContext.form.clientScriptModulePath = CLIENT_SCRIPT_PATH;
             scriptContext.form.addButton({
                 id: BUTTON_ID,
-                label: 'Print (MRD)',
+                label: 'Print (ZY)',
                 functionName: 'printRecord'
             });
         } catch (e) {

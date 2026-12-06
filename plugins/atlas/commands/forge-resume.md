@@ -1,5 +1,5 @@
 ---
-description: "Reopen a Meridian Forge session from its output folder, to answer open questions, continue the interview, or revise a finished package."
+description: "Reopen a Zypheryon Forge session from its output folder, to answer open questions, continue the interview, or revise a finished package."
 argument-hint: "[optional path to a session folder]"
 model: opus
 allowed-tools:
@@ -17,8 +17,8 @@ allowed-tools:
 You are running `/atlas:forge-resume`. The user may have passed a session folder: $ARGUMENTS
 
 1. Load the `house-rules` and `session-state` skills (Skill tool, or Read `${CLAUDE_PLUGIN_ROOT}/skills/<name>/SKILL.md`).
-2. Find the sessions root with `meridian-env.sh`, then list sessions with `meridian-session.pl list`. If a path was given, use it after confirming it exists and holds `session.json`. Otherwise ask which session to open with the question tool (most recent first).
-3. Show `meridian-session.pl status`, then re-read `inputs/`, `session.json`, `readiness.json` and `interview-log.md`.
+2. Find the sessions root with `zypheryon-env.sh`, then list sessions with `zypheryon-session.pl list`. If a path was given, use it after confirming it exists and holds `session.json`. Otherwise ask which session to open with the question tool (most recent first).
+3. Show `zypheryon-session.pl status`, then re-read `inputs/`, `session.json`, `readiness.json` and `interview-log.md`.
 4. Continue by phase:
    - **intake or interview:** ask whether each open question has an answer now (owners first), update the files, then continue the `interview` skill.
    - **ready or generated:** continue from the next unfinished skill (`generate-code`, `generate-sdf`, `generate-readme`, `generate-docs`, `package`).

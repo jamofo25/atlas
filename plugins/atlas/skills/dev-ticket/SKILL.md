@@ -1,6 +1,6 @@
 ---
 name: dev-ticket
-description: "Submit a ticket to the Meridian Development Tracker in Smartsheet. Use on \"dev ticket\", \"submit a ticket\", \"log a bug for DevPartner\", \"request a development change\", \"add to the dev tracker\". Open to everyone; triage is the devboard skill."
+description: "Submit a ticket to the Zypheryon Development Tracker in Smartsheet. Use on \"dev ticket\", \"submit a ticket\", \"log a bug for DevPartner\", \"request a development change\", \"add to the dev tracker\". Open to everyone; triage is the devboard skill."
 argument-hint: "[client] [what is needed]"
 ---
 
@@ -49,6 +49,6 @@ Only Priority and NetSuite Case # are submitter-set beyond the description field
 2. Get explicit confirmation.
 3. `add_rows` (the plugin asks for permission; that is expected).
 4. Read the row back. Verify the picklist cells (Client, Type, Priority, Status) hold values, not plain text, and Submitted By is a contact. Report any mismatch; do not silently fix.
-5. Return the MRD.#### ID and the row link.
+5. Return the ZY.#### ID and the row link.
 
 Pipe Task Name and Details through `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint_voice.py" -` before the preview and fix any hit.

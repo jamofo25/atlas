@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Solution README helper for Meridian client SDF repos. Reads the repo so the model does not have to.
+"""Solution README helper for Zypheryon client SDF repos. Reads the repo so the model does not have to.
 
 Usage:
-  meridian_readme_scan.py list  <repo>                 solutions and their README status (JSON)
-  meridian_readme_scan.py scan  <repo> <solution>      facts for one solution (JSON)
-  meridian_readme_scan.py check <readme> [--repo R]    structure, voice and secret check of a README (JSON)
+  zypheryon_readme_scan.py list  <repo>                 solutions and their README status (JSON)
+  zypheryon_readme_scan.py scan  <repo> <solution>      facts for one solution (JSON)
+  zypheryon_readme_scan.py check <readme> [--repo R]    structure, voice and secret check of a README (JSON)
 
 Standard library only. Never writes. Exit 1 from check when any error is found."""
 import json, os, re, subprocess, sys
@@ -13,14 +13,14 @@ import xml.etree.ElementTree as ET
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lint_voice import RULES, scan_secrets  # noqa: E402
 
-SOLUTIONS_ROOT = ("SuiteScripts", "Meridian")
+SOLUTIONS_ROOT = ("SuiteScripts", "Zypheryon")
 README = "README.md"
 SECTIONS = ["What it does and why", "How it works", "Scripts and deployments", "Data objects",
             "Dependencies", "Client quirks and preferences", "Known limits and history", "Deploy objects"]
 FIELDS = ["Client", "Status", "Owner", "Backup", "Last updated", "Tickets"]
 ID_RE = re.compile(r"\b(cust(?:body|col|record|entity|item|field|list|om)[a-z]*_[a-z0-9_]+|customscript_[a-z0-9_]+|customdeploy_[a-z0-9_]+|customsearch_[a-z0-9_]+)\b")
 PARAM_RE = re.compile(r"\bcustscript_[a-z0-9_]+\b")
-MRD_RE = re.compile(r"MRD[-.\s]?(\d{4})", re.I)
+ZY_RE = re.compile(r"ZY[-.\s]?(\d{4})", re.I)
 IGNORE_DIRS = {"node_modules", ".git"}
 
 
@@ -104,7 +104,7 @@ def git_facts(repo, folder):
     for a, _, _ in reversed(rows):
         if a not in authors:
             authors.append(a)
-    tickets = sorted({"MRD-" + m for _, _, s in rows for m in MRD_RE.findall(s)})
+    tickets = sorted({"ZY-" + m for _, _, s in rows for m in ZY_RE.findall(s)})
     return {"commits": len(rows), "authors_oldest_first": authors, "first_author": authors[0] if authors else None,
             "first_date": rows[-1][1] if rows else None, "last_date": rows[0][1] if rows else None, "tickets": tickets}
 
@@ -133,7 +133,7 @@ def list_solutions(repo):
     base = solutions_dir(project)
     out = {"project": project, "solutions": [], "loose_files": []}
     if not os.path.isdir(base):
-        return {**out, "note": "no SuiteScripts/Meridian folder; scope by script folder"}
+        return {**out, "note": "no SuiteScripts/Zypheryon folder; scope by script folder"}
     for name in sorted(os.listdir(base)):
         p = os.path.join(base, name)
         if os.path.isfile(p):
@@ -163,7 +163,7 @@ def scan_solution(repo, name):
     data_objs = [objs[p] for p in parents]
     missing = [i for i in referenced if not resolved[i] and not i.startswith(("customscript", "customdeploy", "customsearch"))]
     deps = sorted({d for s in scripts for d in s["dependencies"] if d.startswith("SuiteScripts/") or d.startswith("./") or d.startswith("../")})
-    other = sorted({d.split("/")[2] for d in deps if d.startswith("SuiteScripts/Meridian/") and len(d.split("/")) > 3 and d.split("/")[2] != name})
+    other = sorted({d.split("/")[2] for d in deps if d.startswith("SuiteScripts/Zypheryon/") and len(d.split("/")) > 3 and d.split("/")[2] != name})
     for s in scripts:
         s["file"] = os.path.relpath(s["file"], cab)
     orphans = sorted(fp for fp in fpaths if not any(o["scriptfile"] == fp for o in script_objs))

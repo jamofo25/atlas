@@ -2,16 +2,16 @@ H01	E	*	raw	m	require		@NApiVersion\s+2\.1\b	missing @NApiVersion 2.1
 H02	E	*	raw	m	forbid		@NApiVersion\s+(?!2\.1\b)\S+	API version is not 2.1
 H03	E	*	raw	m	require		@NScriptType\s+(UserEventScript|ClientScript|MapReduceScript|Suitelet|Restlet|ScheduledScript|WorkflowActionScript|Portlet|MassUpdateScript)\b	missing or invalid @NScriptType
 H05	W	*	raw	m	require		@NModuleScope\s+SameAccount\b	missing @NModuleScope SameAccount
-H06a	W	*	raw	m	require		^[ \t]*\*[ \t]*MRD \|[ \t]+\S	header lacks an 'MRD | <Name>' script-record line
-H06b	I	*	raw	m	require		^[ \t]*\*[ \t]*MRD \|[ \t]+\S.*[ \t](UE|CS|MR|SL|RL|SS|WFA|PL|MU)[ \t]*$	script-record line does not end in the type code
+H06a	W	*	raw	m	require		^[ \t]*\*[ \t]*ZY \|[ \t]+\S	header lacks an 'ZY | <Name>' script-record line
+H06b	I	*	raw	m	require		^[ \t]*\*[ \t]*ZY \|[ \t]+\S.*[ \t](UE|CS|MR|SL|RL|SS|WFA|PL|MU)[ \t]*$	script-record line does not end in the type code
 H08	E	*	code	m	forbid		^[ \t]*require\s*\(	top-level require()
 H09	E	*	code	m	require		\bdefine\s*\(\s*\[	no AMD define([
 H10	E	*	code	m	forbid		(?<![\w$.])var\s+[A-Za-z_$]	var declaration
 H11	W	*	code	m	forbid		\]\s*,\s*function\s*\(|\bfunction\s+(getInputData|map|reduce|summarize|beforeLoad|beforeSubmit|afterSubmit|pageInit|fieldChanged|saveRecord|validateField|validateLine|onRequest|get|post|put|execute|onAction)\s*\(	function keyword where arrow function expected
 H12	E	MapReduceScript,MassUpdateScript,Portlet,Restlet,ScheduledScript,Suitelet,UserEventScript,WorkflowActionScript	code	m	forbid		\basync\b|\bawait\b|\bnew\s+Promise\b|\.promise\b	async/await/Promise in server script
 H13	E	*	code	m	forbid		['\"]N/log['\"]	imports N/log (global)
-H14	E	*	code	m	forbid		\b(?!meridianFunctions\b)\w+\s*\.\s*(?:getSavedSearchData|suiteletFieldHelper|submitSubField|isNullOrEmpty)\s*\(	common library alias is not meridianFunctions
-H15	E	*	code	m	forbid		mrd_common_functions\.js['\"]|['\"]\.{1,2}/[^'\"]*mrd_common_functions|['\"]/SuiteScripts/[^'\"]*mrd_common_functions	common library import path style
+H14	E	*	code	m	forbid		\b(?!zypheryonFunctions\b)\w+\s*\.\s*(?:getSavedSearchData|suiteletFieldHelper|submitSubField|isNullOrEmpty)\s*\(	common library alias is not zypheryonFunctions
+H15	E	*	code	m	forbid		zy_common_functions\.js['\"]|['\"]\.{1,2}/[^'\"]*zy_common_functions|['\"]/SuiteScripts/[^'\"]*zy_common_functions	common library import path style
 H16	W	*	code	m	forbid		\b(getInputData|map|reduce|summarize|beforeLoad|beforeSubmit|afterSubmit|pageInit|fieldChanged|saveRecord|validateField|validateLine|postSourcing|sublistChanged|lineInit|validateInsert|validateDelete|onRequest|get|post|put|delete|execute|onAction)\s*:\s*\1\b	verbose return entry (use shorthand { a, b })
 S01	E	*	code	m	forbid		\bsearch\s*\.\s*create\b	search.create
 S02	E	*	code	m	forbid		\.\s*run\s*\(\s*\)\s*\.\s*(each|getRange)\b|\.\s*getRange(\.promise)?\s*\(	run().each / getRange
@@ -36,7 +36,7 @@ E02d	W	MapReduceScript	code	m	require		\.usage\b[\s\S]*\.seconds\b|\.seconds\b[\
 E02e	E	MapReduceScript	code	ms	forbid		\bsummarize\s*(?:=\s*|:\s*)?(?:\(\s*\w*\s*\)\s*=>|function\s*\(\s*\w*\s*\))\s*\{\s*\}	empty summarize
 E02f	E	MapReduceScript	code	m	require		\bsummarize\b	no summarize
 E03	W	*	code	ms	forbid		catch\s*\(\s*\w*\s*\)\s*\{[^{}]*?log\.(audit|debug)\s*\(	log.audit/debug inside catch (use log.error)
-E04	W	*	code	ms	forbid		error\.create\s*\(\s*\{[^}]*?name\s*:\s*['\"](?!MRD_)	error.create name not MRD_*
+E04	W	*	code	ms	forbid		error\.create\s*\(\s*\{[^}]*?name\s*:\s*['\"](?!ZY_)	error.create name not ZY_*
 E05	W	*	code	m	forbid		\blog\.(audit|error|debug|emergency)\s*\([^;]*?['\"]\s*\+	log details built by string concatenation
 E06	W	*	nostr	mi	forbid		\blog\.\w+\s*\([^;]*?\b(?!\w*(?-i:Id|ID|Record|Type|Field|Param|Name|Url|Endpoint)\b)\w*(token|secret|password|passwd|api_?key|bearer|authorization|credential)\w*\b	secret-like identifier passed to log call (review)
 E07	W	Restlet	code	m	forbid		success\s*:\s*false\s*,\s*error\s*:	RESTlet failure uses 'error' key (standard: message)
@@ -50,11 +50,11 @@ C02	E	*	code	m	forbid		\b\d{6,8}[-_](?:[sS][bB]|[rR][pP])\d*\b|\b\d{6,8}\.app\.n
 C03	W	*	code	m	forbid		[A-Za-z0-9._%+\-]+@[A-Za-z0-9\-]+\.[A-Za-z0-9.\-]*[A-Za-z]{2,}	hardcoded email address
 C04	W	*	code	m	forbid		\b(author|folder|employee|recipients?|subsidiary|account|customform|department|classification|location|category|status|currency|terms|vendor|customer|item|role|paymentmethod|entity|class)\s*:\s*['\"]?\d{2,}['\"]?\s*[,}\n]	hardcoded internal id in well-known key
 C06	W	*	code	m	forbid		runtime\.envType|EnvType\.(SANDBOX|PRODUCTION|BETA|INTERNAL)	branching on environment (decision 7: parameters per account only)
-C07	W	*	code	mi	forbid		custscript_(?!\w*_(?:record|id|secret)\b)\w*(?:token|password|passwd|apikey|api_key|bearer)\w*	script parameter holds a raw secret (use an API Secret id parameter, custscript_mrd_<feature>_secret)
+C07	W	*	code	mi	forbid		custscript_(?!\w*_(?:record|id|secret)\b)\w*(?:token|password|passwd|apikey|api_key|bearer)\w*	script parameter holds a raw secret (use an API Secret id parameter, custscript_zy_<feature>_secret)
 K01	E	ClientScript	code	m	forbid		(?<![.\w$])(?:alert|confirm)\s*\(|window\s*\.\s*(?:alert|confirm)\s*\(	alert()/confirm() in client script
-N01	W	*	code	m	forbid		custscript_(?!mrd_)\w+	script parameter id without mrd_ namespace
-N02	W	*	code	m	forbid		custpage_(?!mrd_)\w+	custpage_ id without mrd_ namespace
-N03	W	*	code	m	forbid		(?:scriptId|deploymentId)\s*:\s*['\"](?:customscript|customdeploy)_(?!mrd_)	script/deployment id reference without mrd_
+N01	W	*	code	m	forbid		custscript_(?!zy_)\w+	script parameter id without zy_ namespace
+N02	W	*	code	m	forbid		custpage_(?!zy_)\w+	custpage_ id without zy_ namespace
+N03	W	*	code	m	forbid		(?:scriptId|deploymentId)\s*:\s*['\"](?:customscript|customdeploy)_(?!zy_)	script/deployment id reference without zy_
 N04	I	*	code	m	forbid		\bfunction\s+(?:[A-Z][A-Za-z0-9_]*|[a-z0-9]+_[A-Za-z0-9_]+)\s*\(|\b(?:const|let)\s+[a-z0-9]+_[a-z0-9_]+\s*=\s*(?:async\s*)?\(	function name is not camelCase
 C05	W	*	code	m	forbid		[?&]script=\d+(?:&|&amp;)deploy=\d+	hardcoded Suitelet/RESTlet URL with internal ids (use url.resolveScript)
 C08	W	*	code	mi	forbid		custscript_\w*(?:enabled|disabled|enable|disable|kill|switch)\w*	enabled/kill-switch style parameter (decision 8: deployment status is the only kill switch)
@@ -70,4 +70,4 @@ Q04	W	*	code	m	forbid		(?:log\.debug[\s\S]*?){6}	more than 5 log.debug calls (tr
 R10	W	UserEventScript,Suitelet,Restlet	code	ms	forbid		(?:\bfor\s*\(|\bwhile\s*\(|\.forEach\s*\()[\s\S]{0,500}?\brecord\.(?:load|submitFields|delete|transform)\s*\(	record load/save inside a loop in a UE, Suitelet or RESTlet (11.1: queue a Map/Reduce)
 C09	E	*	code	m	forbid		\b[A-Z][A-Z0-9_]*(?:_IDS?|_LOCATION|_CATEGORY|_STATUS|_ACCOUNT|_SUBSIDIARY|_FORM|_FOLDER|_ROLE|_EMPLOYEE|_DEPARTMENT|_CLASS|_ITEM|_VENDOR|_CUSTOMER)\s*=\s*[\'"]?\d+[\'"]?\s*;	numeric internal ID held in a constant (11.1: use a script parameter)
 DOM1	W	*	code	ms	forbid		\.innerHTML\s*\+?=\s*[^;]*?\$\{(?!\s*esc\s*\()	innerHTML built with an unescaped template value (ui-standards: escape with esc())
-UI1	W	*	raw	m	require	class=["']mrd-app\b	id=["']mrd-loader["']	UI page has no Meridian loader (conventions 9.3: include mrd_loader.html and call mrdLoader.show before the first data call)
+UI1	W	*	raw	m	require	class=["']zy-app\b	id=["']zy-loader["']	UI page has no Zypheryon loader (conventions 9.3: include zy_loader.html and call zyLoader.show before the first data call)

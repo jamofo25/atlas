@@ -5,7 +5,7 @@
  */
 
 /**
- * MRD | Order Default UE
+ * ZY | Order Default UE
  *
  * Purpose
  * -------
@@ -19,14 +19,14 @@
  *
  * Script Parameters
  * -----------------
- * custscript_mrd_xyz_search   (List/Record - Saved Search)
+ * custscript_zy_xyz_search   (List/Record - Saved Search)
  *     Lookup search. Columns must be labeled: internal_id, default_value.
  */
-define(['N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_common_functions'],
-    (record, runtime, meridianFunctions) => {
+define(['N/record', 'N/runtime', 'SuiteScripts/Zypheryon/CommonFunctions/zy_common_functions'],
+    (record, runtime, zypheryonFunctions) => {
 
-    const PARAM_SEARCH = 'custscript_mrd_xyz_search';
-    const FIELD_DEFAULT = 'custbody_mrd_xyz_default';
+    const PARAM_SEARCH = 'custscript_zy_xyz_search';
+    const FIELD_DEFAULT = 'custbody_zy_xyz_default';
 
     /**
      * @param {Object} scriptContext
@@ -43,16 +43,16 @@ define(['N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_comm
         try {
             const newRecord = scriptContext.newRecord;
             const searchId = runtime.getCurrentScript().getParameter({ name: PARAM_SEARCH });
-            if (meridianFunctions.isNullOrEmpty(searchId)) {
+            if (zypheryonFunctions.isNullOrEmpty(searchId)) {
                 throw new Error(`Missing script parameter: ${PARAM_SEARCH}`);
             }
 
             const customerId = newRecord.getValue({ fieldId: 'entity' });
-            if (meridianFunctions.isNullOrEmpty(customerId)) {
+            if (zypheryonFunctions.isNullOrEmpty(customerId)) {
                 return;
             }
 
-            const results = meridianFunctions.getSavedSearchData(searchId, [
+            const results = zypheryonFunctions.getSavedSearchData(searchId, [
                 { Name: 'internalid', Operator: 'anyof', Values: [customerId] }
             ]);
             if (!results.length) {

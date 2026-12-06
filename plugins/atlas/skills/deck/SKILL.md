@@ -1,6 +1,6 @@
 ---
 name: deck
-description: "Build a Meridian-branded PowerPoint deck: prospect intros and pitches, kickoffs, steering committee and status decks, training and internal team decks. Use for any request for a deck, slides, a presentation, or a PowerPoint. Outline first, then a branded .pptx."
+description: "Build a Zypheryon-branded PowerPoint deck: prospect intros and pitches, kickoffs, steering committee and status decks, training and internal team decks. Use for any request for a deck, slides, a presentation, or a PowerPoint. Outline first, then a branded .pptx."
 argument-hint: "[client or internal] [topic]"
 ---
 
@@ -51,6 +51,6 @@ The user approves or edits the outline. Do not build until they approve it.
 ## 6. Review and save
 - **Client-facing:** run `qa-gate` on the filled text (output type deck, client slug) and fix every FAIL before the user sees it.
 - **Client deck:** save with the deliver skill (type Deck). **Internal deck, or a prospect with no client folder yet:** save to the destination the user picked in step 2 (ask it there for prospects too); never into a client folder.
-- File name `Meridian - [Client] - [Deck Title] Deck.pptx` (internal: `Meridian - Internal - [Deck Title] Deck.pptx`) per `standards/doc-naming.md`. Offer a PDF copy (`soffice --headless --convert-to pdf`) for sending.
+- File name `Zypheryon - [Client] - [Deck Title] Deck.pptx` (internal: `Zypheryon - Internal - [Deck Title] Deck.pptx`) per `standards/doc-naming.md`. Offer a PDF copy (`soffice --headless --convert-to pdf`) for sending.
 - Client-facing decks end with the verification checklist in chat: uncertain names, attribution gaps, figures to confirm, unresolved assumptions.
 - Context write-back per the client-context skill (client decks only).

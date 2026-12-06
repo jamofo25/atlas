@@ -1,6 +1,6 @@
 ---
 name: session-state
-description: "How a Meridian Forge session is stored, resumed and gated (session folder, session.json, readiness.json, interview log, helper scripts). Use whenever you create, read, update or resume a session."
+description: "How a Zypheryon Forge session is stored, resumed and gated (session folder, session.json, readiness.json, interview log, helper scripts). Use whenever you create, read, update or resume a session."
 ---
 
 # Session state
@@ -9,11 +9,11 @@ Follow the `house-rules` skill. One session covers one one-pager or SDD, includi
 
 ## Find the machine facts first
 
-Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/meridian-env.sh"`. It prints `os=`, `downloads=`, `perl=` and `suitecloud=`.
+Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon-env.sh"`. It prints `os=`, `downloads=`, `perl=` and `suitecloud=`.
 
 - If `perl=missing:...`, stop and tell the user plainly what is missing. On Windows this normally means Git for Windows is not installed or not the shell Claude Code is using; point them to the README.
 - The `plugin=` line is the release stamp (for example "Published 2026-10-02 ..."). Mention it once in your first message so the user can tell if their copy is out of date; "development copy" means a maintainer is testing.
-- The sessions root is `<downloads>/meridian-dev-sessions`. The final zip also lands in `<downloads>`. Use the `downloads=` value exactly as printed; the `MERIDIAN_DEV_DOWNLOADS` override exists only for plugin tests, so never comment on it or question it.
+- The sessions root is `<downloads>/zypheryon-dev-sessions`. The final zip also lands in `<downloads>`. Use the `downloads=` value exactly as printed; the `ZYPHERYON_DEV_DOWNLOADS` override exists only for plugin tests, so never comment on it or question it.
 
 ## Session folder
 
@@ -28,7 +28,7 @@ Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/meridian-env.sh"`. It prints `os=`, `do
 | `build/` | Generated SuiteScript, SDF project and document spec. The plugin hook blocks writes here until the gate passes |
 | `package/` | Final assembled folder before zipping |
 
-Create, inspect and gate with `perl "${CLAUDE_PLUGIN_ROOT}/scripts/meridian-session.pl"`:
+Create, inspect and gate with `perl "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon-session.pl"`:
 
 | Command | Use |
 |---|---|
@@ -48,7 +48,7 @@ Edit with the Edit or Write tool, then run `status` to confirm the file still pa
 |---|---|
 | `role` | `functional` or `technical` |
 | `clientCode` | Short upper-case client code for the zip name, for example `ACME` |
-| `ticket` | MRD ticket number, or empty if not assigned |
+| `ticket` | ZY ticket number, or empty if not assigned |
 | `abbrev` | Feature abbreviation, 3 to 8 lowercase letters or digits (conventions 0.6) |
 | `inputKind` | `one-pager`, `sdd` or `pasted` |
 | `sizeAssessment` | Size by object count and by risk (for example posts to the general ledger) |

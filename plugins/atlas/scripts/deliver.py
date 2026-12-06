@@ -14,7 +14,7 @@ The Clients root is `clients_root` in the Atlas config (the synced General > Cli
       the copy is refused (exit 6) and a comparison of the current shared drive file against the
       new one prints on stdout (modified date, size, added and removed lines). After the user
       approves, rerun with --replace to overwrite. The name should follow standards/doc-naming.md
-      ("Meridian - <Client> - <Project> <Type>.ext"); a name that does not prints WARN lines.
+      ("Zypheryon - <Client> - <Project> <Type>.ext"); a name that does not prints WARN lines.
       A missing folder is refused unless --create-dir is passed. .docx, .md and .txt are linted
       first: a secret blocks the copy; voice and internal.md overlap print as WARN lines on
       stderr. Prints the final absolute path on stdout.
@@ -172,8 +172,8 @@ def name_issues(name):
     if re.search(r" v\d+( Draft)?$", stem, re.I):
         issues.append("no version suffix; record the version in Document Control or project.md")
     parts = stem.split(" - ")
-    if len(parts) != 3 or parts[0] != "Meridian" or not parts[1].strip() or not parts[2].strip():
-        issues.append("expected 'Meridian - <Client> - <Project> <Type>'")
+    if len(parts) != 3 or parts[0] != "Zypheryon" or not parts[1].strip() or not parts[2].strip():
+        issues.append("expected 'Zypheryon - <Client> - <Project> <Type>'")
         return issues
     client, rest = parts[1], parts[2]
     if rest.endswith(" Draft"):

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build or read an Meridian estimate sheet (templates/estimation-template.xlsx).
+"""Build or read an Zypheryon estimate sheet (templates/estimation-template.xlsx).
 
   build_estimate.py build --data <json> --out <xlsx> [--template <xlsx>]
   build_estimate.py read  --file <xlsx>
@@ -229,7 +229,7 @@ def fill_tab(wb, area, rows):
     total_row = n + 2
     for i, e in enumerate(entries):
         r = i + 2
-        vals = ["MRD.%03d" % (i + 1)] + [e["text"][f] or None for f in spec["text"]]
+        vals = ["ZY.%03d" % (i + 1)] + [e["text"][f] or None for f in spec["text"]]
         vals += [e["hours"][p] for p in spec["phases"]]
         vals.append("=SUM(%s%d:%s%d)" % (col_letter(fh), r, col_letter(tc - 1), r))
         for c, v in enumerate(vals, 1):
@@ -334,7 +334,7 @@ def cmd_read(a):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Build or read an Meridian estimate sheet")
+    ap = argparse.ArgumentParser(description="Build or read an Zypheryon estimate sheet")
     sub = ap.add_subparsers(dest="cmd", required=True)
     b = sub.add_parser("build")
     b.add_argument("--data", required=True)

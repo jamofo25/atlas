@@ -1,6 +1,6 @@
 ---
 name: recap
-description: "Build a Meridian meeting recap from Read AI data. Use when the user asks for a recap, meeting recap, status meeting recap, or recap email for any client or internal meeting, even if they don't name the meeting precisely."
+description: "Build a Zypheryon meeting recap from Read AI data. Use when the user asks for a recap, meeting recap, status meeting recap, or recap email for any client or internal meeting, even if they don't name the meeting precisely."
 argument-hint: "[client] [meeting or date]"
 ---
 
@@ -26,11 +26,11 @@ Send the meeting ID to `meeting-analyst`. It pulls the meeting (transcript only 
 - Attendance and recipients come from the Outlook invite, not Read AI.
 
 ## 4. Internal vs client-facing
-- All attendees @meridian-consulting.example: internal variant, named owners in bullets. Same Decisions Made, Action Items, Risks format as every recap; only an external status meeting recap adds Budget Metrics.
+- All attendees @zypheryon.example: internal variant, named owners in bullets. Same Decisions Made, Action Items, Risks format as every recap; only an external status meeting recap adds Budget Metrics.
 - Any external attendee: client-facing. Exclude everything in `internal.md` and anything about budget internals, staffing, politics, escalations.
 
 ## 5. Build
-- Group Action Items by party (Meridian / client). Decisions Made and Risks are always flat bullet lists with no sub-labels or nesting; name the workstream inside the bullet only where it helps.
+- Group Action Items by party (Zypheryon / client). Decisions Made and Risks are always flat bullet lists with no sub-labels or nesting; name the workstream inside the bullet only where it helps.
 - Decisions Made: real decisions plus brief or soft ones (agreed plans, processes, priorities), past tense, complete. Never open policy questions. Only `firm` decisions go to `decisions.md`.
 - Outlook connector cannot style tables (see `standards/recap-format.md`). Create the Budget Metrics table plain and add "Apply table borders and header fill in Outlook" to the checklist.
 - Budget Metrics: include ONLY in an external status meeting recap (the client's recurring status meeting, e.g. "Weekly Status Meeting"). Leave the whole section out for working sessions, design sessions, internal meetings, and any other recap. When in doubt about the meeting type, ask.

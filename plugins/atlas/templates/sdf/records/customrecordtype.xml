@@ -83,6 +83,6 @@
       <storevalue>T</storevalue>
       <subtab></subtab>
     </customrecordcustomfield>
-    <!-- DELETE: one customrecordcustomfield block per field of this record. FIELD_TYPE values seen in real exports: TEXT, INTEGER, EMAIL, SELECT, CLOBTEXT, DATETIMETZ, CHECKBOX (defaultchecked T or F). applyformatting is T only for INTEGER. SELECT needs SELECT_RECORD_TYPE ([scriptid=customlist_mrd_x] or a negative record ID such as -4 for Employee) and ON_PARENT_DELETE NO_ACTION or SET_NULL; other types leave both empty. A default list value goes in defaultselection as [scriptid=customlist_mrd_x.1]. Field IDs use custrecord_mrd_<abbrev>_<purpose>. -->
+    <!-- DELETE: one customrecordcustomfield block per field of this record. FIELD_TYPE values seen in real exports: TEXT, INTEGER, EMAIL, SELECT, CLOBTEXT, DATETIMETZ, CHECKBOX (defaultchecked T or F). applyformatting is T only for INTEGER. SELECT needs SELECT_RECORD_TYPE ([scriptid=customlist_zy_x] or a negative record ID such as -4 for Employee) and ON_PARENT_DELETE NO_ACTION or SET_NULL; other types leave both empty. A default list value goes in defaultselection as [scriptid=customlist_zy_x.1]. Field IDs use custrecord_zy_<abbrev>_<purpose>. -->
   </customrecordcustomfields>
 </customrecordtype>

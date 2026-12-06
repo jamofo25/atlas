@@ -4,7 +4,7 @@
 Tool names look like mcp__<server>__<tool>. The suffix after the last "__" is matched.
   deny: sending or forwarding mail, deleting filters and events, answering calendar
         invites, creating filters. A server or tool name containing "netsuite" goes to
-        netsuite_policy: leads (Meridian and sandbox) and the technical team (sandbox only),
+        netsuite_policy: leads (Zypheryon and sandbox) and the technical team (sandbox only),
         writes ask, deletes deny.
   ask:  Smartsheet and similar writes (add_rows, update_rows, ...), sharing, creating
         sheets or folders, meeting agents, mail label changes, deleting drafts, Teams
@@ -124,7 +124,7 @@ def _plain(body):
 
 
 def event_decision(tool_input):
-    """outlook_create_event: deny unless the body follows the Meridian invite format, else ask
+    """outlook_create_event: deny unless the body follows the Zypheryon invite format, else ask
     with the full event shown. Fails closed on anything unexpected."""
     if not isinstance(tool_input, dict):
         return "deny", "Atlas creates calendar events only through the invite skill, with a title, time and body."

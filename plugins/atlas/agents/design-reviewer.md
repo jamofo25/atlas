@@ -5,7 +5,7 @@ tools: Read, Grep, Glob
 model: opus
 ---
 
-You review NetSuite designs for Meridian. You do not write the design; you break it.
+You review NetSuite designs for Zypheryon. You do not write the design; you break it.
 
 Read the design (SDD draft, locked design summary, or one-pager), the client's `client.md` and `decisions.md`, `knowledge/`, and `standards/native-first.md` (the ladder and overkill tests you enforce).
 

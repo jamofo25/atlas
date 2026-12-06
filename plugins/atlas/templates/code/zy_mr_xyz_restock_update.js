@@ -5,7 +5,7 @@
  */
 
 /**
- * MRD | Restock Flag Update MR
+ * ZY | Restock Flag Update MR
  *
  * Purpose
  * -------
@@ -22,14 +22,14 @@
  *
  * Script Parameters
  * -----------------
- * custscript_mrd_xyz_search   (List/Record - Saved Search)
+ * custscript_zy_xyz_search   (List/Record - Saved Search)
  *     Item receipt line search. Columns must be labeled: internal_id, line_id.
  */
-define(['N/error', 'N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_common_functions'],
-    (error, record, runtime, meridianFunctions) => {
+define(['N/error', 'N/record', 'N/runtime', 'SuiteScripts/Zypheryon/CommonFunctions/zy_common_functions'],
+    (error, record, runtime, zypheryonFunctions) => {
 
-    const PARAM_SEARCH = 'custscript_mrd_xyz_search';
-    const FIELD_ERROR = 'custbody_mrd_xyz_error';
+    const PARAM_SEARCH = 'custscript_zy_xyz_search';
+    const FIELD_ERROR = 'custbody_zy_xyz_error';
     const MAX_ERROR_LENGTH = 3900;
 
     // ------------------------------------------------------------------
@@ -46,10 +46,10 @@ define(['N/error', 'N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctio
             searchId: script.getParameter({ name: PARAM_SEARCH })
         };
 
-        const missing = Object.keys(params).filter((key) => meridianFunctions.isNullOrEmpty(params[key]));
+        const missing = Object.keys(params).filter((key) => zypheryonFunctions.isNullOrEmpty(params[key]));
         if (missing.length) {
             throw error.create({
-                name: 'MRD_XYZ_MISSING_PARAM',
+                name: 'ZY_XYZ_MISSING_PARAM',
                 message: `Missing required script parameter(s): ${missing.join(', ')}. Set them on the MR deployment.`,
                 notifyOff: false
             });
@@ -87,7 +87,7 @@ define(['N/error', 'N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctio
     const getInputData = (inputContext) => {
         try {
             const params = getScriptParams();
-            const results = meridianFunctions.getSavedSearchData(params.searchId);
+            const results = zypheryonFunctions.getSavedSearchData(params.searchId);
             log.audit('Rows returned by search', { searchId: params.searchId, rows: results.length });
             return results;
         } catch (e) {
@@ -109,7 +109,7 @@ define(['N/error', 'N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctio
             // internal_id_value is the saved search column label + _value
             const result = JSON.parse(mapContext.value);
 
-            if (meridianFunctions.isNullOrEmpty(result.internal_id_value) || meridianFunctions.isNullOrEmpty(result.line_id_value)) {
+            if (zypheryonFunctions.isNullOrEmpty(result.internal_id_value) || zypheryonFunctions.isNullOrEmpty(result.line_id_value)) {
                 log.error('Error in Map Stage', `Row is missing internal_id or line_id: ${mapContext.value}`);
                 return;
             }

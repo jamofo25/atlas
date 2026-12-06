@@ -106,7 +106,7 @@ async function buildSow(data, opts = {}) {
     X.replaceInPara(X.findPara(body, /^Once this/), [[/\$X/, val(fees.deposit)], [/\$X/, val(fees.balance)]]);
   } else {
     const hrs = fees.hours || {};
-    X.replaceInPara(X.findPara(body, /^Meridian is estimating a total of/), [[/\bX hours/, val(data.estimatedHours) + ' hours']]);
+    X.replaceInPara(X.findPara(body, /^Zypheryon is estimating a total of/), [[/\bX hours/, val(data.estimatedHours) + ' hours']]);
     const tbl = tables.find((t) => /Estimated Hours and Fees/.test(X.paraText(X.rowsOf(t)[0])));
     const map = { Design: 'design', Configuration: 'configuration', Development: 'development', UAT: 'uat', Training: 'training', Cutover: 'cutover', Support: 'support', 'Hourly Totals': 'total' };
     let anyTbd = false;
@@ -140,7 +140,7 @@ async function buildSow(data, opts = {}) {
   const sc = X.cellsOf(X.rowsOf(sig)[0]);
   const clientName = data.clientLegalName || data.client;
   const clientSigner = C.need(data, 'clientSigner');
-  const meridianSigner = data.meridianSigner || 'Authorized Signatory';
+  const zypheryonSigner = data.zypheryonSigner || 'Authorized Signatory';
   const sigParas = (cell, party, signer) => {
     const p = X.kids(cell, 'p');
     if (party) X.setRunsText(p[0], [party]);
@@ -148,7 +148,7 @@ async function buildSow(data, opts = {}) {
     X.setRunsText(s, [signer]);
   };
   sigParas(sc[0], clientName, clientSigner);
-  sigParas(sc[1], null, meridianSigner);
+  sigParas(sc[1], null, zypheryonSigner);
 
   X.paginate(pkg);
   X.applyBrandType(pkg);

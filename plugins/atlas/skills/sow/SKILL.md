@@ -1,6 +1,6 @@
 ---
 name: sow
-description: "Produce a Meridian Statement of Work or Change Order (Fixed Fee or Time and Materials). Use when the user asks for a SOW, CO, change order, or estimate document."
+description: "Produce a Zypheryon Statement of Work or Change Order (Fixed Fee or Time and Materials). Use when the user asks for a SOW, CO, change order, or estimate document."
 argument-hint: "[client] [topic] [ff|tm]"
 ---
 
@@ -35,7 +35,7 @@ Push back per `standards/native-first.md` if deliverables imply custom work wher
 - Process Overview: titled Lucid diagrams only (flow skill), PNG 6.9in wide, no narrative.
 - Scope and Deliverables nested up to 3 levels. Out of Scope only when the user asks for it or provides items.
 - Pricing never invented: Total Fee, 50% split, balance, and T&M hours are `PRICING-PROVIDE-BEFORE-SENDING` unless the effective role (from `team/roles.md`) is pm or lead and the user supplied the numbers. T&M uses the template's native Estimated Hours and Fees table.
-- Signature block: client signer from `client.md`, Meridian signer your authorized signatory (name it in the roster or profile), acceptance date blank.
+- Signature block: client signer from `client.md`, Zypheryon signer your authorized signatory (name it in the roster or profile), acceptance date blank.
 - Write `data.json` per the `${CLAUDE_PLUGIN_ROOT}/lib/docx/README.md` schema (kind sow|co, pricing ff|tm). For T&M, `fees.hours` takes the estimate's phase hours, oversight hours, and hourly total from step 0, and `fees.oversightPct` is the estimate's oversight % times 100. `estimatedHours` is the hourly total. The doc-producer agent fills the template, renders, and lints the filled content. Inspect the render.
 - Before showing the user, run `qa-gate` on the `data.json` content (client slug, type SOW or CO) and fix every FAIL; re-run doc-producer after content fixes. Doc-producer reports lint and secret-scan results; resolve wording hits yourself.
 - Save with the deliver skill (type SOW or CO). SOWs and COs go in the project folder.

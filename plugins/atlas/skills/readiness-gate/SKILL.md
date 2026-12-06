@@ -1,11 +1,11 @@
 ---
 name: readiness-gate
-description: "The hard gate between the Meridian Forge interview and any code or deployment content. Checks the six readiness items with evidence, shows a short design summary, and gets the user's explicit confirmation before generation. Use when the interview looks complete."
+description: "The hard gate between the Zypheryon Forge interview and any code or deployment content. Checks the six readiness items with evidence, shows a short design summary, and gets the user's explicit confirmation before generation. Use when the interview looks complete."
 ---
 
 # Readiness gate
 
-Follow `house-rules` and `session-state`. Nothing is generated until `meridian-session.pl gate` passes.
+Follow `house-rules` and `session-state`. Nothing is generated until `zypheryon-session.pl gate` passes.
 
 ## 1. Check the six items
 
@@ -41,7 +41,7 @@ Show a short summary, tables first:
 
 Ask with the question tool: "Lock this design and generate?" with options "Yes, generate" and "No, I want changes". Only a clear yes counts. If the answer is no or anything else, return to the interview.
 
-On yes, run `perl "${CLAUDE_PLUGIN_ROOT}/scripts/meridian-session.pl" approve "<session>" "<user name>"`. If it refuses, fix the missing evidence. Then run `gate` and confirm it prints `GATE PASS`. Only then move to `generate-code`.
+On yes, run `perl "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon-session.pl" approve "<session>" "<user name>"`. If it refuses, fix the missing evidence. Then run `gate` and confirm it prints `GATE PASS`. Only then move to `generate-code`.
 
 ## Revisions after approval
 

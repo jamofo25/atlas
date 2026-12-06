@@ -109,7 +109,7 @@ class Place(Base):
     def files(self, d):
         return sorted(f for f in os.listdir(d) if os.path.isfile(os.path.join(d, f)))
 
-    GOOD = "Meridian - Acme Industries - Order Sync SDD.md"
+    GOOD = "Zypheryon - Acme Industries - Order Sync SDD.md"
 
     def test_existing_name_stops_and_shows_comparison(self):
         dest = os.path.join(self.root, "Globex")
@@ -143,7 +143,7 @@ class Place(Base):
 
     def test_binary_existing_file_reports_date_and_size_only(self):
         dest = os.path.join(self.root, "Globex")
-        name = "Meridian - Acme Industries - Order Sync Flow.png"
+        name = "Zypheryon - Acme Industries - Order Sync Flow.png"
         os.makedirs(dest, exist_ok=True)
         with open(os.path.join(dest, name), "wb") as f:
             f.write(b"\x89PNG-old")
@@ -158,8 +158,8 @@ class Place(Base):
         dest = os.path.join(self.root, "Globex")
         good = self.place(self.src(), dest, "--name", self.GOOD)
         self.assertNotIn("WARN name", good.stderr)
-        for bad in ("order-sync-sdd-2026-11-30.md", "Meridian - Acme - order-sync SOW.md",
-                    "Meridian - Acme Industries - Order Sync SDD v2.md", "Meridian - Acme Industries - Order Sync.md"):
+        for bad in ("order-sync-sdd-2026-11-30.md", "Zypheryon - Acme - order-sync SOW.md",
+                    "Zypheryon - Acme Industries - Order Sync SDD v2.md", "Zypheryon - Acme Industries - Order Sync.md"):
             p = self.place(self.src(), dest, "--name", bad)
             self.assertEqual(p.returncode, 0, p.stderr)
             self.assertIn("WARN name", p.stderr, bad)

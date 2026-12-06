@@ -12,11 +12,11 @@ function Test-Dir([string]$p) {
 
 function Get-FromKnownFolderApi {
     # Blocked in Constrained Language Mode (AppLocker/WDAC): Add-Type cannot compile C# there.
-    if (-not ('MeridianKnownFolder' -as [type])) {
+    if (-not ('ZypheryonKnownFolder' -as [type])) {
         Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
-public static class MeridianKnownFolder {
+public static class ZypheryonKnownFolder {
     [DllImport("shell32.dll", CharSet = CharSet.Unicode)]
     private static extern int SHGetKnownFolderPath([MarshalAs(UnmanagedType.LPStruct)] Guid rfid, uint dwFlags, IntPtr hToken, out IntPtr ppszPath);
     public static string Get(Guid id) {
@@ -28,7 +28,7 @@ public static class MeridianKnownFolder {
 }
 '@
     }
-    return [MeridianKnownFolder]::Get([Guid]$guid)
+    return [ZypheryonKnownFolder]::Get([Guid]$guid)
 }
 
 function Get-FromShellApplication {

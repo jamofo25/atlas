@@ -5,13 +5,13 @@
   <notifyadmins>F</notifyadmins>
   <notifyemails></notifyemails>
   <notifyowner>T</notifyowner>
-  <scriptfile>[/SuiteScripts/Meridian/{{FEATURE_FOLDER}}/{{SCRIPT_FILE}}]</scriptfile>
+  <scriptfile>[/SuiteScripts/Zypheryon/{{FEATURE_FOLDER}}/{{SCRIPT_FILE}}]</scriptfile>
   <!-- DELETE: insert the scriptcustomfields fragment here; every Map/Reduce reads its saved search from a parameter; remove this marker -->
   <scriptdeployments>
     <scriptdeployment scriptid="{{DEPLOY_ID}}">
       <buffersize>1</buffersize>
       <concurrencylimit>1</concurrencylimit>
-      <!-- DELETE: one child element per script parameter, named after the parameter ID, holding its value (for example [scriptid=customsearch_mrd_x]); leave empty when the value is set in the account -->
+      <!-- DELETE: one child element per script parameter, named after the parameter ID, holding its value (for example [scriptid=customsearch_zy_x]); leave empty when the value is set in the account -->
       <isdeployed>T</isdeployed>
       <loglevel>AUDIT</loglevel>
       <queueallstagesatonce>T</queueallstagesatonce>

@@ -1,6 +1,6 @@
 ---
 name: sdd
-description: "Run the Meridian SDD design interview and produce a Solution Design Document. Use when the user asks for an SDD, solution design, or design doc. Never draft before the interview gates pass."
+description: "Run the Zypheryon SDD design interview and produce a Solution Design Document. Use when the user asks for an SDD, solution design, or design doc. Never draft before the interview gates pass."
 argument-hint: "[client] [feature]"
 ---
 
@@ -21,7 +21,7 @@ An SDD is a stress-tested design, not a transcription. The user (or the requeste
 Follow `standards/native-first.md`: work down the ladder (native setup, then no-code tools, then a SuiteApp the client owns, then script) and apply its overkill tests. For each requirement, ask whether native NetSuite covers it: saved search, workflow, custom form, custom field with sourcing/defaulting, approval routing, native transaction flow, SuiteFlow, CSV import, standard reports, an existing bundle or SuiteApp already in the account. If native gets 90% of the way, propose it and say what the client gives up. Ask the user what already exists in the account (never query NetSuite).
 
 ## 2. Simplicity pass
-Trim to the simplest design that meets the testable requirements. Name what you cut and why. Push hard; The user or the requester can override with a stated reason; log it per the Overrides section of `standards/native-first.md` (neutral line in `decisions.md`, "against Meridian advice" line in `internal.md`).
+Trim to the simplest design that meets the testable requirements. Name what you cut and why. Push hard; The user or the requester can override with a stated reason; log it per the Overrides section of `standards/native-first.md` (neutral line in `decisions.md`, "against Zypheryon advice" line in `internal.md`).
 
 ## 3. Design interview (batch questions, as many rounds as needed)
 Cover at minimum:
@@ -36,7 +36,7 @@ Cover at minimum:
 - Manual fallback if the automation is down
 
 For every proposed approach, name at least two alternatives and why they lose. Unanswerable questions become open questions with an owner. Ask the user every candidate question in chat first (AskUserQuestion, batched, with a "Can't answer, keep as open question" option); their answers go in as design facts, and only genuine client decisions or what they cannot answer go in the doc.
-- Always ask who the Meridian technical lead is for this project. That person goes in the Approval and Sign-Off table. No default name; if unanswered, leave it as an open question with an owner.
+- Always ask who the Zypheryon technical lead is for this project. That person goes in the Approval and Sign-Off table. No default name; if unanswered, leave it as an open question with an owner.
 
 ### 3b. Build detail round (once scripts are typed, one batched round per script)
 Section 4.4 is the developer specification, so collect for each script (format in `standards/sdd-format.md`, 4.4):
@@ -82,7 +82,7 @@ Before drafting, show the user the locked design summary (components table + ope
 - Write the content to `data.json` per the `${CLAUDE_PLUGIN_ROOT}/lib/docx/README.md` schema (SDD). The 4.2 `technical.details` paragraph ends with the "Native options considered" sentence from `standards/native-first.md`. Each `scripts[]` item carries `deployments`, `searches`, and `operations` from the build detail round, and each `outline[]` function carries `steps` plus `input`, `output`, `mappings`, and `payload` where they apply. Put field mappings on the function (`outline[].mappings`), not on the script. Section list and order: `standards/sdd-format.md`.
 - Hand off to the doc-producer agent: it fills `${CLAUDE_PLUGIN_ROOT}/templates/template-sdd.docx`, renders to PNG, and runs `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint_voice.py" --design` on the filled content. Inspect the render.
 - Before showing the user, run `qa-gate` on the `data.json` content (client slug, type SDD) and fix every FAIL; re-run doc-producer after content fixes. Doc-producer reports lint and secret-scan results; resolve wording hits yourself.
-- Save the final document with the deliver skill (type SDD). Name per `standards/doc-naming.md` (`Meridian - <Client> - <Feature> SDD.docx`). Drafts stay in `~/.atlas/work/<slug>/<project>/` with ` Draft` before the extension. On a revision, add the Document Control row for the new version and change.
+- Save the final document with the deliver skill (type SDD). Name per `standards/doc-naming.md` (`Zypheryon - <Client> - <Feature> SDD.docx`). Drafts stay in `~/.atlas/work/<slug>/<project>/` with ` Draft` before the extension. On a revision, add the Document Control row for the new version and change.
 - Then build the estimate sheet with the estimate skill, from this SDD's script outlines (4.4), configuration items (4.2 and section 5), and integrations (4.3). Every SDD ships with one.
 
 ## 7. Handoff

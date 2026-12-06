@@ -1,7 +1,7 @@
 # [Client Name]
 
 ## Overview
-- Meridian lead: 
+- Zypheryon lead: 
 - Industry / what they do:
 - Engagement type: (managed services, project, ad-hoc support)
 - Relationship tone notes (client-safe):

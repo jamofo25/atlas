@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# meridian-repo.sh - read-only inspection and safe staging helpers for pushing a generated package to a client repo.
+# zypheryon-repo.sh - read-only inspection and safe staging helpers for pushing a generated package to a client repo.
 # It never commits, pushes or opens a PR; the publish-github skill does that after the user confirms.
 #
-#   meridian-repo.sh inspect <repo>                          facts about a local clone
-#   meridian-repo.sh plan    <repo> <sdf-dir> <package-dir>  list NEW and CHANGED files without touching anything
-#   meridian-repo.sh stage   <repo> <branch> <sdf-dir> <package-dir>
+#   zypheryon-repo.sh inspect <repo>                          facts about a local clone
+#   zypheryon-repo.sh plan    <repo> <sdf-dir> <package-dir>  list NEW and CHANGED files without touching anything
+#   zypheryon-repo.sh stage   <repo> <branch> <sdf-dir> <package-dir>
 #                                                         create <branch> from the default branch and copy files in
 # <sdf-dir> is the folder inside the repo that holds suitecloud.config.js and src/ (relative to the repo root,
 # or "." ). <package-dir> is the unzipped package folder containing sdf-project/ and solution-readme/.
@@ -13,7 +13,7 @@
 set -euo pipefail
 cmd="${1:-}"; repo="${2:-}"
 die() { echo "ERROR: $*" >&2; exit 2; }
-[ -n "$cmd" ] && [ -n "$repo" ] || die "usage: meridian-repo.sh inspect|plan|stage <repo> ..."
+[ -n "$cmd" ] && [ -n "$repo" ] || die "usage: zypheryon-repo.sh inspect|plan|stage <repo> ..."
 [ -d "$repo/.git" ] || die "not a git clone: $repo"
 repo="$(cd "$repo" && pwd)"
 
@@ -51,8 +51,8 @@ case "$cmd" in
     dest="$repo/$sdf/src"
     if [ "$cmd" = stage ]; then
       [ -n "$branch" ] || die "missing branch name"
-      [[ "$branch" =~ ^(feature|hotfix)/MRD-[0-9]{4}(-[a-z0-9-]+)?$ || "$branch" =~ ^bugfix/[a-z0-9][a-z0-9-]*$ ]] \
-        || die "branch '$branch' does not follow decision 12: feature/MRD-####, hotfix/MRD-#### or bugfix/<short-desc>"
+      [[ "$branch" =~ ^(feature|hotfix)/ZY-[0-9]{4}(-[a-z0-9-]+)?$ || "$branch" =~ ^bugfix/[a-z0-9][a-z0-9-]*$ ]] \
+        || die "branch '$branch' does not follow decision 12: feature/ZY-####, hotfix/ZY-#### or bugfix/<short-desc>"
       [ -z "$(git -C "$repo" status --porcelain)" ] || die "the working tree has uncommitted changes; clean it first"
       db="$(default_branch)"
       git -C "$repo" fetch -q origin
@@ -73,7 +73,7 @@ case "$cmd" in
     readmes=0
     for rd in "$pkg"/solution-readme/*/; do
       [ -f "${rd}README.md" ] || continue
-      feat="$(basename "$rd")"; rrel="FileCabinet/SuiteScripts/Meridian/$feat/README.md"
+      feat="$(basename "$rd")"; rrel="FileCabinet/SuiteScripts/Zypheryon/$feat/README.md"
       if [ ! -e "$dest/$rrel" ]; then
         echo "NEW      $sdf/src/$rrel (README: committed to GitHub, never deployed)"; readmes=$((readmes+1))
         if [ "$cmd" = stage ]; then mkdir -p "$(dirname "$dest/$rrel")"; cp "${rd}README.md" "$dest/$rrel"; fi

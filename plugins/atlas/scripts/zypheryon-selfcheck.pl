@@ -1,7 +1,7 @@
 #!/usr/bin/env perl
-# meridian-selfcheck.pl - checks SuiteScript files against the Meridian conventions (core Perl only).
+# zypheryon-selfcheck.pl - checks SuiteScript files against the Zypheryon conventions (core Perl only).
 #
-# Usage: meridian-selfcheck.pl [--rules selfcheck-rules.tsv] [--quiet] <file.js|dir> ...
+# Usage: zypheryon-selfcheck.pl [--rules selfcheck-rules.tsv] [--quiet] <file.js|dir> ...
 # Directories are searched recursively for *.js and *.html (browser JS and HTML get only the text rules). Output is one tab-separated line per finding:
 #   FILE <TAB> RULE <TAB> SEVERITY <TAB> COUNT <TAB> MESSAGE
 # followed by a SELFCHECK summary line. Severity: E blocks handoff, W needs a fix or a stated
@@ -26,7 +26,7 @@ while (@ARGV) {
     elsif ($a eq '--quiet') { $quiet = 1; }
     else { push @targets, $a; }
 }
-unless (@targets) { print STDERR "usage: meridian-selfcheck.pl [--rules file] [--quiet] <file.js|dir> ...\n"; exit 2; }
+unless (@targets) { print STDERR "usage: zypheryon-selfcheck.pl [--rules file] [--quiet] <file.js|dir> ...\n"; exit 2; }
 
 # ---- rules table ----
 open(my $rf, '<:encoding(UTF-8)', $rules_file) or do { print STDERR "ERROR: cannot read rules $rules_file: $!\n"; exit 2; };
@@ -139,7 +139,7 @@ sub logic_checks {
     # Conventions 6.1, 11.2 and decision 19: a catch logs with log.error or rethrows; never swallow silently.
     my $swallowed = grep { $_ !~ /\blog\.(?:error|emergency)\s*\(|\bthrow\b|\bdialog\.|\bmessage\.create\s*\(|\breject\s*\(/ } catch_bodies($code);
     push @out, ['L09', ($st && $st eq 'ClientScript' ? 'W' : 'E'), $swallowed, "catch block swallows the error: no log.error and no rethrow (conventions 6.1, decision 19)"] if $swallowed;
-    if ($st && $fn =~ /^mrd_([a-z]+)_/ && exists $PREFIX{$1} && $PREFIX{$1} ne $st) {
+    if ($st && $fn =~ /^zy_([a-z]+)_/ && exists $PREFIX{$1} && $PREFIX{$1} ne $st) {
         push @out, ['L05', 'E', 1, "file prefix $1\_ does not match \@NScriptType $st"];
     }
     if ($st && $ENTRY{$st}) {
@@ -164,7 +164,7 @@ sub logic_checks {
             my $a = $args[$i];
             push @out, ['L02', 'W', 1, "unused import $a ($deps[$i])"] unless $after =~ /(?<![\w\$.])\Q$a\E(?![\w\$])/;
         }
-        my @kinds = map { /^N\// ? 0 : (/mrd_common_functions/ ? 1 : 2) } @deps;
+        my @kinds = map { /^N\// ? 0 : (/zy_common_functions/ ? 1 : 2) } @deps;
         my @sorted = sort { $a <=> $b } @kinds;
         push @out, ['L03', 'W', 1, 'import order is not N/ modules, then common library, then local'] if "@kinds" ne "@sorted";
     }

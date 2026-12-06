@@ -1,5 +1,5 @@
 ---
-description: "Start a new Meridian Forge session from a Development Request One-Pager or SDD. Interviews you, then builds SuiteScript, an SDF project and one branded deployment package."
+description: "Start a new Zypheryon Forge session from a Development Request One-Pager or SDD. Interviews you, then builds SuiteScript, an SDF project and one branded deployment package."
 argument-hint: "[optional path to a .docx]"
 model: opus
 allowed-tools:

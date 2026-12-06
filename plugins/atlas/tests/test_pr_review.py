@@ -73,8 +73,8 @@ class Base(unittest.TestCase):
         self.data = {"head_now": "bbb", "meta": self.meta("bbb"), "diff": "", "compare": "", "search": [], "ci": {}}
         self.wd = os.path.join(self.home, "work", "pr", "myrepo-7")
 
-    def meta(self, head, title="MRD-444 fix thing", branch="feature/MRD_555-x"):
-        return {"number": 7, "title": title, "body": "ticket mrd 1234", "author": {"login": "dev"},
+    def meta(self, head, title="ZY-444 fix thing", branch="feature/ZY_555-x"):
+        return {"number": 7, "title": title, "body": "ticket zy 1234", "author": {"login": "dev"},
                 "headRefName": branch, "headRefOid": head, "baseRefName": "main",
                 "createdAt": iso(2), "url": "https://github.com/o/myrepo/pull/7",
                 "additions": 1, "deletions": 0, "files": []}
@@ -100,12 +100,12 @@ class Queue(Base):
     def setUp(self):
         super().setUp()
         def pr(repo, n, title, days, login):
-            return {"repository": {"nameWithOwner": "meridian-consulting/" + repo, "name": repo},
+            return {"repository": {"nameWithOwner": "zypheryon/" + repo, "name": repo},
                     "number": n, "title": title, "author": {"login": login}, "createdAt": iso(days),
-                    "url": f"https://github.com/meridian-consulting/{repo}/pull/{n}"}
-        self.data["search"] = [pr("new", 2, "MRD-012 newer", 3, "ann"), pr("old", 9, "older thing", 40, "bob")]
+                    "url": f"https://github.com/zypheryon/{repo}/pull/{n}"}
+        self.data["search"] = [pr("new", 2, "ZY-012 newer", 3, "ann"), pr("old", 9, "older thing", 40, "bob")]
         self.data["ci"] = {
-            "new#2": {"additions": 10, "deletions": 2, "changedFiles": 3, "headRefName": "feature/MRD-0777",
+            "new#2": {"additions": 10, "deletions": 2, "changedFiles": 3, "headRefName": "feature/ZY-0777",
                       "statusCheckRollup": [{"conclusion": "SUCCESS"}, {"conclusion": "FAILURE"}]},
             "old#9": {"additions": 1, "deletions": 1, "changedFiles": 1, "headRefName": "x", "statusCheckRollup": []},
         }
@@ -120,7 +120,7 @@ class Queue(Base):
         self.assertFalse(rows[1]["stale"])
         self.assertEqual(rows[0]["ci"], "none")
         self.assertEqual(rows[1]["ci"], "FAILURE")
-        self.assertEqual(rows[1]["mrd"], ["MRD-0012", "MRD-0777"])
+        self.assertEqual(rows[1]["zy"], ["ZY-0012", "ZY-0777"])
         self.assertEqual((rows[1]["files"], rows[1]["additions"], rows[1]["deletions"]), (3, 10, 2))
 
     def test_ci_pending_and_success(self):
@@ -165,7 +165,7 @@ class Fetch(Base):
         self.assertEqual(out["chunks"], [])
         self.assertEqual(out["head_sha"], "bbb")
         self.assertIsNone(out["incremental_from"])
-        self.assertEqual(out["mrd"], ["MRD-0444", "MRD-0555", "MRD-1234"])
+        self.assertEqual(out["zy"], ["ZY-0444", "ZY-0555", "ZY-1234"])
         self.assertEqual(out["work_dir"], self.wd)
         with open(os.path.join(self.wd, "diff.patch")) as f:
             patch = f.read()
@@ -213,7 +213,7 @@ class Fetch(Base):
         self.assertEqual(out["incremental_from"], "aaa")
         self.assertEqual(out["files_kept"], ["src/new.js"])
         api = [c["argv"] for c in self.calls() if c["argv"][0] == "api"]
-        self.assertEqual(api[0][1], "repos/meridian-consulting/myrepo/compare/aaa...bbb")
+        self.assertEqual(api[0][1], "repos/zypheryon/myrepo/compare/aaa...bbb")
         self.assertIn("Accept: application/vnd.github.v3.diff", api[0])
 
     def test_same_sha_uses_full_diff(self):
@@ -238,11 +238,11 @@ class Fetch(Base):
 
 class Mrd(Base):
     def test_normalize_and_dedupe(self):
-        p = self.run_cmd("mrd", "Fix mrd-444, MRD_0444 and MRD 12345 plus Mrd.99 mrd777")
-        self.assertEqual(p.stdout.split(), ["MRD-0444", "MRD-12345", "MRD-0777"])
+        p = self.run_cmd("zy", "Fix zy-444, ZY_0444 and ZY 12345 plus Mrd.99 zy777")
+        self.assertEqual(p.stdout.split(), ["ZY-0444", "ZY-12345", "ZY-0777"])
 
     def test_none(self):
-        self.assertEqual(self.run_cmd("mrd", "nothing here").stdout, "")
+        self.assertEqual(self.run_cmd("zy", "nothing here").stdout, "")
 
 
 class Slice(Base):
@@ -346,16 +346,16 @@ class SpecPath(Base):
         with open(doc, "w") as f:
             f.write("x")
         os.utime(doc, (1700000000, 1700000000))
-        p = self.run_cmd("spec-path", "mrd 444", doc)
-        want = os.path.join(self.home, "work", "spec", "MRD-0444-1700000000.md")
+        p = self.run_cmd("spec-path", "zy 444", doc)
+        want = os.path.join(self.home, "work", "spec", "ZY-0444-1700000000.md")
         self.assertEqual(p.stdout.splitlines(), [want, "miss"])
         os.makedirs(os.path.dirname(want), exist_ok=True)
         with open(want, "w") as f:
             f.write("cached")
-        self.assertEqual(self.run_cmd("spec-path", "MRD-0444", doc).stdout.splitlines(), [want, "hit"])
+        self.assertEqual(self.run_cmd("spec-path", "ZY-0444", doc).stdout.splitlines(), [want, "hit"])
 
     def test_missing_doc(self):
-        self.assertEqual(self.run_cmd("spec-path", "MRD-0444", "/nonexistent/x.docx").returncode, 4)
+        self.assertEqual(self.run_cmd("spec-path", "ZY-0444", "/nonexistent/x.docx").returncode, 4)
 
 
 class Submit(Base):
@@ -389,7 +389,7 @@ class Submit(Base):
         posts = self.posted()
         self.assertEqual(len(posts), 1)
         argv = posts[0]["argv"]
-        self.assertEqual(argv[1], "repos/meridian-consulting/myrepo/pulls/7/reviews")
+        self.assertEqual(argv[1], "repos/zypheryon/myrepo/pulls/7/reviews")
         self.assertEqual(argv[argv.index("--method") + 1], "POST")
         payload = json.loads(posts[0]["input"])
         self.assertEqual((payload["commit_id"], payload["event"]), ("bbb", "REQUEST_CHANGES"))

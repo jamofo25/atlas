@@ -14,7 +14,7 @@ The workspace is shared by the team. Several people write to the same client fil
 |---|---|---|
 | `client.md` | Overview, contacts, NetSuite footprint, integrations, conventions, glossary, tool IDs (Read AI folder, Smartsheet sheets, Lucid folder), active projects list | Yes, as source material |
 | `decisions.md` | Dated, append-only log: decision, why, who decided, source | Yes |
-| `internal.md` | Stakeholder dynamics, escalations, budget/resourcing internals, decisions made against Meridian advice, relationship notes | **Never** |
+| `internal.md` | Stakeholder dynamics, escalations, budget/resourcing internals, decisions made against Zypheryon advice, relationship notes | **Never** |
 | `projects/<p>/project.md` | Scope, SOW/CO refs, status, budget hours, open items, artifacts (SDD, Lucid links) | Yes |
 
 ## Line rules

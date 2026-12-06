@@ -1,18 +1,18 @@
 ---
 name: generate-readme
-description: "Writes the solution README for an approved Meridian Forge build from the design session and the generated SDF project, and keeps it out of the deployable project. Use after generate-sdf and before generate-docs."
+description: "Writes the solution README for an approved Zypheryon Forge build from the design session and the generated SDF project, and keeps it out of the deployable project. Use after generate-sdf and before generate-docs."
 ---
 
 # Generate the solution README
 
-Follow `house-rules` and `session-state`. Confirm `meridian-session.pl gate` prints `GATE PASS` first. No questions unless something below is genuinely unknown.
+Follow `house-rules` and `session-state`. Confirm `zypheryon-session.pl gate` prints `GATE PASS` first. No questions unless something below is genuinely unknown.
 
-Every script the Launchpad builds ships with a README for its solution folder. It is written from the design the developer already confirmed in the interview, so it needs no new interview. The README goes to GitHub with the code and never to NetSuite: it is built outside the SDF project, travels in the package next to it, and `publish-github` copies it into the client repo. Template: `${CLAUDE_PLUGIN_ROOT}/templates/docs/solution-readme.md`. Checker: `meridian_readme_scan.py`.
+Every script the Launchpad builds ships with a README for its solution folder. It is written from the design the developer already confirmed in the interview, so it needs no new interview. The README goes to GitHub with the code and never to NetSuite: it is built outside the SDF project, travels in the package next to it, and `publish-github` copies it into the client repo. Template: `${CLAUDE_PLUGIN_ROOT}/templates/docs/solution-readme.md`. Checker: `zypheryon_readme_scan.py`.
 
 ## 1. Gather
 
 - `session.json`, `interview-log.md` and the approved design summary.
-- `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/meridian_readme_scan.py" scan "<session>/build/sdf-project" "<Feature Name>"` for scripts, script objects, deployments, data objects, parameters, dependencies and the deploy list. Run it for every feature folder under `build/sdf-project/src/FileCabinet/SuiteScripts/Meridian`; there is normally one.
+- `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon_readme_scan.py" scan "<session>/build/sdf-project" "<Feature Name>"` for scripts, script objects, deployments, data objects, parameters, dependencies and the deploy list. Run it for every feature folder under `build/sdf-project/src/FileCabinet/SuiteScripts/Zypheryon`; there is normally one.
 
 ## 2. Write
 
@@ -33,7 +33,7 @@ Facts only. Nothing in it may claim the code was tested. No credentials, tokens 
 
 ## 3. Check
 
-`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/meridian_readme_scan.py" check "<session>/build/readme/<Feature Name>/README.md" --repo "<session>/build/sdf-project"`. Fix every error, review every warning, and re-run until the errors are zero. Then run `find "<session>/build/sdf-project/src" -name "*.md"`: it must print nothing.
+`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon_readme_scan.py" check "<session>/build/readme/<Feature Name>/README.md" --repo "<session>/build/sdf-project"`. Fix every error, review every warning, and re-run until the errors are zero. Then run `find "<session>/build/sdf-project/src" -name "*.md"`: it must print nothing.
 
 Record the README path in `session.json` and the interview log.
 

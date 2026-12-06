@@ -50,8 +50,8 @@ class SddBuilder(unittest.TestCase):
             self.assertTrue(all(c == r["n"] for c in r["cells"]), r)
 
     def _scripts(self):
-        i1 = self.xml.index("MRD - Return Validation")
-        i2 = self.xml.index("MRD - Return Status Sync")
+        i1 = self.xml.index("ZY - Return Validation")
+        i2 = self.xml.index("ZY - Return Status Sync")
         end = self.xml.index("5.1 New Custom Records", i2)
         return self.xml[i1:i2], self.xml[i2:end]
 
@@ -60,7 +60,7 @@ class SddBuilder(unittest.TestCase):
         for lab in LABELS:
             self.assertEqual(a.count(lab), 1, lab)
         self.assertEqual(a.count("Script Parameters:"), 1)
-        self.assertIn("salesorder.custbody_mrd_xyz_flag", a)
+        self.assertIn("salesorder.custbody_zy_xyz_flag", a)
         self.assertNotIn("TBD</w:t>", a.split("Errors, Volume, and Governance:")[1])
 
     def test_minimal_script_only_operations(self):
@@ -109,7 +109,7 @@ class SddBuilder(unittest.TestCase):
         for h in ["Action", "Source", "Target", "Rule"]:
             self.assertIn(">" + h + "<", head)
         self.assertNotIn(">Function<", head)
-        self.assertIn("salesorder.custbody_mrd_xyz_flag", seg)
+        self.assertIn("salesorder.custbody_zy_xyz_flag", seg)
         self.assertIn("task.assigned", a[a.index("Field mappings (afterSubmit):"):post])
 
     def test_untagged_legacy_rows_keep_script_table(self):

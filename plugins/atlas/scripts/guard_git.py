@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """PreToolUse hook for Bash. Exit 2 blocks the tool call and shows stderr to Claude.
 
-Global (any repo): blocks the NetSuite CLI for everyone except leads (netsuite_policy: Meridian and
+Global (any repo): blocks the NetSuite CLI for everyone except leads (netsuite_policy: Zypheryon and
 sandbox accounts only, deploys and connection changes ask), git merge/send-pack, and history
 rewrites (reset --hard, rebase, filter-branch, branch -d/-D, and --force/-f on git
 push, checkout, branch, reset, clean). git push is limited as described under "Push" below.

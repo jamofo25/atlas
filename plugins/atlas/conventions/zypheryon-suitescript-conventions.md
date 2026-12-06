@@ -1,4 +1,4 @@
-# Meridian SuiteScript Conventions
+# Zypheryon SuiteScript Conventions
 
 A coding standard for NetSuite SuiteScript and SDF work, written for use by both people and
 Atlas's Forge skills (`generate-code`, `generate-sdf`, `review`, `debug`, `query`,
@@ -31,11 +31,11 @@ assume a value here.
 | # | Topic | Default | Who should confirm it |
 |---|---|---|---|
 | 1 | SuiteScript version | 2.1 for new work; migrate 2.0 opportunistically, never 1.0 | Technical lead |
-| 2 | Script ID prefix | A 2–4 letter company prefix (`mrd`), lowercase, no underscore inside it | Technical lead |
+| 2 | Script ID prefix | A 2–4 letter company prefix (`zy`), lowercase, no underscore inside it | Technical lead |
 | 3 | Branch naming | `feature/<PREFIX>-####`, `hotfix/<PREFIX>-####`, `bugfix/<short-desc>` | Technical lead |
 | 4 | Governance thresholds (section 3.2) | The defaults below, tuned to the account's actual processing tier | Whoever owns NetSuite account health |
 | 5 | Logging level in production | `audit` for business events, `error` for failures, `debug` off | Technical lead |
-| 6 | Common library name and location | `mrd_common_functions.js`, deployed once per account under `SuiteScripts/Meridian/CommonFunctions/` | Technical lead |
+| 6 | Common library name and location | `zy_common_functions.js`, deployed once per account under `SuiteScripts/Zypheryon/CommonFunctions/` | Technical lead |
 | 7 | Code review gate | A second person reviews every script before deploy to a shared account | Technical lead |
 | 8 | SuiteQL vs saved search as the default read path | SuiteQL, with saved search for cases that need the native UI | Technical lead |
 
@@ -78,7 +78,7 @@ A new feature's abbreviation (the token that goes between the prefix and the pur
 it introduces) is 3 to 8 lowercase letters or digits, chosen once at intake and reused everywhere
 for that feature — not re-abbreviated per object.
 
-### 0.7 Common library reference (`mrd_common_functions`)
+### 0.7 Common library reference (`zy_common_functions`)
 
 Every account this team deploys to should have one shared library of small, dependency-free
 helpers — logging wrappers, saved-search pagination, safe field getters, date formatting — so
@@ -168,7 +168,7 @@ not a style nit, because it hides whether the script actually needs search gover
 ### 2.1 Files, scripts, deployments, custom objects
 
 File name mirrors the script's internal ID: `<prefix>_<type>_<feature>_<purpose>.js` (for example
-`mrd_ue_salesorder_default_values.js`). Script type abbreviations: `cs` client script, `ue` user
+`zy_ue_salesorder_default_values.js`). Script type abbreviations: `cs` client script, `ue` user
 event, `ss` scheduled script, `mr` map/reduce, `sl` suitelet, `rl` restlet, `wfa` workflow action
 script. The internal script ID and the deployment ID follow the same stem, differing only by
 `customscript_`/`customdeploy_` and, when more than one deployment exists, a short suffix

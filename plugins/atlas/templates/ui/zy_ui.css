@@ -1,0 +1,280 @@
+/* ==========================================================================
+   zy-ui: Zypheryon NetSuite UI framework (draft v0.1)
+   Zero dependencies. System fonts. Light and dark. Prefix: zy-
+   Sections: 1 Tokens, 2 Base, 3 Layout, 4 Surfaces, 5 Controls, 6 Data,
+             7 Feedback, 8 Overlays, 9 Motion and accessibility
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+.zy-app {
+  /* Zypheryon brand */
+  --zy-navy: #1F3864;
+  --zy-blue: #2E75B6;
+  --zy-blue-press: #245f95;
+  --zy-tint: #E8F1FA;
+
+  /* Surfaces and text (light) */
+  --zy-bg: #F4F6F9;
+  --zy-surface: #FFFFFF;
+  --zy-surface-2: #F8FAFC;
+  --zy-text: #1B1F27;
+  --zy-muted: #667085;
+  --zy-line: rgba(16, 24, 40, .08);
+  --zy-glass: rgba(255, 255, 255, .72);
+  --zy-scrim: rgba(16, 24, 40, .38);
+
+  /* Status */
+  --zy-ok: #1E8E5A;      --zy-ok-bg: #E6F5EE;
+  --zy-warn: #B7791F;    --zy-warn-bg: #FDF3E1;
+  --zy-danger: #D14343;  --zy-danger-bg: #FCEBEB;
+
+  /* Shape and depth */
+  --zy-r-sm: 10px; --zy-r-md: 14px; --zy-r-lg: 22px; --zy-r-pill: 999px;
+  --zy-shadow-1: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  --zy-shadow-2: 0 4px 12px rgba(16,24,40,.07), 0 12px 32px rgba(16,24,40,.08);
+  --zy-shadow-3: 0 24px 64px rgba(16,24,40,.22);
+
+  /* Type */
+  --zy-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --zy-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Motion */
+  --zy-ease: cubic-bezier(.2, .8, .2, 1);
+  --zy-t: 180ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  .zy-app:not([data-theme="light"]) {
+    --zy-blue: #5AA2E0; --zy-blue-press: #7fb6e8; --zy-tint: rgba(90,162,224,.14);
+    --zy-bg: #0E1116; --zy-surface: #171B22; --zy-surface-2: #1D222B;
+    --zy-text: #ECEFF4; --zy-muted: #98A2B3; --zy-line: rgba(255,255,255,.09);
+    --zy-glass: rgba(23,27,34,.72); --zy-scrim: rgba(0,0,0,.55);
+    --zy-ok: #4CC38A; --zy-ok-bg: rgba(76,195,138,.14);
+    --zy-warn: #F0B454; --zy-warn-bg: rgba(240,180,84,.14);
+    --zy-danger: #F07878; --zy-danger-bg: rgba(240,120,120,.14);
+    --zy-shadow-1: 0 1px 2px rgba(0,0,0,.4);
+    --zy-shadow-2: 0 8px 28px rgba(0,0,0,.45);
+    --zy-shadow-3: 0 28px 72px rgba(0,0,0,.6);
+  }
+}
+.zy-app[data-theme="dark"] {
+  --zy-blue: #5AA2E0; --zy-blue-press: #7fb6e8; --zy-tint: rgba(90,162,224,.14);
+  --zy-bg: #0E1116; --zy-surface: #171B22; --zy-surface-2: #1D222B;
+  --zy-text: #ECEFF4; --zy-muted: #98A2B3; --zy-line: rgba(255,255,255,.09);
+  --zy-glass: rgba(23,27,34,.72); --zy-scrim: rgba(0,0,0,.55);
+  --zy-ok: #4CC38A; --zy-ok-bg: rgba(76,195,138,.14);
+  --zy-warn: #F0B454; --zy-warn-bg: rgba(240,180,84,.14);
+  --zy-danger: #F07878; --zy-danger-bg: rgba(240,120,120,.14);
+  --zy-shadow-1: 0 1px 2px rgba(0,0,0,.4);
+  --zy-shadow-2: 0 8px 28px rgba(0,0,0,.45);
+  --zy-shadow-3: 0 28px 72px rgba(0,0,0,.6);
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+.zy-app, .zy-app *, .zy-app *::before, .zy-app *::after { box-sizing: border-box; }
+.zy-app {
+  font: 15px/1.5 var(--zy-font);
+  color: var(--zy-text);
+  background: var(--zy-bg);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.003em;
+  min-height: 100vh;
+}
+.zy-app h1, .zy-app h2, .zy-app h3, .zy-app p { margin: 0; }
+.zy-h1 { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.022em; }
+.zy-h2 { font-size: 17px; font-weight: 650; letter-spacing: -.012em; }
+.zy-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--zy-blue); }
+.zy-muted { color: var(--zy-muted); }
+.zy-num { font-variant-numeric: tabular-nums; }
+
+/* 3. Layout ---------------------------------------------------------------- */
+.zy-container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+.zy-stack > * + * { margin-top: 20px; }
+.zy-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.zy-spacer { flex: 1; }
+.zy-grid { display: grid; gap: 16px; }
+.zy-grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.zy-topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 24px;
+  background: var(--zy-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--zy-line);
+}
+.zy-mark {
+  width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(145deg, var(--zy-blue), var(--zy-navy)); color: #fff;
+  font-weight: 700; font-size: 15px; box-shadow: var(--zy-shadow-1);
+}
+
+/* 4. Surfaces -------------------------------------------------------------- */
+.zy-card {
+  background: var(--zy-surface); border-radius: var(--zy-r-lg);
+  border: 1px solid var(--zy-line); box-shadow: var(--zy-shadow-1);
+  padding: 20px;
+}
+.zy-card-flush { padding: 0; overflow: hidden; }
+.zy-card-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--zy-line); }
+.zy-stat { display: flex; flex-direction: column; gap: 6px; }
+.zy-stat-label { font-size: 13px; color: var(--zy-muted); font-weight: 500; }
+.zy-stat-value { font-size: 30px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+.zy-stat-delta { font-size: 13px; font-weight: 600; }
+.zy-stat-delta.is-up { color: var(--zy-ok); } .zy-stat-delta.is-down { color: var(--zy-danger); }
+
+/* 5. Controls -------------------------------------------------------------- */
+.zy-btn {
+  appearance: none; border: 1px solid var(--zy-line); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 38px; padding: 0 16px; border-radius: var(--zy-r-pill);
+  font: 600 14px/1 var(--zy-font); color: var(--zy-text); background: var(--zy-surface);
+  box-shadow: var(--zy-shadow-1);
+  transition: transform var(--zy-t) var(--zy-ease), background var(--zy-t), box-shadow var(--zy-t);
+}
+.zy-btn:hover { background: var(--zy-surface-2); }
+.zy-btn:active { transform: scale(.97); }
+.zy-btn-primary { background: var(--zy-blue); border-color: transparent; color: #fff; }
+.zy-btn-primary:hover { background: var(--zy-blue-press); }
+.zy-btn-ghost { background: transparent; box-shadow: none; border-color: transparent; color: var(--zy-blue); }
+.zy-btn-danger { background: var(--zy-danger-bg); color: var(--zy-danger); border-color: transparent; box-shadow: none; }
+.zy-btn[disabled] { opacity: .45; pointer-events: none; }
+.zy-btn svg, .zy-icon { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.zy-input, .zy-select {
+  height: 38px; padding: 0 14px; border-radius: var(--zy-r-sm);
+  border: 1px solid var(--zy-line); background: var(--zy-surface-2); color: var(--zy-text);
+  font: 400 14px var(--zy-font); width: 100%;
+  transition: border-color var(--zy-t), box-shadow var(--zy-t), background var(--zy-t);
+}
+.zy-input::placeholder { color: var(--zy-muted); }
+.zy-input:focus, .zy-select:focus { outline: none; background: var(--zy-surface); border-color: var(--zy-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--zy-blue) 22%, transparent); }
+.zy-field { display: flex; flex-direction: column; gap: 6px; }
+.zy-label { font-size: 13px; font-weight: 600; }
+.zy-hint { font-size: 12px; color: var(--zy-muted); }
+.zy-search { position: relative; min-width: 240px; }
+.zy-search .zy-input { padding-left: 38px; border-radius: var(--zy-r-pill); }
+.zy-search .zy-icon { position: absolute; left: 13px; top: 11px; color: var(--zy-muted); }
+
+/* Segmented control */
+.zy-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--zy-r-pill); background: color-mix(in srgb, var(--zy-muted) 14%, transparent); }
+.zy-seg button {
+  appearance: none; border: 0; background: transparent; cursor: pointer; color: var(--zy-muted);
+  padding: 6px 14px; border-radius: var(--zy-r-pill); font: 600 13px var(--zy-font);
+  transition: background var(--zy-t), color var(--zy-t), box-shadow var(--zy-t);
+}
+.zy-seg button[aria-pressed="true"] { background: var(--zy-surface); color: var(--zy-text); box-shadow: var(--zy-shadow-1); }
+
+/* 6. Data ------------------------------------------------------------------ */
+.zy-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.zy-table th {
+  text-align: left; font-size: 12px; font-weight: 600; color: var(--zy-muted);
+  text-transform: uppercase; letter-spacing: .05em; padding: 12px 20px; background: var(--zy-surface-2);
+  border-bottom: 1px solid var(--zy-line);
+}
+.zy-table td { padding: 14px 20px; border-bottom: 1px solid var(--zy-line); }
+.zy-table tbody tr { transition: background var(--zy-t); cursor: pointer; }
+.zy-table tbody tr:hover { background: var(--zy-tint); }
+.zy-table tbody tr:last-child td { border-bottom: 0; }
+.zy-table .is-right { text-align: right; }
+.zy-table-wrap { overflow-x: auto; }
+
+.zy-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--zy-r-pill); font-size: 12px; font-weight: 600; }
+.zy-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.zy-badge-ok { color: var(--zy-ok); background: var(--zy-ok-bg); }
+.zy-badge-warn { color: var(--zy-warn); background: var(--zy-warn-bg); }
+.zy-badge-danger { color: var(--zy-danger); background: var(--zy-danger-bg); }
+.zy-badge-info { color: var(--zy-blue); background: var(--zy-tint); }
+
+.zy-progress { height: 8px; border-radius: var(--zy-r-pill); background: color-mix(in srgb, var(--zy-muted) 18%, transparent); overflow: hidden; }
+.zy-progress > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--zy-blue), var(--zy-navy)); transition: width 600ms var(--zy-ease); }
+
+.zy-empty { text-align: center; padding: 48px 24px; color: var(--zy-muted); }
+.zy-empty strong { display: block; color: var(--zy-text); font-size: 16px; margin-bottom: 4px; }
+
+/* 7. Feedback -------------------------------------------------------------- */
+.zy-skeleton { border-radius: var(--zy-r-sm); background: linear-gradient(90deg, var(--zy-surface-2) 25%, var(--zy-line) 37%, var(--zy-surface-2) 63%); background-size: 400% 100%; animation: zy-shimmer 1.4s ease infinite; }
+@keyframes zy-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+.zy-toasts { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 10060; display: grid; gap: 10px; justify-items: center; pointer-events: none; }
+.zy-toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+  border-radius: var(--zy-r-pill); background: var(--zy-text); color: var(--zy-bg);
+  font-size: 14px; font-weight: 500; box-shadow: var(--zy-shadow-2);
+  animation: zy-toast-in 320ms var(--zy-ease);
+}
+@keyframes zy-toast-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+
+/* 7b. Zypheryon loader --------------------------------------------------------- */
+/* Required on every Suitelet HTML app and injected overlay that loads data.
+   Markup: templates/ui/zy_loader.html. Helper: templates/ui/zy_loader.js.
+   Full viewport by default. Add .is-contained inside a positioned parent
+   (for example a sheet) to cover only that parent. */
+.zy-loader {
+  position: fixed; inset: 0; z-index: 10070; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: #F7FAFC; color: var(--zy-muted);
+  transition: opacity 200ms ease;
+}
+.zy-loader.is-contained { position: absolute; z-index: 5; border-radius: inherit; }
+.zy-loader.is-leaving { opacity: 0; pointer-events: none; }
+.zy-loader[hidden] { display: none; }
+.zy-app[data-theme="dark"] .zy-loader { background: var(--zy-bg); }
+@media (prefers-color-scheme: dark) { .zy-app:not([data-theme="light"]) .zy-loader { background: var(--zy-bg); } }
+.zy-loader-art { width: min(380px, 78vw); height: auto; overflow: visible; }
+.zy-loader-word { fill: var(--zy-text); }
+.zy-loader-word-stroke { fill: none; stroke: var(--zy-text); }
+.zy-loader-track { fill: none; stroke: color-mix(in srgb, var(--zy-text) 12%, transparent); stroke-width: 30; }
+.zy-loader-arc { fill: none; stroke-width: 30; stroke-dasharray: 18 82; transform-origin: 383px 376px; animation: zy-loader-dash 1.5s ease-in-out infinite; }
+.zy-loader-spin { transform-origin: 383px 376px; animation: zy-loader-spin 1.5s linear infinite; }
+.zy-loader-caption { margin: 0; max-width: 80vw; text-align: center; font-size: 18px; font-weight: 600; letter-spacing: .01em; color: var(--zy-muted); }
+@keyframes zy-loader-spin { to { transform: rotate(360deg); } }
+/* Arc grows then shrinks while it turns (pathLength is 100) */
+@keyframes zy-loader-dash {
+  0%   { stroke-dasharray: 14 86; stroke-dashoffset: 0; }
+  50%  { stroke-dasharray: 62 38; stroke-dashoffset: -12; }
+  100% { stroke-dasharray: 14 86; stroke-dashoffset: -98; }
+}
+@keyframes zy-loader-pulse { 50% { opacity: .45; } }
+/* Reduced motion: no spinning, a slow fade instead (overrides the global rule in section 9) */
+@media (prefers-reduced-motion: reduce) {
+  .zy-app .zy-loader-spin { animation: none !important; }
+  .zy-app .zy-loader-arc { animation: zy-loader-pulse 1.8s ease-in-out infinite !important; stroke-dasharray: 62 38; }
+}
+
+/* 8. Overlays (modal and side sheet) --------------------------------------- */
+/* Host wrapper for overlays injected into a native NetSuite record page */
+.zy-app.zy-host { background: transparent; min-height: 0; }
+.zy-overlay {
+  position: fixed; inset: 0; z-index: 10050; display: none; align-items: center; justify-content: center; padding: 24px;
+  background: var(--zy-scrim); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.zy-overlay.is-open { display: flex; animation: zy-fade 200ms ease; }
+.zy-sheet {
+  width: min(560px, 100%); max-height: calc(100vh - 48px); overflow: auto;
+  background: var(--zy-surface); border-radius: 26px; box-shadow: var(--zy-shadow-3);
+  border: 1px solid var(--zy-line);
+  animation: zy-pop 320ms var(--zy-ease);
+}
+.zy-sheet-head { display: flex; align-items: flex-start; gap: 12px; padding: 24px 24px 8px; }
+.zy-sheet-body { padding: 8px 24px 20px; display: grid; gap: 16px; }
+.zy-sheet-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; background: var(--zy-surface-2); border-top: 1px solid var(--zy-line); }
+.zy-close { margin-left: auto; width: 30px; height: 30px; padding: 0; border-radius: 50%; }
+@keyframes zy-fade { from { opacity: 0; } }
+@keyframes zy-pop { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+/* Right side panel variant: add .zy-overlay-right to the overlay */
+.zy-overlay-right { justify-content: flex-end; align-items: stretch; padding: 12px; }
+.zy-overlay-right .zy-sheet { width: min(440px, 100%); max-height: none; height: 100%; animation: zy-slide 380ms var(--zy-ease); }
+@keyframes zy-slide { from { transform: translateX(32px); opacity: 0; } }
+
+/* 9. Motion and accessibility --------------------------------------------- */
+.zy-app :focus-visible { outline: 3px solid color-mix(in srgb, var(--zy-blue) 55%, transparent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .zy-app *, .zy-app *::before, .zy-app *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+@media (max-width: 640px) {
+  .zy-container { padding: 20px 16px 48px; }
+  .zy-h1 { font-size: 24px; }
+  .zy-overlay { align-items: flex-end; padding: 0; }
+  .zy-sheet { border-radius: 26px 26px 0 0; max-height: 92vh; }
+}

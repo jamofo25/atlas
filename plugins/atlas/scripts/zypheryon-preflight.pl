@@ -1,7 +1,7 @@
 #!/usr/bin/env perl
-# meridian-preflight.pl - offline checks on a generated SDF project (core Perl only).
+# zypheryon-preflight.pl - offline checks on a generated SDF project (core Perl only).
 #
-# Usage: meridian-preflight.pl <sdf-project-dir>   (the folder that contains src/, or the src folder itself)
+# Usage: zypheryon-preflight.pl <sdf-project-dir>   (the folder that contains src/, or the src folder itself)
 # Output: FILE <TAB> CODE <TAB> SEVERITY <TAB> MESSAGE per finding, then a PREFLIGHT summary line.
 # Exit code: 1 when any E exists. This is NOT SuiteCloud validation (the CLI cannot validate without an
 # account); it catches the mistakes that make a deploy fail: bad IDs, wrong lengths, missing files,
@@ -12,7 +12,7 @@ use File::Find;
 use File::Basename qw(basename dirname);
 
 my $dir = shift @ARGV;
-unless (defined $dir && -d $dir) { print STDERR "usage: meridian-preflight.pl <sdf-project-dir>\n"; exit 2; }
+unless (defined $dir && -d $dir) { print STDERR "usage: zypheryon-preflight.pl <sdf-project-dir>\n"; exit 2; }
 my $src = -d "$dir/src" ? "$dir/src" : $dir;
 $src =~ s{/+$}{};
 unless (-f "$src/manifest.xml" || -d "$src/Objects") { print STDERR "ERROR: $dir is not an SDF project (no src/manifest.xml)\n"; exit 2; }
@@ -129,7 +129,7 @@ for my $f (@objects) {
     add($f, 'X06', 'E', "scriptid $sid must start with $prefix") if index($sid, $prefix) != 0;
     add($f, 'X07', 'E', "scriptid $sid has characters outside a-z, 0-9 and underscore") if $sid !~ /^[a-z0-9_]+$/;
     add($f, 'X08', 'E', sprintf('scriptid %s is %d characters; the limit is %d', $sid, length $sid, $max)) if length($sid) > $max;
-    add($f, 'X09', 'W', "scriptid $sid lacks the mrd_ namespace after $prefix") if index($sid, $prefix . 'mrd_') != 0 && index($sid, $prefix) == 0;
+    add($f, 'X09', 'W', "scriptid $sid lacks the zy_ namespace after $prefix") if index($sid, $prefix . 'zy_') != 0 && index($sid, $prefix) == 0;
     add($f, 'X10', 'E', "duplicate scriptid $sid") if $ids{$sid}++;
     for my $m ($clean =~ m{>\s*(true|false)\s*<}g) { add($f, 'X11', 'E', 'boolean written as true/false (SDF uses T and F)'); last; }
 
@@ -138,11 +138,11 @@ for my $f (@objects) {
         add($f, 'S01', 'E', 'script record has no name') unless defined $label && length $label;
         if (defined $label) {
             add($f, 'S02', 'E', sprintf('script name is %d characters; the limit is 40', length $label)) if length($label) > 40;
-            add($f, 'S03', 'W', 'script name should look like "MRD | <Readable Name> <TYPE>"') unless $label =~ /^MRD \| \S/;
+            add($f, 'S03', 'W', 'script name should look like "ZY | <Readable Name> <TYPE>"') unless $label =~ /^ZY \| \S/;
         }
         my $sf = first($clean, 'scriptfile');
         if (!defined $sf || $sf !~ /^\[(\/SuiteScripts\/[^\]]+\.js)\]$/) {
-            add($f, 'S04', 'E', 'scriptfile must look like [/SuiteScripts/Meridian/<Feature Name>/mrd_x.js]');
+            add($f, 'S04', 'E', 'scriptfile must look like [/SuiteScripts/Zypheryon/<Feature Name>/zy_x.js]');
         } else {
             my $rel = $1;
             my $jsp = "$src/FileCabinet$rel";
@@ -154,7 +154,7 @@ for my $f (@objects) {
                 } else { add($f, 'S06', 'W', "no \@NScriptType tag in $rel"); }
                 (my $base = basename($rel)) =~ s/\.js$//;
                 add($f, 'S07', 'W', "scriptid $sid should equal customscript_$base") if $sid ne "customscript_$base" && $sid !~ /^customscript_\Q$base\E/;
-                add($f, 'S08', 'W', 'script file path should be under /SuiteScripts/Meridian/<Feature Name>/') if $rel !~ m{^/SuiteScripts/Meridian/[^/]+/};
+                add($f, 'S08', 'W', 'script file path should be under /SuiteScripts/Zypheryon/<Feature Name>/') if $rel !~ m{^/SuiteScripts/Zypheryon/[^/]+/};
                 $paramsByJs{$f} = { js => $rel, used => { map { $_ => 1 } $js =~ /\b(custscript_[a-z0-9_]+)\b/g } };
             }
         }
@@ -165,7 +165,7 @@ for my $f (@objects) {
             $declared{$pid} = 1;
             $declaredParams{$pid} = $f;
             add($f, 'R01', 'E', "parameter $pid must start with custscript_") if $pid !~ /^custscript_/;
-            add($f, 'R02', 'W', "parameter $pid lacks the mrd_ namespace") if $pid !~ /^custscript_mrd_/;
+            add($f, 'R02', 'W', "parameter $pid lacks the zy_ namespace") if $pid !~ /^custscript_zy_/;
             add($f, 'R03', 'E', sprintf('parameter %s is %d characters; the limit is 40', $pid, length $pid)) if length($pid) > 40;
             add($f, 'R04', 'E', "parameter $pid has characters outside a-z, 0-9 and underscore") if $pid !~ /^[a-z0-9_]+$/;
             my $ft = first($body, 'fieldtype') // '';
@@ -183,7 +183,7 @@ for my $f (@objects) {
             add($f, 'D02', 'E', sprintf('deployment %s is %d characters; the limit is 40', $did, length $did)) if length($did) > 40;
             add($f, 'D03', 'E', "deployment $did has characters outside a-z, 0-9 and underscore") if $did !~ /^[a-z0-9_]+$/;
             add($f, 'D04', 'E', "duplicate deployment id $did") if $deployids{$did}++;
-            add($f, 'D05', 'W', "deployment $did lacks the mrd_ namespace") if $did !~ /^customdeploy_mrd_/;
+            add($f, 'D05', 'W', "deployment $did lacks the zy_ namespace") if $did !~ /^customdeploy_zy_/;
             my $st = first($body, 'status') // '';
             add($f, 'D06', 'E', "deployment $did has invalid status '$st'") unless $STATUS_OK{$st};
             my $ll = first($body, 'loglevel') // '';
@@ -208,7 +208,7 @@ for my $f (@objects) {
         while ($clean =~ /<customrecordcustomfield\s+scriptid="([^"]+)">(.*?)<\/customrecordcustomfield>/gs) {
             my ($fid, $body) = ($1, $2);
             add($f, 'C02', 'E', "field $fid must start with custrecord_") if $fid !~ /^custrecord_/;
-            add($f, 'C03', 'W', "field $fid lacks the mrd_ namespace") if $fid !~ /^custrecord_mrd_/;
+            add($f, 'C03', 'W', "field $fid lacks the zy_ namespace") if $fid !~ /^custrecord_zy_/;
             add($f, 'C04', 'E', sprintf('field %s is %d characters; the limit is 40', $fid, length $fid)) if length($fid) > 40;
             add($f, 'C05', 'E', "field $fid has characters outside a-z, 0-9 and underscore") if $fid !~ /^[a-z0-9_]+$/;
             add($f, 'C06', 'E', "duplicate field id $fid") if $ids{$fid}++;
@@ -272,11 +272,11 @@ for my $f (@objects) {
 for my $f (@jsfiles) {
     (my $rel = $f) =~ s{^\Q$src\E/FileCabinet}{};
     my $b = basename($f);
-    if ($rel =~ m{^/SuiteScripts/Meridian/}) {
-        add($f, 'J01', 'W', 'Meridian script files should be named mrd_<type>_<name>.js') unless $b =~ /^mrd_[a-z0-9_.]+\.js$/;
+    if ($rel =~ m{^/SuiteScripts/Zypheryon/}) {
+        add($f, 'J01', 'W', 'Zypheryon script files should be named zy_<type>_<name>.js') unless $b =~ /^zy_[a-z0-9_.]+\.js$/;
         add($f, 'J02', 'W', 'client context belongs in the repo, not the file name; use lowercase snake case') if $b =~ /[A-Z\s-]/;
     }
-    add($f, 'J03', 'W', 'script file is not referenced by any script object and is not an mrd_utility library') if !$referenced{$rel} && $b !~ /^(?:mrd_utility_|mrd_common_functions|.*\.browser\.js$)/ && $rel =~ m{^/SuiteScripts/Meridian/} && ($b =~ /^mrd_(?:ue|cs|mr|sl|rl|ss|wfa|pl|mu)_/) && !_attached_by_ue($f);
+    add($f, 'J03', 'W', 'script file is not referenced by any script object and is not an zy_utility library') if !$referenced{$rel} && $b !~ /^(?:zy_utility_|zy_common_functions|.*\.browser\.js$)/ && $rel =~ m{^/SuiteScripts/Zypheryon/} && ($b =~ /^zy_(?:ue|cs|mr|sl|rl|ss|wfa|pl|mu)_/) && !_attached_by_ue($f);
 }
 sub _attached_by_ue {
     my ($f) = @_;

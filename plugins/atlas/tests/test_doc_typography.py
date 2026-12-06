@@ -1,4 +1,4 @@
-"""Meridian type rule on every generated Word document: Calibri 11pt text and shaded (header or label) table cells, 10pt other table cells.
+"""Zypheryon type rule on every generated Word document: Calibri 11pt text and shaded (header or label) table cells, 10pt other table cells.
 Exempt: the one-pager banner and the SOW/CO signature block. Heading sizes stay as the template ships them. Temp dir only."""
 import os, re, subprocess, tempfile, unittest, zipfile
 import xml.etree.ElementTree as ET
@@ -106,7 +106,7 @@ class Builders(unittest.TestCase):
             cls.docs[key] = Doc(out)
         out = os.path.join(cls.tmp.name, "pkg.docx")
         spec = os.path.join(ROOT, "templates", "docs", "deployment-package.spec.md")
-        subprocess.run(["perl", os.path.join(ROOT, "scripts", "meridian-docx-build.pl"), spec, out], check=True, capture_output=True)
+        subprocess.run(["perl", os.path.join(ROOT, "scripts", "zypheryon-docx-build.pl"), spec, out], check=True, capture_output=True)
         cls.docs["package"] = Doc(out)
 
     @classmethod

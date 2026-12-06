@@ -1,7 +1,7 @@
 #!/usr/bin/env perl
-# meridian-textcheck.pl - enforces the Meridian writing standards on generated prose (core Perl only).
+# zypheryon-textcheck.pl - enforces the Zypheryon writing standards on generated prose (core Perl only).
 #
-# Usage: meridian-textcheck.pl <file.md|file.txt> ...
+# Usage: zypheryon-textcheck.pl <file.md|file.txt> ...
 # Output: FILE <TAB> LINE <TAB> SEVERITY <TAB> RULE <TAB> MESSAGE, then a TEXTCHECK summary. Exit 1 if any E.
 # Rules: no emojis, no em dashes, none of the banned filler phrases, no code fences in prose documents,
 # no claim that the code works or was tested, hyphens and semicolons used sparingly.
@@ -11,7 +11,7 @@ use utf8;
 
 binmode(STDOUT, ':encoding(UTF-8)');
 my @files = @ARGV;
-unless (@files) { print STDERR "usage: meridian-textcheck.pl <file> ...\n"; exit 2; }
+unless (@files) { print STDERR "usage: zypheryon-textcheck.pl <file> ...\n"; exit 2; }
 
 my @BANNED = (
     qr/\bI hope this helps\b/i, qr/\bhope (?:this|that) helps\b/i, qr/\blet me know if you have (?:any )?questions\b/i,

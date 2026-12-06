@@ -1,6 +1,6 @@
 ---
 name: intake
-description: "First stage of a Meridian Forge session. Collects role, client and ticket; reads a Development Request One-Pager or Solution Design Document (.docx path or pasted text); handles enhancements to existing scripts; restates the request and gets confirmation. Use at the start of /atlas:forge."
+description: "First stage of a Zypheryon Forge session. Collects role, client and ticket; reads a Development Request One-Pager or Solution Design Document (.docx path or pasted text); handles enhancements to existing scripts; restates the request and gets confirmation. Use at the start of /atlas:forge."
 ---
 
 # Intake
@@ -10,15 +10,15 @@ Follow `house-rules` and `session-state`. No code, SDF XML or deployment content
 ## 1. Environment and role
 
 1. Run the environment check from `session-state`. Stop with a plain explanation if Perl is missing.
-2. Set the session role from Atlas, not by asking: run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/atlas_config.py" show`. Technical yes there (from `team/roles.md`) means `technical`; anything else means `functional`. If Atlas isn't set up, ask the role. In one question-tool call ask: the client name, the client's short code for the file name (for example ACME), and the MRD ticket number (offer "Not assigned yet").
+2. Set the session role from Atlas, not by asking: run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/atlas_config.py" show`. Technical yes there (from `team/roles.md`) means `technical`; anything else means `functional`. If Atlas isn't set up, ask the role. In one question-tool call ask: the client name, the client's short code for the file name (for example ACME), and the ZY ticket number (offer "Not assigned yet").
 3. Ask for the feature in a few words; derive the slug from the answer and confirm it in the same restatement later.
-4. Create the session folder with `meridian-session.pl init`. If it already exists, offer to resume it (`/atlas:forge-resume`) instead of overwriting.
+4. Create the session folder with `zypheryon-session.pl init`. If it already exists, offer to resume it (`/atlas:forge-resume`) instead of overwriting.
 
 ## 2. Get the source
 
 Ask: does the user have a .docx path, or will they paste the text?
 
-- **Path:** confirm the file exists with a test command. If missing, ask again; never assume it exists. Extract with `perl "${CLAUDE_PLUGIN_ROOT}/scripts/meridian-docx2txt.pl" "<path>" markup "<session>/inputs/source.txt"` and read the whole output. If the read hangs, the file is probably a cloud-only sync client placeholder: tell the user to right-click it and choose "Always keep on this device", then retry.
+- **Path:** confirm the file exists with a test command. If missing, ask again; never assume it exists. Extract with `perl "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon-docx2txt.pl" "<path>" markup "<session>/inputs/source.txt"` and read the whole output. If the read hangs, the file is probably a cloud-only sync client placeholder: tell the user to right-click it and choose "Always keep on this device", then retry.
 - **Pasted text:** save it verbatim to `inputs/pasted.txt`.
 - Tracked changes show as `{+added+}` and `{-removed-}`; comments are listed at the end. Treat comments as reviewer feedback to resolve. The note about embedded images means diagrams were not read: ask the user to describe anything the design depends on.
 - Do not copy source content anywhere except the session folder.

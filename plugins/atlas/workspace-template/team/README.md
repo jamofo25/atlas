@@ -36,7 +36,7 @@ Each person's `~/.atlas/config.json` points at their own profile. Profiles are s
 ```
 ---
 name: Jane Doe
-email: jane.doe@meridian-consulting.example
+email: jane.doe@zypheryon.example
 title: Senior Functional Consultant
 phone: 214.555.0100
 bookings_url: https://...

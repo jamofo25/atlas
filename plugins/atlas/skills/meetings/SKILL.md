@@ -1,6 +1,6 @@
 ---
 name: meetings
-description: "Sweep Read AI for every meeting since the last sweep that hasn't been processed, and write its context, decisions, and action items into the client and project files (or internal/meetings.md for Meridian-internal meetings). Use for \"/meetings\", \"capture my meetings\", \"sweep Read AI\", or \"don't lose context from today\". Runs automatically as the first step of /eod."
+description: "Sweep Read AI for every meeting since the last sweep that hasn't been processed, and write its context, decisions, and action items into the client and project files (or internal/meetings.md for Zypheryon-internal meetings). Use for \"/meetings\", \"capture my meetings\", \"sweep Read AI\", or \"don't lose context from today\". Runs automatically as the first step of /eod."
 argument-hint: "[since YYYY-MM-DD | today | <client>]"
 ---
 
@@ -35,8 +35,8 @@ The analyst resolves the client via `clients/roster.md`. Classify each result:
 | Result | Route |
 |---|---|
 | Client resolved | Client write-back (step 5) |
-| All attendees Meridian (see `team/`) and no client discussed | Internal log (step 6) |
-| Meridian-internal meeting about one client (prep, design huddle) | Client write-back, with internal-only items to `internal.md` |
+| All attendees Zypheryon (see `team/`) and no client discussed | Internal log (step 6) |
+| Zypheryon-internal meeting about one client (prep, design huddle) | Client write-back, with internal-only items to `internal.md` |
 | Prospect or unknown external party | Internal log, flagged; offer new-client scaffolding (see `client-context`) if it looks like an engagement |
 | Personal or non-work | Skip, list in summary |
 | Client ambiguous | Nothing written; queue in `~/.atlas/state/writeback-queue.md` with candidates |

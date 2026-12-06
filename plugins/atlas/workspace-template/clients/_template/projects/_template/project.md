@@ -7,7 +7,7 @@
 | SOW / CO | |
 | Pricing | FF / T&M |
 | Budgeted hours | |
-| Meridian owner | |
+| Zypheryon owner | |
 | Phase | Design / Build / UAT / Cutover / Support |
 | shared drive folder | (path under General > Clients, recorded by the deliver skill) |
 

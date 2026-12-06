@@ -1,6 +1,6 @@
 ---
 name: pre-pr
-description: "Author-side gate before any pull request on a client repo branch (hand-written, DevPartner, intern, or Launchpad output). Checks what the branch adds against the Meridian conventions with the self-check, SDF preflight, a full standards review and the spec trace, fixes what it finds, then records a pass. publish-github requires it. Use for /pre-pr, \"ready for a PR\", \"check my branch before I push\", or before any PR."
+description: "Author-side gate before any pull request on a client repo branch (hand-written, DevPartner, intern, or Launchpad output). Checks what the branch adds against the Zypheryon conventions with the self-check, SDF preflight, a full standards review and the spec trace, fixes what it finds, then records a pass. publish-github requires it. Use for /pre-pr, \"ready for a PR\", \"check my branch before I push\", or before any PR."
 argument-hint: "[repo path]"
 ---
 
@@ -20,7 +20,7 @@ Repo path from the argument, else the current folder, else `repos_dir`; if it is
 
 | Result | Action |
 |---|---|
-| Error: protected branch | Stop. Offer to create `feature/MRD-####` (ask for the ticket; never invent a number; bug fixes use `bugfix/<desc>`) |
+| Error: protected branch | Stop. Offer to create `feature/ZY-####` (ask for the ticket; never invent a number; bug fixes use `bugfix/<desc>`) |
 | No changed files | Say so and stop |
 | Findings | Continue |
 
@@ -43,8 +43,8 @@ The README is a GitHub file only. It never goes in a deploy list and never to Ne
 
 ## 2. Review in parallel (one message)
 
-- `code-reviewer` in author-gate mode: repo path, base branch, the scan JSON path, the conventions file's absolute path (`${CLAUDE_PLUGIN_ROOT}/conventions/meridian-suitescript-conventions.md`), and the client slug. It returns JSON findings with severity Blocker, Fix or Nit.
-- Spec trace, only when a spec can be found. Take the MRD id from the branch name, then use the same lookup as `pr-review` step 2 (Dev Tracker row, then the project folder SDD or one-pager, then ask once). Save `git diff <base>` to a work file and run `spec-reader` then `spec-tracer` on it. No spec: say "No spec found for MRD-####" and continue.
+- `code-reviewer` in author-gate mode: repo path, base branch, the scan JSON path, the conventions file's absolute path (`${CLAUDE_PLUGIN_ROOT}/conventions/zypheryon-suitescript-conventions.md`), and the client slug. It returns JSON findings with severity Blocker, Fix or Nit.
+- Spec trace, only when a spec can be found. Take the ZY id from the branch name, then use the same lookup as `pr-review` step 2 (Dev Tracker row, then the project folder SDD or one-pager, then ask once). Save `git diff <base>` to a work file and run `spec-reader` then `spec-tracer` on it. No spec: say "No spec found for ZY-####" and continue.
 
 ## 3. Fix loop (at most 3 rounds)
 
@@ -76,6 +76,6 @@ One short paragraph, then this block (ready to paste into the PR body; publish-g
 | README | Per touched solution: new, refreshed, or unchanged with the user's stated reason |
 | Not verified | Nothing has run in NetSuite; no SuiteCloud validation; sandbox UAT (re-run and a bad-data record) is the author's |
 
-Show the diff summary. Then offer the next step: commit with the message `MRD-####: short imperative summary` (show the diff and message first; commit only on a yes), then `publish-github` for Launchpad output or push the feature branch and open the PR for hand-written work. Name a reviewer (a teammate who did not write the code) when the PR opens; the dev board check fails a PR with none. Review the PR text with the user before anything leaves the machine.
+Show the diff summary. Then offer the next step: commit with the message `ZY-####: short imperative summary` (show the diff and message first; commit only on a yes), then `publish-github` for Launchpad output or push the feature branch and open the PR for hand-written work. Name a reviewer (a teammate who did not write the code) when the PR opens; the dev board check fails a PR with none. Review the PR text with the user before anything leaves the machine.
 
 This is an offline gate. It is not SuiteCloud validation and the code has not run in NetSuite.

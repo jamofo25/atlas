@@ -100,10 +100,10 @@
   "scripts": [
     {
       "name": "Return Validation",
-      "filename": "mrd_ue_return_validation.js",
+      "filename": "zy_ue_return_validation.js",
       "folder": "SuiteScripts/Northwind/UserEvents",
       "scriptType": "User Event",
-      "scriptId": "customscript_mrd_ue_return_validation",
+      "scriptId": "customscript_zy_ue_return_validation",
       "parameters": [
         {
           "name": "Approver Role",
@@ -142,21 +142,21 @@
           "function": "beforeSubmit",
           "action": "Read",
           "source": "purchaseorder.line.quantityreceived",
-          "target": "returnauthorization.line.custcol_mrd_xyz_recv_qty",
+          "target": "returnauthorization.line.custcol_zy_xyz_recv_qty",
           "rule": "Copy as is"
         },
         {
           "function": "beforeSubmit",
           "action": "Update",
-          "source": "salesorder.custbody_mrd_xyz_flag",
-          "target": "returnauthorization.custbody_mrd_xyz_flag",
+          "source": "salesorder.custbody_zy_xyz_flag",
+          "target": "returnauthorization.custbody_zy_xyz_flag",
           "rule": "Copy; blank becomes false"
         },
         {
           "function": "beforeSubmit",
           "action": "Transform",
-          "source": "vendor.custentity_mrd_open_returns",
-          "target": "returnauthorization.custbody_mrd_open_returns",
+          "source": "vendor.custentity_zy_open_returns",
+          "target": "returnauthorization.custbody_zy_open_returns",
           "rule": "Copy current count"
         },
         {
@@ -228,10 +228,10 @@
     },
     {
       "name": "Return Status Sync",
-      "filename": "mrd_ss_return_status_sync.js",
+      "filename": "zy_ss_return_status_sync.js",
       "folder": "SuiteScripts/Northwind/Scheduled",
       "scriptType": "Scheduled",
-      "scriptId": "customscript_mrd_ss_return_status_sync",
+      "scriptId": "customscript_zy_ss_return_status_sync",
       "parameters": [],
       "outline": [
         {
@@ -246,7 +246,7 @@
     }
   ],
   "customRecords": [
-    "Return Authorization (customrecord_mrd_return_auth): one record per return with a link to the vendor and purchase order."
+    "Return Authorization (customrecord_zy_return_auth): one record per return with a link to the vendor and purchase order."
   ],
   "customFields": [
     {
@@ -254,13 +254,13 @@
       "fields": [
         {
           "label": "Vendor",
-          "id": "custrecord_mrd_ra_vendor",
+          "id": "custrecord_zy_ra_vendor",
           "type": "List/Record",
           "purpose": "Vendor receiving the return."
         },
         {
           "label": "Reason",
-          "id": "custrecord_mrd_ra_reason",
+          "id": "custrecord_zy_ra_reason",
           "type": "List/Record",
           "purpose": "Why the item is returned."
         }
@@ -271,7 +271,7 @@
       "fields": [
         {
           "label": "Open Returns",
-          "id": "custentity_mrd_open_returns",
+          "id": "custentity_zy_open_returns",
           "type": "Integer Number",
           "purpose": "Count of open returns."
         }
@@ -281,7 +281,7 @@
   "approvers": [
     {
       "name": "Alex Rivera",
-      "organization": "Meridian Consulting",
+      "organization": "Zypheryon Ltd",
       "role": "Technical Lead"
     },
     {

@@ -3,7 +3,7 @@
   <isinactive>F</isinactive>
   <name>{{SCRIPT_NAME}}</name>
   <notifyowner>T</notifyowner>
-  <scriptfile>[/SuiteScripts/Meridian/{{FEATURE_FOLDER}}/{{SCRIPT_FILE}}]</scriptfile>
+  <scriptfile>[/SuiteScripts/Zypheryon/{{FEATURE_FOLDER}}/{{SCRIPT_FILE}}]</scriptfile>
   <!-- DELETE: insert the scriptcustomfields fragment here when the script has parameters; remove this marker -->
   <scriptdeployments>
     <!-- DELETE: one scriptdeployment block per record type. A client script attached only through form.clientScriptModulePath from a User Event needs NO script object; create this file only for a client script that must run natively on a form -->

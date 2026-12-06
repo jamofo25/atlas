@@ -23,12 +23,12 @@ Script: `PR="${CLAUDE_PLUGIN_ROOT}/scripts/pr_review.py"`. Work files: `~/.atlas
 - `repo#n` or a PR URL: go straight to step 2.
 
 ## 2. Fetch and find the spec (one message, in parallel where possible)
-1. `python3 "$PR" fetch <repo> <n>` prints a JSON summary: head SHA, incremental-from SHA (re-review after a push), files kept and skipped, changed lines, chunks, not reviewed, MRD ids. Then `python3 "$PR" slice <repo> <n>`.
+1. `python3 "$PR" fetch <repo> <n>` prints a JSON summary: head SHA, incremental-from SHA (re-review after a push), files kept and skipped, changed lines, chunks, not reviewed, ZY ids. Then `python3 "$PR" slice <repo> <n>`.
 2. Spec, first hit wins:
-   - **Dev Tracker:** for the first MRD id, one `find_in_sheet` on the Meridian Development Tracker (sheet ID and cached schema in `standards/tools.md`; skip `get_columns`) for Row ID `MRD.####`. Take Task Name, Client, Details, and Supporting Documentation (shared drive Link). A shared-drive link resolves to the synced path under `clients_root` in `~/.atlas/config.json` (match the path after the library name); confirm the file exists.
+   - **Dev Tracker:** for the first ZY id, one `find_in_sheet` on the Zypheryon Development Tracker (sheet ID and cached schema in `standards/tools.md`; skip `get_columns`) for Row ID `ZY.####`. Take Task Name, Client, Details, and Supporting Documentation (shared drive Link). A shared-drive link resolves to the synced path under `clients_root` in `~/.atlas/config.json` (match the path after the library name); confirm the file exists.
    - **Project folder:** the client's `project.md` `Document folders` rows for SDD and One-pager (newest version).
-   - **Ask:** if neither gives a file, ask the user once for the path, or to continue on Details only. Say "No spec found for MRD-####" in the review summary if they continue without one.
-3. Spec cache: `python3 "$PR" spec-path <MRD> <doc>`. On `hit`, use that file as `spec.md`. On `miss`, extract text with `perl "${CLAUDE_PLUGIN_ROOT}/scripts/meridian-docx2txt.pl" <doc> accept <work>/spec.txt` and run the `spec-reader` agent on it with the MRD id and Details; save its output to the cache path and to `<work>/spec.md`.
+   - **Ask:** if neither gives a file, ask the user once for the path, or to continue on Details only. Say "No spec found for ZY-####" in the review summary if they continue without one.
+3. Spec cache: `python3 "$PR" spec-path <ZY> <doc>`. On `hit`, use that file as `spec.md`. On `miss`, extract text with `perl "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon-docx2txt.pl" <doc> accept <work>/spec.txt` and run the `spec-reader` agent on it with the ZY id and Details; save its output to the cache path and to `<work>/spec.md`.
 
 ## 3. Brief, then holes (design review, not style)
 Show the brief first (from `spec-reader`, plus the fetch summary): what the solution does, script types and records touched, key requirements, what changed since the last review, and what will not be reviewed (skipped or over the size cap).

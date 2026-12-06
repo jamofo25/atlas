@@ -14,7 +14,7 @@ to 200 characters. Message bodies, cell values and file contents are never logge
 Events: Smartsheet writes, Outlook drafts, Lucid create/update, NetSuite connector writes and SuiteCloud deploys, `deliver.py place`, `git commit`
 and `git push`, GitHub reviews and comments (`pr_review.py submit` without --dry-run logs "GitHub review" with
 `<repo>#<n>` and `<EVENT>, <k> picked`; `gh pr review` logs "GitHub review" and `gh pr comment` logs
-"GitHub comment", target `<repo or cwd folder>#<n>`, detail the review flag; body text is never logged), `meridian-zip.pl create`, and Write/Edit under the workspace clients/, knowledge/,
+"GitHub comment", target `<repo or cwd folder>#<n>`, detail the review flag; body text is never logged), `zypheryon-zip.pl create`, and Write/Edit under the workspace clients/, knowledge/,
 standards/, team/ and internal/ folders. Everything else logs nothing.
 
 This is a visibility log, not tamper-proof. It never blocks: it always exits 0 and prints
@@ -220,8 +220,8 @@ def bash_events(command, stdout, cwd):
             lines = [ln.strip() for ln in stdout.splitlines() if ln.strip()]
             if lines:
                 events.append(("Deliverable saved", lines[-1], ""))
-        elif "meridian-zip.pl" in names:
-            args = toks[names.index("meridian-zip.pl") + 1:]
+        elif "zypheryon-zip.pl" in names:
+            args = toks[names.index("zypheryon-zip.pl") + 1:]
             if args and args[0] == "create":
                 pos = [a for a in args[1:] if not a.startswith("--")]
                 events.append(("Dev package", pos[1] if len(pos) > 1 else "", ""))

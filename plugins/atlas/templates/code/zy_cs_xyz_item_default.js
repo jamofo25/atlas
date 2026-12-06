@@ -5,7 +5,7 @@
  */
 
 /**
- * MRD | Item Default CS
+ * ZY | Item Default CS
  *
  * Purpose
  * -------
@@ -22,14 +22,14 @@
  *
  * Script Parameters
  * -----------------
- * custscript_mrd_xyz_cpn_search   (List/Record - Saved Search)
+ * custscript_zy_xyz_cpn_search   (List/Record - Saved Search)
  *     Part number search. Columns must be labeled: item. Filtered at runtime by name and subsidiary.
  */
-define(['N/runtime', 'N/ui/dialog', 'N/ui/message', 'SuiteScripts/Meridian/CommonFunctions/mrd_common_functions'],
-    (runtime, dialog, message, meridianFunctions) => {
+define(['N/runtime', 'N/ui/dialog', 'N/ui/message', 'SuiteScripts/Zypheryon/CommonFunctions/zy_common_functions'],
+    (runtime, dialog, message, zypheryonFunctions) => {
 
-    const PARAM_CPN_SEARCH = 'custscript_mrd_xyz_cpn_search';
-    const FIELD_CPN = 'custcol_mrd_xyz_cpn';
+    const PARAM_CPN_SEARCH = 'custscript_zy_xyz_cpn_search';
+    const FIELD_CPN = 'custcol_zy_xyz_cpn';
     const BANNER_DURATION_MS = 5000;
 
     let recordMode = null;
@@ -71,18 +71,18 @@ define(['N/runtime', 'N/ui/dialog', 'N/ui/message', 'SuiteScripts/Meridian/Commo
             const rec = scriptContext.currentRecord;
             const cpnText = rec.getCurrentSublistText({ sublistId: 'item', fieldId: FIELD_CPN });
             const subsidiary = rec.getValue({ fieldId: 'subsidiary' });
-            if (meridianFunctions.isNullOrEmpty(cpnText) || meridianFunctions.isNullOrEmpty(subsidiary)) {
+            if (zypheryonFunctions.isNullOrEmpty(cpnText) || zypheryonFunctions.isNullOrEmpty(subsidiary)) {
                 return;
             }
 
             const searchId = runtime.getCurrentScript().getParameter({ name: PARAM_CPN_SEARCH });
-            if (meridianFunctions.isNullOrEmpty(searchId)) {
+            if (zypheryonFunctions.isNullOrEmpty(searchId)) {
                 throw new Error(`Missing script parameter: ${PARAM_CPN_SEARCH}`);
             }
 
-            const results = meridianFunctions.getSavedSearchData(searchId, [
+            const results = zypheryonFunctions.getSavedSearchData(searchId, [
                 { Name: 'name', Operator: 'is', Values: cpnText },
-                { Name: 'custrecord_mrd_xyz_subsidiary', Operator: 'anyof', Values: subsidiary }
+                { Name: 'custrecord_zy_xyz_subsidiary', Operator: 'anyof', Values: subsidiary }
             ]);
 
             if (results.length) {
@@ -106,7 +106,7 @@ define(['N/runtime', 'N/ui/dialog', 'N/ui/message', 'SuiteScripts/Meridian/Commo
             }
 
             const memo = scriptContext.currentRecord.getValue({ fieldId: 'memo' });
-            if (meridianFunctions.isNullOrEmpty(memo)) {
+            if (zypheryonFunctions.isNullOrEmpty(memo)) {
                 dialog.alert({
                     title: 'Memo is required',
                     message: 'Enter a memo before saving this order.'

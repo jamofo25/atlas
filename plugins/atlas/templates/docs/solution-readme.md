@@ -5,7 +5,7 @@
 **Owner:** [primary owner]
 **Backup:** [backup owner]
 **Last updated:** [YYYY-MM-DD by NAME]
-**Tickets:** [MRD-#### list, or None found]
+**Tickets:** [ZY-#### list, or None found]
 
 ## What it does and why
 
@@ -31,7 +31,7 @@ Script parameters: [list each parameter id and purpose, or None.]
 
 ## Dependencies
 
-[Shared libraries (for example CommonFunctions), other Meridian solutions it calls, SuiteApps, integrations, account features. Or None.]
+[Shared libraries (for example CommonFunctions), other Zypheryon solutions it calls, SuiteApps, integrations, account features. Or None.]
 
 ## Client quirks and preferences
 
@@ -47,7 +47,7 @@ Used by the scratch SDF project script. Paths are relative to src/FileCabinet. O
 
 ```deploy-objects
 files:
-  - SuiteScripts/Meridian/[Solution folder]/[file].js
+  - SuiteScripts/Zypheryon/[Solution folder]/[file].js
 objects:
-  - [customscript_mrd_example]
+  - [customscript_zy_example]
 ```

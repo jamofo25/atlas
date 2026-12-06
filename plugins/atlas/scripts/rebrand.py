@@ -2,21 +2,21 @@
 """Rebrand Atlas from the shipped neutral names to your own. Stdlib only.
 
 Atlas ships branded as a fictional company so nothing real is baked in:
-  company     Meridian Consulting          (--company)
-  short name  Meridian                     (--short)
-  prefix      mrd   (script ids, CSS, ticket ids: MRD-####, mrd_ue_*.js)   (--prefix)
-  folder      SuiteScripts/Meridian        (follows --short)
-  org slug    meridian-consulting          (--org, GitHub org / domain slug)
+  company     Zypheryon Ltd          (--company)
+  short name  Zypheryon                     (--short)
+  prefix      zy   (script ids, CSS, ticket ids: ZY-####, zy_ue_*.js)   (--prefix)
+  folder      SuiteScripts/Zypheryon        (follows --short)
+  org slug    zypheryon          (--org, GitHub org / domain slug)
 
   rebrand.py --company "Zypheryon Ltd" --short Zypheryon --prefix zy --org zypheryon [--dry-run] [--root PATH]
 
 It rewrites text files and the inside of .docx/.xlsx/.pptx files, and renames files and folders whose
-names carry the old prefix. Logos are placeholders: replace templates/meridian-logo.png (renamed to
+names carry the old prefix. Logos are placeholders: replace templates/zypheryon-logo.png (renamed to
 <short>-logo.png), templates/branding/pptx/<short>-logo.png and templates/branding/word/media/image1.png
 with your own, keeping the same pixel size. Run the tests afterwards. Commit first: it edits in place."""
 import argparse, io, os, re, sys, zipfile
 
-OLD = {"company": "Meridian Consulting", "short": "Meridian", "prefix": "mrd", "org": "meridian-consulting"}
+OLD = {"company": "Zypheryon Ltd", "short": "Zypheryon", "prefix": "zy", "org": "zypheryon"}
 TEXT = (".md", ".json", ".js", ".py", ".pl", ".sh", ".css", ".html", ".tsv", ".txt", ".xml", ".rels", ".ps1", ".svg", ".yml")
 SKIP = ("/vendor", "/.git", "/node_modules", "/__pycache__")
 L = r"(?<![A-Za-z])"

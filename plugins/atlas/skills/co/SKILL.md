@@ -1,6 +1,6 @@
 ---
 name: co
-description: "Produce a Meridian Change Order (Fixed Fee or Time and Materials) that amends an existing SOW. Use when the user asks for a CO, change order, or scope change document."
+description: "Produce a Zypheryon Change Order (Fixed Fee or Time and Materials) that amends an existing SOW. Use when the user asks for a CO, change order, or scope change document."
 argument-hint: "[client] [topic] [ff|tm]"
 ---
 

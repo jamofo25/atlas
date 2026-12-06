@@ -85,7 +85,7 @@ class Files(unittest.TestCase):
 class Message(unittest.TestCase):
     def test_plan_wording(self):
         p = bash("echo " + KEY)
-        self.assertIn("Meridian Claude plan", p.stderr)
+        self.assertIn("Zypheryon Claude plan", p.stderr)
         self.assertNotIn("the maintainer", p.stderr)
 
 

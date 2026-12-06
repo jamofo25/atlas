@@ -1,12 +1,12 @@
 #!/usr/bin/env perl
-# meridian-session.pl - session state and the readiness gate (core Perl only).
+# zypheryon-session.pl - session state and the readiness gate (core Perl only).
 #
 # Usage:
-#   meridian-session.pl init   <sessions_root> <client> <slug>   create <root>/<client>-<slug>/ (exit 3 if it exists)
-#   meridian-session.pl status <session_dir>                     human-readable state
-#   meridian-session.pl gate   <session_dir>                     exit 0 only when generation is allowed
-#   meridian-session.pl approve <session_dir> <approver>         stamp design approval (only if the checklist is met)
-#   meridian-session.pl list   <sessions_root>                   one line per session
+#   zypheryon-session.pl init   <sessions_root> <client> <slug>   create <root>/<client>-<slug>/ (exit 3 if it exists)
+#   zypheryon-session.pl status <session_dir>                     human-readable state
+#   zypheryon-session.pl gate   <session_dir>                     exit 0 only when generation is allowed
+#   zypheryon-session.pl approve <session_dir> <approver>         stamp design approval (only if the checklist is met)
+#   zypheryon-session.pl list   <sessions_root>                   one line per session
 #
 # Files in a session folder: session.json (design data and open questions), readiness.json (the gate),
 # interview-log.md (running decisions), inputs/ (extracted source text), build/ (generated files; writes are
@@ -67,7 +67,7 @@ my $cmd = shift @ARGV // '';
 
 if ($cmd eq 'init') {
     my ($root, $client, $slug) = @ARGV;
-    die "usage: meridian-session.pl init <sessions_root> <client> <slug>\n" unless defined $slug;
+    die "usage: zypheryon-session.pl init <sessions_root> <client> <slug>\n" unless defined $slug;
     ($client, $slug) = (clean($client), clean($slug));
     die "client and slug must contain letters or digits\n" unless length $client && length $slug;
     my $dir = "$root/$client-$slug";
@@ -95,7 +95,7 @@ if ($cmd eq 'init') {
 }
 elsif ($cmd eq 'gate') {
     my $dir = shift @ARGV;
-    die "usage: meridian-session.pl gate <session_dir>\n" unless defined $dir && -d $dir;
+    die "usage: zypheryon-session.pl gate <session_dir>\n" unless defined $dir && -d $dir;
     my ($ok, $problems) = evaluate($dir);
     if ($ok) { print "GATE PASS: readiness checklist met and design approved\n"; exit 0; }
     print "GATE FAIL: no code, SDF XML or deployment content may be written yet\n";
@@ -104,7 +104,7 @@ elsif ($cmd eq 'gate') {
 }
 elsif ($cmd eq 'approve') {
     my ($dir, $who) = @ARGV;
-    die "usage: meridian-session.pl approve <session_dir> <approver>\n" unless defined $who && -d $dir;
+    die "usage: zypheryon-session.pl approve <session_dir> <approver>\n" unless defined $who && -d $dir;
     my ($rdy, $err) = load_json("$dir/readiness.json");
     die "$err\n" if $err;
     my @unmet = grep { !($rdy->{checklist}{ $_->[0] } && $rdy->{checklist}{ $_->[0] }{met} && length($rdy->{checklist}{ $_->[0] }{evidence} // '')) } @CHECK;
@@ -123,7 +123,7 @@ elsif ($cmd eq 'approve') {
 }
 elsif ($cmd eq 'status') {
     my $dir = shift @ARGV;
-    die "usage: meridian-session.pl status <session_dir>\n" unless defined $dir && -d $dir;
+    die "usage: zypheryon-session.pl status <session_dir>\n" unless defined $dir && -d $dir;
     my ($ok, $problems, $ses, $rdy) = evaluate($dir);
     unless ($ses && $rdy) { print "Session files are unreadable:\n  - $_\n" for @$problems; exit 1; }
     printf "Session: %s / %s   role: %s   phase: %s   ticket: %s\n", $ses->{client}, $ses->{slug}, $ses->{role} || '(not set)', $ses->{phase}, $ses->{ticket} || '(not set)';
@@ -142,7 +142,7 @@ elsif ($cmd eq 'status') {
 }
 elsif ($cmd eq 'list') {
     my $root = shift @ARGV;
-    die "usage: meridian-session.pl list <sessions_root>\n" unless defined $root;
+    die "usage: zypheryon-session.pl list <sessions_root>\n" unless defined $root;
     exit 0 unless -d $root;
     opendir(my $dh, $root) or exit 0;
     for my $d (sort grep { !/^\./ && -f "$root/$_/session.json" } readdir $dh) {
@@ -154,5 +154,5 @@ elsif ($cmd eq 'list') {
     exit 0;
 }
 else {
-    die "usage: meridian-session.pl init|status|gate|approve|list ...\n";
+    die "usage: zypheryon-session.pl init|status|gate|approve|list ...\n";
 }

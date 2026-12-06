@@ -5,20 +5,20 @@ Shells out to the `gh` CLI (on PATH). Personal work files live under
 <atlas home>/work/pr/<repo>-<n>/ (meta.json, diff.patch, chunk-N.patch, findings.json,
 conventions-slice.md) and <atlas home>/work/spec/. Nothing is written anywhere else.
 A PR is given as `<repo> <n>`, `<owner/repo> <n>`, or a PR URL. Bare repos use --owner
-(default meridian-consulting). This script never merges, closes, or edits a PR.
+(default zypheryon). This script never merges, closes, or edits a PR.
 
   pr_review.py queue [--owner O] [--count] [--json]
       Open PRs waiting on your review, oldest first: repo#n, title, author, age, files, +/-,
-      MRD ids, CI, stale (30+ days). --count prints one line ("Reviews: N waiting, ...").
+      ZY ids, CI, stale (30+ days). --count prints one line ("Reviews: N waiting, ...").
   pr_review.py fetch <repo> <n>
       Saves meta.json and diff.patch (noise files skipped; incremental from reviewed_sha when
       findings.json has an older one). Splits into chunk-1..3.patch above 1500 changed lines;
       above 5000 keeps logic files only. Prints a JSON summary.
   pr_review.py slice <repo> <n> [--conventions PATH]
       Writes conventions-slice.md: sections 10.4, 11, 3, 6 always, others by what the diff touches.
-  pr_review.py mrd <text>
-      Prints normalized MRD ids (MRD-0444), one per line, deduped in order.
-  pr_review.py spec-path <mrd> <doc_path>
+  pr_review.py zy <text>
+      Prints normalized ZY ids (ZY-0444), one per line, deduped in order.
+  pr_review.py spec-path <zy> <doc_path>
       Prints the spec cache path and a second line, hit or miss.
   pr_review.py submit <repo> <n> --event {REQUEST_CHANGES,COMMENT,APPROVE} [--pick 1,3,5]
                       [--body-file F] [--edits-file E] [--dry-run]
@@ -32,13 +32,13 @@ from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import atlas_config  # noqa: E402
 
-DEFAULT_OWNER = "meridian-consulting"
+DEFAULT_OWNER = "zypheryon"
 STALE_DAYS = 30
 CHUNK_LINES = 1500
 MAX_CHUNKS = 3
 LOGIC_ONLY_LINES = 5000
 EVENTS = ("REQUEST_CHANGES", "COMMENT", "APPROVE")
-MRD_RE = re.compile(r"MRD[-_. ]?(\d{3,5})", re.I)
+ZY_RE = re.compile(r"ZY[-_. ]?(\d{3,5})", re.I)
 PLUGIN_ROOT = os.environ.get("CLAUDE_PLUGIN_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_DIRS = {"vendor", "node_modules", "dist", "build"}
 SKIP_NAMES = {"package-lock.json", "yarn.lock"}
@@ -83,11 +83,11 @@ def gh_json(*args):
         raise Exit(1, "gh returned output that is not JSON.")
 
 
-def mrd_ids(*texts):
+def zy_ids(*texts):
     seen = []
     for t in texts:
-        for m in MRD_RE.finditer(t or ""):
-            e = "MRD-" + str(int(m.group(1))).zfill(4)
+        for m in ZY_RE.finditer(t or ""):
+            e = "ZY-" + str(int(m.group(1))).zfill(4)
             if e not in seen:
                 seen.append(e)
     return seen
@@ -181,7 +181,7 @@ def cmd_queue(a):
             "pr": f"{short}#{n}", "repo": full, "number": n, "title": pr.get("title", ""),
             "author": (pr.get("author") or {}).get("login", ""), "created_at": created, "age_days": age,
             "files": info.get("changedFiles"), "additions": info.get("additions"), "deletions": info.get("deletions"),
-            "mrd": mrd_ids(pr.get("title"), info.get("headRefName")), "ci": ci_state(info.get("statusCheckRollup")),
+            "zy": zy_ids(pr.get("title"), info.get("headRefName")), "ci": ci_state(info.get("statusCheckRollup")),
             "stale": age >= STALE_DAYS, "url": pr.get("url", ""),
         })
     rows.sort(key=lambda r: (r["created_at"], r["pr"]))
@@ -195,13 +195,13 @@ def cmd_queue(a):
     elif not rows:
         print("No reviews waiting.")
     else:
-        print("| PR | Title | Author | Age (d) | Files | +/- | MRD | CI | Stale |")
+        print("| PR | Title | Author | Age (d) | Files | +/- | ZY | CI | Stale |")
         print("|---|---|---|---|---|---|---|---|---|")
         for r in rows:
             pm = "" if r["additions"] is None else f"+{r['additions']}/-{r['deletions']}"
             print("| {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
                 r["pr"], r["title"].replace("|", "/"), r["author"], r["age_days"],
-                "" if r["files"] is None else r["files"], pm, ", ".join(r["mrd"]), r["ci"],
+                "" if r["files"] is None else r["files"], pm, ", ".join(r["zy"]), r["ci"],
                 "yes" if r["stale"] else ""))
     return 0
 
@@ -315,7 +315,7 @@ def cmd_fetch(a):
         "pr": f"{full}#{n}", "head_sha": head, "incremental_from": incremental,
         "files_kept": [k[0] for k in kept], "files_skipped": skipped, "changed_lines": total,
         "chunks": chunks, "not_reviewed": not_reviewed,
-        "mrd": mrd_ids(meta.get("title"), meta.get("headRefName"), meta.get("body")), "work_dir": wd,
+        "zy": zy_ids(meta.get("title"), meta.get("headRefName"), meta.get("body")), "work_dir": wd,
     }, indent=2))
     return 0
 
@@ -363,7 +363,7 @@ def label(key):
 
 def cmd_slice(a):
     owner, repo, n = parse_target(a.target, a.owner)
-    conv = a.conventions or os.path.join(PLUGIN_ROOT, "conventions", "meridian-suitescript-conventions.md")
+    conv = a.conventions or os.path.join(PLUGIN_ROOT, "conventions", "zypheryon-suitescript-conventions.md")
     if not os.path.isfile(conv):
         raise Exit(4, f"Conventions file not found: {conv}")
     wd = work_dir(repo, n)
@@ -390,18 +390,18 @@ def cmd_slice(a):
     return 0
 
 
-# ---------------------------------------------------------------- mrd, spec-path
+# ---------------------------------------------------------------- zy, spec-path
 
-def cmd_mrd(a):
-    for e in mrd_ids(" ".join(a.text)):
+def cmd_zy(a):
+    for e in zy_ids(" ".join(a.text)):
         print(e)
     return 0
 
 
 def cmd_spec_path(a):
-    ids = mrd_ids(a.mrd)
+    ids = zy_ids(a.zy)
     if not ids:
-        raise Exit(2, f"Not an MRD id: {a.mrd}")
+        raise Exit(2, f"Not an ZY id: {a.zy}")
     if not os.path.isfile(a.doc_path):
         raise Exit(4, f"Document not found: {a.doc_path}")
     path = os.path.join(atlas_config.atlas_home(), "work", "spec", f"{ids[0]}-{int(os.path.getmtime(a.doc_path))}.md")
@@ -503,10 +503,10 @@ def main(argv=None):
     add("fetch")
     s = add("slice")
     s.add_argument("--conventions")
-    e = sub.add_parser("mrd", allow_abbrev=False)
+    e = sub.add_parser("zy", allow_abbrev=False)
     e.add_argument("text", nargs="+")
     sp = sub.add_parser("spec-path", allow_abbrev=False)
-    sp.add_argument("mrd")
+    sp.add_argument("zy")
     sp.add_argument("doc_path")
     su = add("submit")
     su.add_argument("--event", required=True)
@@ -515,7 +515,7 @@ def main(argv=None):
     su.add_argument("--edits-file")
     su.add_argument("--dry-run", action="store_true")
     a = ap.parse_args(argv)
-    fn = {"queue": cmd_queue, "fetch": cmd_fetch, "slice": cmd_slice, "mrd": cmd_mrd,
+    fn = {"queue": cmd_queue, "fetch": cmd_fetch, "slice": cmd_slice, "zy": cmd_zy,
           "spec-path": cmd_spec_path, "submit": cmd_submit}[a.cmd]
     try:
         return fn(a)

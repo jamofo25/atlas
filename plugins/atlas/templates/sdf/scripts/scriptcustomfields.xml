@@ -29,8 +29,8 @@
     </scriptcustomfield>
     <!-- DELETE: one scriptcustomfield block per parameter. Value guide:
       FIELD_TYPE TEXT, TEXTAREA, CLOBTEXT, INTEGER, CHECKBOX, DATE: leave ON_PARENT_DELETE and SELECT_RECORD_TYPE empty.
-      FIELD_TYPE SELECT for a saved search: SELECT_RECORD_TYPE -119, ON_PARENT_DELETE NO_ACTION. Parameter ID pattern custscript_mrd_<abbrev>_<purpose>.
+      FIELD_TYPE SELECT for a saved search: SELECT_RECORD_TYPE -119, ON_PARENT_DELETE NO_ACTION. Parameter ID pattern custscript_zy_<abbrev>_<purpose>.
       FIELD_TYPE SELECT for a standard record: SELECT_RECORD_TYPE is the negative record ID (-10 Item, -4 Employee), ON_PARENT_DELETE SET_NULL.
-      FIELD_TYPE SELECT for a custom list or record: SELECT_RECORD_TYPE [scriptid=customlist_mrd_x], ON_PARENT_DELETE NO_ACTION.
-      API secret references are an ID string parameter named custscript_mrd_<abbrev>_secret, TEXT, never the secret itself. -->
+      FIELD_TYPE SELECT for a custom list or record: SELECT_RECORD_TYPE [scriptid=customlist_zy_x], ON_PARENT_DELETE NO_ACTION.
+      API secret references are an ID string parameter named custscript_zy_<abbrev>_secret, TEXT, never the secret itself. -->
   </scriptcustomfields>

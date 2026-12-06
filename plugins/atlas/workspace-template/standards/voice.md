@@ -1,4 +1,4 @@
-# Meridian Voice
+# Zypheryon Voice
 
 Applies to every email, recap, document, and chat message. Run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint_voice.py"` on a draft before handoff.
 
@@ -11,7 +11,7 @@ Applies to every email, recap, document, and chat message. Run `python3 "${CLAUD
 - Confident, not apologetic. Something's late: say so, with a revised date.
 - Should not read as AI-written. Tight content, natural phrasing.
 
-## Meridian outbound tone
+## Zypheryon outbound tone
 Leader voice: brevity, clarity, and directness outweigh warmth. Direct but fair. Match warmth to the relationship, so a long-time client on an overdue item gets softer framing than a cold first-touch email.
 
 ## Hard rules

@@ -5,11 +5,11 @@
  */
 
 /**
- * MRD | Lookup RL
+ * ZY | Lookup RL
  *
  * Purpose
  * -------
- * Backend for the browser app served by mrd_sl_xyz_app.js, and for inbound calls that need a
+ * Backend for the browser app served by zy_sl_xyz_app.js, and for inbound calls that need a
  * synchronous answer. Routes by the action property and always answers with
  * { success: true, data } or { success: false, message }.
  *
@@ -21,13 +21,13 @@
  *
  * Script Parameters
  * -----------------
- * custscript_mrd_xyz_search   (List/Record - Saved Search)
+ * custscript_zy_xyz_search   (List/Record - Saved Search)
  *     Record list search. Columns must be labeled: internal_id, name.
  */
-define(['N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_common_functions'],
-    (record, runtime, meridianFunctions) => {
+define(['N/record', 'N/runtime', 'SuiteScripts/Zypheryon/CommonFunctions/zy_common_functions'],
+    (record, runtime, zypheryonFunctions) => {
 
-    const PARAM_SEARCH = 'custscript_mrd_xyz_search';
+    const PARAM_SEARCH = 'custscript_zy_xyz_search';
 
     // ------------------------------------------------------------------
     // Action helpers (throw short strings, never return a failure shape)
@@ -40,14 +40,14 @@ define(['N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_comm
      */
     const getRecordList = (payload) => {
         const searchId = runtime.getCurrentScript().getParameter({ name: PARAM_SEARCH });
-        if (meridianFunctions.isNullOrEmpty(searchId)) {
+        if (zypheryonFunctions.isNullOrEmpty(searchId)) {
             throw 'Server configuration error - contact your administrator';
         }
 
-        const filters = meridianFunctions.isNullOrEmpty(payload.name)
+        const filters = zypheryonFunctions.isNullOrEmpty(payload.name)
             ? []
             : [{ Name: 'name', Operator: 'contains', Values: payload.name }];
-        const results = meridianFunctions.getSavedSearchData(searchId, filters);
+        const results = zypheryonFunctions.getSavedSearchData(searchId, filters);
 
         log.audit('RECORD_LIST_REQUEST', { name: payload.name, rows: results.length });
         return { success: true, data: results };
@@ -59,7 +59,7 @@ define(['N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_comm
      * @returns {{success: boolean, data: Object}}
      */
     const getRecord = (payload) => {
-        if (meridianFunctions.isNullOrEmpty(payload.recordId)) {
+        if (zypheryonFunctions.isNullOrEmpty(payload.recordId)) {
             throw 'Missing record ID';
         }
 
@@ -77,7 +77,7 @@ define(['N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_comm
      * @returns {Object} the helper result
      */
     const route = (payload) => {
-        if (meridianFunctions.isNullOrEmpty(payload.action)) {
+        if (zypheryonFunctions.isNullOrEmpty(payload.action)) {
             throw 'Unrecognized action - verify request parameters';
         }
 

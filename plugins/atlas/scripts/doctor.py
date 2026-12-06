@@ -188,14 +188,14 @@ def run_checks():
         if src.startswith("team/roles.md"):
             rows.append(row("Role", "PASS", f"{profile.get('role')} (from team/roles.md)"))
         elif src.startswith("capped"):
-            rows.append(row("Role", "WARN", "Atlas can't verify who you are, so it treats you as a consultant; sign in to Claude Code with your Meridian account"))
+            rows.append(row("Role", "WARN", "Atlas can't verify who you are, so it treats you as a consultant; sign in to Claude Code with your Zypheryon account"))
         else:
             rows.append(row("Role", "WARN", "Not in team/roles.md; ask a lead to add you (Atlas treats you as a consultant)"))
         acct = atlas_config.account_email()
         in_roles = bool(acct) and any(r["email"].strip().lower() == acct for r in atlas_config.load_roles())
         if not acct:
             rows.append(row("Identity", "FAIL", f"Can't read the signed-in account from {atlas_config.claude_json_path()}; "
-                            "sign in to Claude Code with your Meridian account"))
+                            "sign in to Claude Code with your Zypheryon account"))
         elif profile.get("identity_warning"):
             rows.append(row("Identity", "WARN", profile["identity_warning"] + "; fix the email in your profile"))
         elif not in_roles:
@@ -241,7 +241,7 @@ def run_checks():
                 else row("hooks.json", "FAIL", "Reinstall the plugin; safety hooks are missing"))
 
     for var in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN"):
-        rows.append(row(f"{var} blank", "FAIL", f"Unset {var}; Atlas must run on the Meridian Claude plan")
+        rows.append(row(f"{var} blank", "FAIL", f"Unset {var}; Atlas must run on the Zypheryon Claude plan")
                     if os.environ.get(var, "").strip() else row(f"{var} blank", "PASS"))
 
     # --- Config bundle integrity ---

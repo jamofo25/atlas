@@ -5,7 +5,7 @@
  */
 
 /**
- * MRD | Create Follow-up WFA
+ * ZY | Create Follow-up WFA
  *
  * Purpose
  * -------
@@ -19,14 +19,14 @@
  *
  * Script Parameters
  * -----------------
- * custscript_mrd_xyz_flag_value   (Free-Form Text)
- *     Value written to custbody_mrd_xyz_followup.
+ * custscript_zy_xyz_flag_value   (Free-Form Text)
+ *     Value written to custbody_zy_xyz_followup.
  */
-define(['N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_common_functions'],
-    (record, runtime, meridianFunctions) => {
+define(['N/record', 'N/runtime', 'SuiteScripts/Zypheryon/CommonFunctions/zy_common_functions'],
+    (record, runtime, zypheryonFunctions) => {
 
-    const PARAM_FLAG_VALUE = 'custscript_mrd_xyz_flag_value';
-    const FIELD_FOLLOWUP = 'custbody_mrd_xyz_followup';
+    const PARAM_FLAG_VALUE = 'custscript_zy_xyz_flag_value';
+    const FIELD_FOLLOWUP = 'custbody_zy_xyz_followup';
 
     /**
      * Defines the Workflow Action script trigger point.
@@ -42,7 +42,7 @@ define(['N/record', 'N/runtime', 'SuiteScripts/Meridian/CommonFunctions/mrd_comm
         try {
             const newRecord = scriptContext.newRecord;
             const flagValue = runtime.getCurrentScript().getParameter({ name: PARAM_FLAG_VALUE });
-            if (meridianFunctions.isNullOrEmpty(flagValue)) {
+            if (zypheryonFunctions.isNullOrEmpty(flagValue)) {
                 throw new Error(`Missing script parameter: ${PARAM_FLAG_VALUE}`);
             }
 

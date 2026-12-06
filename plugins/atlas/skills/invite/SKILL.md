@@ -1,6 +1,6 @@
 ---
 name: invite
-description: "Create an Outlook calendar invite in the Meridian format (Purpose, Agenda, Pre-Work) after the user approves the title, time, invitees and body. Use for \"schedule a meeting,\" \"send an invite,\" \"set up a call with,\" or \"put time on the calendar.\""
+description: "Create an Outlook calendar invite in the Zypheryon format (Purpose, Agenda, Pre-Work) after the user approves the title, time, invitees and body. Use for \"schedule a meeting,\" \"send an invite,\" \"set up a call with,\" or \"put time on the calendar.\""
 argument-hint: "[who, when, what for]"
 ---
 

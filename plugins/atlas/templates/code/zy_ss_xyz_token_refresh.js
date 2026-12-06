@@ -5,7 +5,7 @@
  */
 
 /**
- * MRD | Token Refresh SS
+ * ZY | Token Refresh SS
  *
  * Purpose
  * -------
@@ -21,20 +21,20 @@
  *
  * Script Parameters
  * -----------------
- * custscript_mrd_xyz_client_id      (Free-Form Text)
+ * custscript_zy_xyz_client_id      (Free-Form Text)
  *     OAuth client ID.
- * custscript_mrd_xyz_token_record   (Free-Form Text)
- *     Internal ID of the token store record (customrecord_mrd_xyz_token).
+ * custscript_zy_xyz_token_record   (Free-Form Text)
+ *     Internal ID of the token store record (customrecord_zy_xyz_token).
  */
 define(['N/error', 'N/https', 'N/record', 'N/runtime'], (error, https, record, runtime) => {
 
-    const PARAM_CLIENT_ID = 'custscript_mrd_xyz_client_id';
-    const PARAM_TOKEN_RECORD = 'custscript_mrd_xyz_token_record';
+    const PARAM_CLIENT_ID = 'custscript_zy_xyz_client_id';
+    const PARAM_TOKEN_RECORD = 'custscript_zy_xyz_token_record';
 
-    const TOKEN_STORE_TYPE = 'customrecord_mrd_xyz_token';
-    const FIELD_CLIENT_SECRET = 'custrecord_mrd_xyz_client_secret';
-    const FIELD_REFRESH_TOKEN = 'custrecord_mrd_xyz_refresh_token';
-    const FIELD_ACCESS_TOKEN = 'custrecord_mrd_xyz_access_token';
+    const TOKEN_STORE_TYPE = 'customrecord_zy_xyz_token';
+    const FIELD_CLIENT_SECRET = 'custrecord_zy_xyz_client_secret';
+    const FIELD_REFRESH_TOKEN = 'custrecord_zy_xyz_refresh_token';
+    const FIELD_ACCESS_TOKEN = 'custrecord_zy_xyz_access_token';
 
     // Public API endpoint of the token service (a code constant per the configuration rules)
     const TOKEN_ENDPOINT = 'https://auth.example.com/oauth2/token';
@@ -53,7 +53,7 @@ define(['N/error', 'N/https', 'N/record', 'N/runtime'], (error, https, record, r
         const missing = Object.keys(params).filter((key) => !params[key]);
         if (missing.length) {
             throw error.create({
-                name: 'MRD_XYZ_MISSING_PARAM',
+                name: 'ZY_XYZ_MISSING_PARAM',
                 message: `Missing required script parameter(s): ${missing.join(', ')}.`,
                 notifyOff: false
             });

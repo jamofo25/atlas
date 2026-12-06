@@ -2,8 +2,8 @@
 """Build a disposable, scoped SDF project from a client repo: repo to scratch, never scratch to repo.
 
 Usage:
-  meridian_scratch_sdf.py build  <repo> <solution> [--out DIR] [--authid ID] [--prod]
-  meridian_scratch_sdf.py verify <scratch-dir>
+  zypheryon_scratch_sdf.py build  <repo> <solution> [--out DIR] [--authid ID] [--prod]
+  zypheryon_scratch_sdf.py verify <scratch-dir>
 
 build copies only the files and objects on the solution's deploy list (the deploy-objects block in the
 solution README; derived from the code when the README is missing) into a new project outside the repo.
@@ -15,7 +15,7 @@ import argparse, hashlib, json, os, re, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from meridian_readme_scan import find_project, solutions_dir, parse_objects, parse_deploy_block, scan_solution, git, README  # noqa: E402
+from zypheryon_readme_scan import find_project, solutions_dir, parse_objects, parse_deploy_block, scan_solution, git, README  # noqa: E402
 from atlas_config import atlas_home  # noqa: E402
 
 MARKER = ".atlas-scratch"
@@ -125,7 +125,7 @@ def build(repo, solution, out, authid, prod):
         shutil.rmtree(out)
     src = os.path.join(out, "src")
     os.makedirs(src)
-    open(os.path.join(out, MARKER), "w").write("built by meridian_scratch_sdf.py; safe to delete\n")
+    open(os.path.join(out, MARKER), "w").write("built by zypheryon_scratch_sdf.py; safe to delete\n")
     hashes = {}
     for f in files:
         dst = os.path.join(src, "FileCabinet", f)

@@ -9,7 +9,7 @@ You are in mobile mode when `~/.atlas/config.json` can't be read because this is
 ## What is different here
 | Desktop (Claude Code) | Mobile mode |
 |---|---|
-| Workspace is the synced sync client folder | Workspace is shared drive **Meridian Consulting > Documents > General > Atlas Workspace**, read through the Microsoft 365 connector (`sharepoint_folder_search`, `sharepoint_search`, `read_resource`). Read files by their path in that folder; never search the whole tenant |
+| Workspace is the synced sync client folder | Workspace is shared drive **Zypheryon Ltd > Documents > General > Atlas Workspace**, read through the Microsoft 365 connector (`sharepoint_folder_search`, `sharepoint_search`, `read_resource`). Read files by their path in that folder; never search the whole tenant |
 | Client deliverables in the synced Clients folder | shared drive **General > Clients > [client folder]** through the connector |
 | Profile from `~/.atlas/config.json` | `get_me` gives the email. Read `team/roles.md` and find the profile in `team/` whose `email` matches. No match: treat the user as a consultant and say so in one line |
 | Hooks block sends, deletes, NetSuite, merges, and protected files | **No hooks run here.** The rules below are the only guard, so follow them exactly |
@@ -28,8 +28,8 @@ Turn on the connectors the task needs in this chat (Microsoft 365, Smartsheet, R
 ## NetSuite connector (same policy as desktop)
 No hook checks NetSuite calls here, so apply this before every NetSuite tool call. It mirrors `scripts/netsuite_policy.py`; if the two ever differ, the stricter one wins. Any doubt means deny and say why in one line.
 1. **Role.** `get_me` gives the email. Find it in the roles file in the workspace `team/` folder. No match, or the file can't be read: consultant, so deny.
-2. **Account.** Read it from the connector name. Sandbox: the word `sandbox`, or a token `sb`, `sb1`, `sb2` (for example `1234567_SB1`). Meridian production: the token `1234567` or `meridian`. A name that identifies neither, or any client production account: deny, and tell the user to rename the connector so it names the account.
-3. **Who may use which account.** Lead: Meridian production and sandbox accounts. Technical yes: sandbox accounts only. Everyone else: deny. Client production accounts: deny for everyone.
+2. **Account.** Read it from the connector name. Sandbox: the word `sandbox`, or a token `sb`, `sb1`, `sb2` (for example `1234567_SB1`). Zypheryon production: the token `1234567` or `zypheryon`. A name that identifies neither, or any client production account: deny, and tell the user to rename the connector so it names the account.
+3. **Who may use which account.** Lead: Zypheryon production and sandbox accounts. Technical yes: sandbox accounts only. Everyone else: deny. Client production accounts: deny for everyone.
 4. **Reads** (get, list, search, query, read, describe, fetch, find, lookup, suiteql): allowed on an account the user may use.
 5. **Writes** (create, update, upsert, set, submit, deploy, upload, transform, attach, import, save, add, edit, patch, approve, send, and any tool you cannot classify): show a preview with account, record type and ID, field, old value and new value, then wait for an explicit yes every time. One yes covers one preview.
 6. **Deletes** (delete, remove, destroy, purge, drop): never on NetSuite, for anyone.
@@ -44,7 +44,7 @@ Auto-apply and ask-first follow the `client-context` skill. Where the change goe
 5. After any write (Smartsheet, shared drive file, Outlook draft), append one audit row to `state-shared/audit/<profile slug>-<YYYY-MM>.md` in the same format as desktop (`| Time | Action | Target | Detail |`, no message bodies or cell values) when a file-update tool exists. If it doesn't, list the writes in the "Atlas queue" draft.
 
 ## Documents (SDD, one-pager, SOW, CO)
-Exact Meridian formatting needs the Atlas docx builder. Until it ships for mobile, draft the content in chat and save the approved content as an Outlook draft to the user titled "[CLIENT] [doc type] content", so the desktop `/atlas:sdd` (or onepager, sow, co) builds the branded file from it. Don't hand-format a .docx here.
+Exact Zypheryon formatting needs the Atlas docx builder. Until it ships for mobile, draft the content in chat and save the approved content as an Outlook draft to the user titled "[CLIENT] [doc type] content", so the desktop `/atlas:sdd` (or onepager, sow, co) builds the branded file from it. Don't hand-format a .docx here.
 
 ## Skill by skill
 | Works in mobile mode | Changes |
@@ -55,4 +55,4 @@ Exact Meridian formatting needs the Atlas docx builder. Until it ships for mobil
 | pr-review, review, debug on a repo, forge and the other forge skills, deliver, setup, doctor, publish-github | Desktop only for now: they need local repos, `gh`, or plugin scripts. Say so in one line and offer the chat-only part (for example, debug a pasted error) |
 
 ## Tone
-Same as desktop: concise, no emojis, no em dashes, 12-hour times with AM or PM, the Meridian voice rules in `standards/voice.md` (read it from the workspace when drafting anything that goes out).
+Same as desktop: concise, no emojis, no em dashes, 12-hour times with AM or PM, the Zypheryon voice rules in `standards/voice.md` (read it from the workspace when drafting anything that goes out).

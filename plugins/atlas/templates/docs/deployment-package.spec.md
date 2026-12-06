@@ -1,7 +1,7 @@
 ---
 title: Deployment Package
 client: [Client legal name, "Client"]
-project: NetSuite Support - [MRD ticket]
+project: NetSuite Support - [ZY ticket]
 customization: [Feature name]
 problem: [One or two sentences]
 solution: [One or two sentences]
@@ -36,8 +36,8 @@ version: 1.0
 ## 3.1 Prerequisites
 | Prerequisite | Why it matters | Who confirms |
 |---|---|---|
-| Common library `mrd_common_functions` is the current 198-line version at SuiteScripts/Meridian/CommonFunctions | Generated scripts call functions that older copies lack | Technical team |
-| For any UI deliverable, `mrd_ui.css` (with section 7b, the Meridian loader) and `mrd_loader.js` are the current versions at SuiteScripts/Meridian/CommonFunctions | Pages built from the sample show the loader; an older `mrd_ui.css` renders it unstyled | Technical team |
+| Common library `zy_common_functions` is the current 198-line version at SuiteScripts/Zypheryon/CommonFunctions | Generated scripts call functions that older copies lack | Technical team |
+| For any UI deliverable, `zy_ui.css` (with section 7b, the Zypheryon loader) and `zy_loader.js` are the current versions at SuiteScripts/Zypheryon/CommonFunctions | Pages built from the sample show the loader; an older `zy_ui.css` renders it unstyled | Technical team |
 ## 3.2 Objects to Create, in Order
 | Order | Type | Script ID | Label | Key settings |
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ version: 1.0
 ## 3.4 Script Parameters and Values
 | Script | Parameter ID | Label | Type | Value to set | Purpose |
 |---|---|---|---|---|---|
-| [script] | [custscript_mrd_...] | [label] | [type] | [value or "set in account"] | [purpose] |
+| [script] | [custscript_zy_...] | [label] | [type] | [value or "set in account"] | [purpose] |
 ## 3.5 Deployment Settings
 | Deployment | Status | Roles and audience | Execute as | Log level | Schedule or trigger |
 |---|---|---|---|---|---|
@@ -56,7 +56,7 @@ version: 1.0
 [One table per search. The searches are not generated as XML; the technical team builds them in the UI before the script parameters are set.]
 | Search ID | Record type | Criteria | Result columns (label must match exactly) |
 |---|---|---|---|
-| [customsearch_mrd_...] | [type] | [each filter] | [label: field, summary type] |
+| [customsearch_zy_...] | [type] | [each filter] | [label: field, summary type] |
 ## 3.7 Manual Configuration After Deployment
 - [Step]
 ## 3.8 Deploy Steps
@@ -121,7 +121,7 @@ version: 1.0
 - [Item]
 
 **Technical team does**
-- Code review, GitHub (branch feature/MRD-####), sandbox deployment, testing, release.
+- Code review, GitHub (branch feature/ZY-####), sandbox deployment, testing, release.
 - [Item]
 ## 6.9 Verification Checklist
 | Item | Why it needs checking | Done |

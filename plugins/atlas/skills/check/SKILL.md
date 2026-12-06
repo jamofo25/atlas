@@ -9,7 +9,7 @@ Read `~/.atlas/config.json` and the profile it names. If either is missing, stop
 
 Read-only. Never rewrites unless asked. Never sends.
 
-1. Resolve the client from the argument or the text (roster aliases). Internal-only text (all Meridian recipients): lint only, skip step 3.
+1. Resolve the client from the argument or the text (roster aliases). Internal-only text (all Zypheryon recipients): lint only, skip step 3.
 2. Save the text to the scratchpad and run `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/lint_voice.py" <file>`. Report every hit with its line.
 3. Client-facing: run `qa-gate` with the client slug, output type (email, message, or other), and the file path. It checks leakage against `internal.md`, invented owners, date format, banned phrases, and the checklist.
 4. Output one table: Check / Result / Quoted line / Why. Then a verdict: Ready, Fix first (list), or Ask the user (list).

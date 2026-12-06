@@ -17,6 +17,6 @@ Read-only; no edits. Read `standards/sow-format.md` and the file (docx via text 
 | Native-first | Custom script where saved search, workflow, form, or config would do |
 | LOE sign-off | the delivery lead's sign-off on LOE is confirmed; if not stated, flag "Confirm the delivery lead has signed off on LOE" |
 | Totals | If numbers present: 50% split and balance equal the Total Fee; T&M hours times rates sum correctly. Show the arithmetic |
-| Signature block | Client signer matches `client.md`, Meridian signer matches your authorized signatory |
+| Signature block | Client signer matches `client.md`, Zypheryon signer matches your authorized signatory |
 
 Output: findings table Check / Result (Pass, Flag, Fail) / Quoted text / Why / Suggested change, then a one-line verdict. Never fill gaps by assumption; gaps become questions with an owner.

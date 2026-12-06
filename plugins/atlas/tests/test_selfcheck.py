@@ -1,4 +1,4 @@
-"""Tests for scripts/meridian-selfcheck.pl and selfcheck-rules.tsv.
+"""Tests for scripts/zypheryon-selfcheck.pl and selfcheck-rules.tsv.
 
 Every shipped skeleton must stay clean, and every rule added from real PR review
 comments must fire on a small bad fixture. A bad edit to the rules file fails here.
@@ -6,10 +6,10 @@ comments must fire on a small bad fixture. A bad edit to the rules file fails he
 import os, shutil, subprocess, tempfile, unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCRIPT = os.path.join(ROOT, "scripts", "meridian-selfcheck.pl")
+SCRIPT = os.path.join(ROOT, "scripts", "zypheryon-selfcheck.pl")
 CODE = os.path.join(ROOT, "templates", "code")
-UE = os.path.join(CODE, "mrd_ue_xyz_order_default.js")
-CS = os.path.join(CODE, "mrd_cs_xyz_item_default.js")
+UE = os.path.join(CODE, "zy_ue_xyz_order_default.js")
+CS = os.path.join(CODE, "zy_cs_xyz_item_default.js")
 HAVE_PERL = shutil.which("perl") is not None
 
 
@@ -79,7 +79,7 @@ class NewRules(unittest.TestCase):
         self.assertIn("R10", found)
 
     def test_unescaped_innerhtml_in_browser_js_is_flagged(self):
-        path = with_extra(UE, "", name="mrd_sl_xyz_page.browser.js")
+        path = with_extra(UE, "", name="zy_sl_xyz_page.browser.js")
         with open(path, "w", encoding="utf-8") as f:
             f.write("const draw = (row) => { el.innerHTML = `<td>${row.name}</td>`; };\n")
         code, found, _ = run(path)
@@ -87,7 +87,7 @@ class NewRules(unittest.TestCase):
         self.assertNotIn("H01", found)  # browser JS has no @NApiVersion header
 
     def test_escaped_innerhtml_passes(self):
-        path = with_extra(UE, "", name="mrd_sl_xyz_page.browser.js")
+        path = with_extra(UE, "", name="zy_sl_xyz_page.browser.js")
         with open(path, "w", encoding="utf-8") as f:
             f.write("const draw = (row) => { el.innerHTML = `<td>${esc(row.name)}</td>`; };\n")
         _, found, _ = run(path)
@@ -105,7 +105,7 @@ class NewRules(unittest.TestCase):
         d = tempfile.mkdtemp()
         path = os.path.join(d, "page.html")
         with open(path, "w", encoding="utf-8") as f:
-            f.write('<div class="mrd-app"><main>Hello</main></div>\n')
+            f.write('<div class="zy-app"><main>Hello</main></div>\n')
         _, found, _ = run(path)
         self.assertEqual(found.get("UI1"), "W")
 
@@ -113,12 +113,12 @@ class NewRules(unittest.TestCase):
         d = tempfile.mkdtemp()
         path = os.path.join(d, "page.html")
         with open(path, "w", encoding="utf-8") as f:
-            f.write('<div class="mrd-app"><div class="mrd-loader" id="mrd-loader"></div></div>\n')
+            f.write('<div class="zy-app"><div class="zy-loader" id="zy-loader"></div></div>\n')
         _, found, _ = run(path)
         self.assertNotIn("UI1", found)
 
     def test_ui_sample_page_includes_loader(self):
-        sample = os.path.join(ROOT, "templates", "ui", "mrd_ui_sample.html")
+        sample = os.path.join(ROOT, "templates", "ui", "zy_ui_sample.html")
         _, found, _ = run(sample)
         self.assertNotIn("UI1", found)
 

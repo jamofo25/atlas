@@ -25,7 +25,7 @@ None of this is a complete security audit; treat it as a starting point, not a g
 Also install Oracle's **NetSuite SuiteCloud** plugin (setup checks for it). Then open any empty folder in Claude Code and say `set me up with Atlas`.
 
 ## Make it yours
-Atlas ships under a fictional brand (Meridian Consulting, prefix `mrd`). Preview what will change, then rebrand and run the tests:
+Atlas ships under a fictional brand (Zypheryon Ltd, prefix `zy`). Preview what will change, then rebrand and run the tests:
 
     python3 scripts/rebrand.py --company "Your Company" --short YourCo --prefix yc --org yourco --dry-run
     python3 scripts/rebrand.py --company "Your Company" --short YourCo --prefix yc --org yourco

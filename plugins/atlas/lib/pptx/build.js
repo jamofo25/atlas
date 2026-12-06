@@ -1,5 +1,5 @@
 'use strict';
-// Meridian deck builder. deck.json in, branded .pptx out. Schema and capacities: README.md.
+// Zypheryon deck builder. deck.json in, branded .pptx out. Schema and capacities: README.md.
 // Every color, font, and size comes from tokens.json. Layouts never shrink type: content that does not fit
 // throws a CapacityError naming the slide, so the skill splits the slide instead.
 require('./vendor-path');
@@ -15,7 +15,7 @@ const F = T.font;
 const G = T.grid;
 const TY = T.type;
 const CW = G.right - G.left;
-const LOGO = path.join(__dirname, '..', '..', 'templates', 'branding', 'pptx', 'meridian-logo.png');
+const LOGO = path.join(__dirname, '..', '..', 'templates', 'branding', 'pptx', 'zypheryon-logo.png');
 const LOGO_RATIO = 436 / 300;
 
 class CapacityError extends Error {}
@@ -656,14 +656,14 @@ function defineMasters(pptx) {
     ],
     slideNumber: { x: G.right - 1, y: G.footerY + 0.13, w: 1, h: 0.4, fontFace: F, fontSize: TY.footer, color, align: 'right', margin: 0 },
   });
-  pptx.defineSlideMaster({ title: 'MERIDIAN_LIGHT', ...foot(C.ink, C.white) });
-  pptx.defineSlideMaster({ title: 'MERIDIAN_DARK', ...foot(C.cyan, C.ink) });
+  pptx.defineSlideMaster({ title: 'ZYPHERYON_LIGHT', ...foot(C.ink, C.white) });
+  pptx.defineSlideMaster({ title: 'ZYPHERYON_DARK', ...foot(C.cyan, C.ink) });
 }
 
 async function patchTheme(buf) {
   const zip = await JSZip.loadAsync(buf);
   const th = T.theme;
-  const scheme = '<a:clrScheme name="Meridian">' + ['dk1', 'lt1', 'dk2', 'lt2', 'accent1', 'accent2', 'accent3', 'accent4', 'accent5', 'accent6', 'hlink', 'folHlink']
+  const scheme = '<a:clrScheme name="Zypheryon">' + ['dk1', 'lt1', 'dk2', 'lt2', 'accent1', 'accent2', 'accent3', 'accent4', 'accent5', 'accent6', 'hlink', 'folHlink']
     .map((k) => `<a:${k}><a:srgbClr val="${th[k]}"/></a:${k}>`).join('') + '</a:clrScheme>';
   for (const name of Object.keys(zip.files).filter((n) => /^ppt\/theme\/theme\d+\.xml$/.test(n))) {
     let x = await zip.file(name).async('string');
@@ -687,10 +687,10 @@ async function build(deck, { baseDir = process.cwd() } = {}) {
   if (!deck || !Array.isArray(deck.slides) || !deck.slides.length) throw new CapacityError('deck.slides must be a non-empty list');
   const warnings = [];
   const pptx = new PptxGenJS();
-  pptx.defineLayout({ name: 'MERIDIAN', width: T.slide.w, height: T.slide.h });
-  pptx.layout = 'MERIDIAN';
+  pptx.defineLayout({ name: 'ZYPHERYON', width: T.slide.w, height: T.slide.h });
+  pptx.layout = 'ZYPHERYON';
   pptx.theme = { headFontFace: F, bodyFontFace: F };
-  pptx.company = 'Meridian Consulting';
+  pptx.company = 'Zypheryon Ltd';
   if (deck.title) pptx.title = plain(deck.title);
   if (deck.author) pptx.author = deck.author;
   defineMasters(pptx);
@@ -699,7 +699,7 @@ async function build(deck, { baseDir = process.cwd() } = {}) {
     ctx.baseDir = baseDir;
     const fn = L[s.type];
     if (!fn) ctx.fail(`unknown type "${s.type}". Types: ${Object.keys(L).join(', ')}`);
-    const slide = pptx.addSlide({ masterName: DARK.has(s.type) ? 'MERIDIAN_DARK' : 'MERIDIAN_LIGHT' });
+    const slide = pptx.addSlide({ masterName: DARK.has(s.type) ? 'ZYPHERYON_DARK' : 'ZYPHERYON_LIGHT' });
     fn(slide, s, ctx);
     if (s.notes) {
       if (deck.speakerNotes) slide.addNotes(plain(s.notes));

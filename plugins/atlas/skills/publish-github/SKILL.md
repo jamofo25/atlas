@@ -1,6 +1,6 @@
 ---
 name: publish-github
-description: "Technical users only. After a Meridian Forge package is built, puts the SDF project and scripts on a feature branch in the user's local client repo clone, commits, pushes, and opens a pull request with reviewers they name. Use when a technical user asks to push to GitHub, or accepts the offer at the end of package."
+description: "Technical users only. After a Zypheryon Forge package is built, puts the SDF project and scripts on a feature branch in the user's local client repo clone, commits, pushes, and opens a pull request with reviewers they name. Use when a technical user asks to push to GitHub, or accepts the offer at the end of package."
 ---
 
 # Publish to GitHub (technical role only)
@@ -10,13 +10,13 @@ Follow `house-rules` and `session-state`. This is the one place a session may us
 ## Preconditions
 
 - `session.json` role is `technical`, and `atlas_config.py show` confirms technical yes from `team/roles.md`. If either says otherwise, decline in one sentence and point to the handoff note.
-- Phase is `generated` or `packaged`, the gate passed, and `meridian-selfcheck.pl` and `meridian-preflight.pl` are at `E=0`. If not, go back and finish the build first.
+- Phase is `generated` or `packaged`, the gate passed, and `zypheryon-selfcheck.pl` and `zypheryon-preflight.pl` are at `E=0`. If not, go back and finish the build first.
 - Only the SDF project goes to the repo, plus the solution README from `solution-readme/` in the package (the one extra file; it is committed with the code and never deployed). The Word document and session files never go.
 - The pre-PR gate (`pre-pr` skill) must pass on exactly what is being committed. It runs after the files are staged (step 5) and before the commit. If it cannot pass, there is no PR; say what is left.
 
 ## 1. Find the repo
 
-Ask for the path to the local clone of the client repo (the repo holds one SDF project per client, per the conventions). Verify it exists. Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/meridian-repo.sh" inspect "<repo>"` and read:
+Ask for the path to the local clone of the client repo (the repo holds one SDF project per client, per the conventions). Verify it exists. Run `bash "${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon-repo.sh" inspect "<repo>"` and read:
 
 | Output | Action |
 |---|---|
@@ -27,13 +27,13 @@ Ask for the path to the local clone of the client repo (the repo holds one SDF p
 
 ## 2. Names
 
-- Branch: `feature/MRD-####` from the ticket in `session.json`. If there is no ticket, ask for it; do not invent a number. Bug fixes use `bugfix/<short-desc>`, urgent production fixes `hotfix/MRD-####`.
-- Commit message: `MRD-####: short imperative summary` (this file's standards reference, section 0.3 item 3).
-- PR title: the same line, which must start with the MRD number. The dev board sync finds the Dev Tracker row from the title or branch, and a PR with no ticket fails its check. Branch off `main` (the repo's default branch), never off another feature branch.
+- Branch: `feature/ZY-####` from the ticket in `session.json`. If there is no ticket, ask for it; do not invent a number. Bug fixes use `bugfix/<short-desc>`, urgent production fixes `hotfix/ZY-####`.
+- Commit message: `ZY-####: short imperative summary` (this file's standards reference, section 0.3 item 3).
+- PR title: the same line, which must start with the ZY number. The dev board sync finds the Dev Tracker row from the title or branch, and a PR with no ticket fails its check. Branch off `main` (the repo's default branch), never off another feature branch.
 
 ## 3. Show what would change
 
-Unzip or locate the package folder (`<session>/package/<name>/`). Run `meridian-repo.sh plan "<repo>" "<sdf dir>" "<package folder>"`. Show NEW and CHANGED files in a table. For CHANGED files, show the diff; this is an enhancement and the reviewer will care. Explain any NOTE lines about manifest or deploy files (not overwritten; features and paths must be merged by hand). A README line marked NEW is copied; an existing README is never overwritten, so the developer must refresh it with the `readme` skill before the gate (the gate fails a changed solution whose README did not change).
+Unzip or locate the package folder (`<session>/package/<name>/`). Run `zypheryon-repo.sh plan "<repo>" "<sdf dir>" "<package folder>"`. Show NEW and CHANGED files in a table. For CHANGED files, show the diff; this is an enhancement and the reviewer will care. Explain any NOTE lines about manifest or deploy files (not overwritten; features and paths must be merged by hand). A README line marked NEW is copied; an existing README is never overwritten, so the developer must refresh it with the `readme` skill before the gate (the gate fails a changed solution whose README did not change).
 
 ## 4. Reviewers and PR text
 
@@ -61,7 +61,7 @@ Show the branch name, the commit message, the file table (and diffs), the review
 
 On yes, in order:
 
-1. `meridian-repo.sh stage "<repo>" "<branch>" "<sdf dir>" "<package folder>"` (creates the branch from the default branch and copies files; it rejects a branch name that breaks the conventions file's branch-naming default, section 0.3 item 3).
+1. `zypheryon-repo.sh stage "<repo>" "<branch>" "<sdf dir>" "<package folder>"` (creates the branch from the default branch and copies files; it rejects a branch name that breaks the conventions file's branch-naming default, section 0.3 item 3).
 2. Run the `pre-pr` skill on the repo. It fixes what it finds in the staged files, then records a pass. If it does not pass, stop here: nothing is committed or pushed. Then `python3 "${CLAUDE_PLUGIN_ROOT}/scripts/pre_pr.py" verify "<repo>"` must exit 0; if the files changed after the gate, run the gate again. Put the gate's result block into the PR text and tell the user what it changed. If the gate changed any file, show the new diff and ask once more before committing; the first yes covered the files as shown, not the edits.
 3. In the repo: `git add` the copied paths only, then commit with the message above, ending with the attribution line your instructions require.
 4. `git push -u origin <branch>`. Never force-push. If the push is rejected, stop and report; do not retry destructively.

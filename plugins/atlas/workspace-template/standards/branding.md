@@ -1,6 +1,6 @@
-# Meridian Branding Standards (.docx)
+# Zypheryon Branding Standards (.docx)
 
-Per-template spec extracted from the XML of the 2026 templates. The templates win over every older token. The templates ship with the Atlas plugin as `templates/template-*.docx`. Builders in `lib/docx/` clone template paragraphs and rows and replace text. They never set colors, spacing, or borders. The one exception to fonts and sizes is the Meridian type rule (2026-11-05): Calibri 11pt for body text and for shaded table header and label cells, 10pt for every other table cell, TOC entries in Calibri 11pt; heading sizes and the one-pager banner and SOW/CO signature block stay as the templates ship them. Builders apply it in `applyBrandType` and `setAllTablesType` (see also Filled content rules).
+Per-template spec extracted from the XML of the 2026 templates. The templates win over every older token. The templates ship with the Atlas plugin as `templates/template-*.docx`. Builders in `lib/docx/` clone template paragraphs and rows and replace text. They never set colors, spacing, or borders. The one exception to fonts and sizes is the Zypheryon type rule (2026-11-05): Calibri 11pt for body text and for shaded table header and label cells, 10pt for every other table cell, TOC entries in Calibri 11pt; heading sizes and the one-pager banner and SOW/CO signature block stay as the templates ship them. Builders apply it in `applyBrandType` and `setAllTablesType` (see also Filled content rules).
 
 Source key: each value comes from `word/document.xml` (D), `word/styles.xml` (S), `word/numbering.xml` (N), `word/headerN.xml` / `footerN.xml` (H/F), or `word/theme/theme1.xml` (T). Units: 1 inch = 1440 twips (dxa); font sizes in the XML are half-points; borders `w:sz` in eighths of a point; EMU 914400 per inch.
 
@@ -40,7 +40,7 @@ The template does not use Word heading styles. Section headings are Normal parag
 ### Tables
 | Table | Treatment | Src |
 |---|---|---|
-| Banner (1 cell) | tblW 10080; cell fill 1F4E79; cell borders all none; cell margins top 280, left 400, bottom 280, right 400; table cellMar left 10, bottom 200, right 10. Line 1: "MERIDIAN CONSULTING" bold 9pt BDD7EE centered, after 60. Line 2: title bold 18pt FFFFFF centered, after 60. Line 3: italic 9.5pt BDD7EE centered | D |
+| Banner (1 cell) | tblW 10080; cell fill 1F4E79; cell borders all none; cell margins top 280, left 400, bottom 280, right 400; table cellMar left 10, bottom 200, right 10. Line 1: "ZYPHERYON LTD" bold 9pt BDD7EE centered, after 60. Line 2: title bold 18pt FFFFFF centered, after 60. Line 3: italic 9.5pt BDD7EE centered | D |
 | Request Overview (2 cols, 3 rows) | grid 2400 + 6960, tblW 9360. Label cell: fill F2F2F2, text bold 404040. Value cell: fill FFFFFF (cleaned copy), text italic 999999. Cell borders single sz 1 CCCCCC all sides; cell margins top 80, left 120, bottom 80, right 120 | D |
 | Free text box (1 cell, 9360) | No fill. Cell borders single sz 1 CCCCCC; margins top 120, left 120, bottom 300 (Business Context) or 320 (Request Details), right 120. Text italic BBBBBB | D |
 | Two column compare (Current vs Desired State) | grid 4680 + 4680. Header row fill 1F4E79, text bold FFFFFF, margins 80/120/80/120. Body row margins top 120, left 120, bottom 300, right 120, text italic BBBBBB | D |
@@ -55,7 +55,7 @@ The template does not use Word heading styles. Section headings are Normal parag
 | Value cell placeholders (Client / Project, Requested By, Request Type) | Italic 999999 (size default 10pt) | D |
 | Body cell placeholders | Italic BBBBBB | D |
 | Banner subtitle | Italic 9.5pt BDD7EE (permanent text, not a placeholder) | D |
-| Footer text line | Last body paragraph: before 160, centered, top border single sz 4 space 6 color CCCCCC; run italic 8.5pt AAAAAA. Text: "Meridian Consulting  |  Development Request One-Pager  |  Attach to Smartsheet Intake Form". A blank paragraph (before 160) precedes it | D |
+| Footer text line | Last body paragraph: before 160, centered, top border single sz 4 space 6 color CCCCCC; run italic 8.5pt AAAAAA. Text: "Zypheryon Ltd  |  Development Request One-Pager  |  Attach to Smartsheet Intake Form". A blank paragraph (before 160) precedes it | D |
 | Open Questions Status text | Template ships "Open" in 2E75B6 on EBF5FB | D |
 
 ## SDD (`template-sdd.docx`)
@@ -116,7 +116,7 @@ Both use paragraph style ListParagraph, which is empty (no indent, no spacing, n
 | Table of Contents | Content control (sdt) with TOCHeading "Table of Contents", then TOC1 / TOC2 paragraphs inside a TOC field `TOC \o "1-3" \h \z \u` with PAGEREF fields. Preceded by a page break | D |
 | Page breaks | After the cover block, after the TOC, before 6. Approval and Sign-Off | D |
 | Bold lead-in lines | Plain paragraphs with a bold run: "Technical Approach Title", "Component Table", "Key Logic Notes", "Conditions:", record type labels | D |
-| 4.4 script label lines | "MRD | [Script Name]" bold; "Filename:", "Script ID:", "Script Type:" lines bold with run color 1A1A1A; "Script Parameters:" and "Script Outline:" bold 1A1A1A | D |
+| 4.4 script label lines | "ZY | [Script Name]" bold; "Filename:", "Script ID:", "Script Type:" lines bold with run color 1A1A1A; "Script Parameters:" and "Script Outline:" bold 1A1A1A | D |
 | Process flow placeholder | Plain text "[Insert Lucid Chart Process Flow Diagram, required]" | D |
 
 ### Placeholders
@@ -178,8 +178,8 @@ Working copies are byte-identical to the originals. Page, header, footer, docDef
 | Cover last row | "Total Fee" with "$" | "Estimated Hours" with an empty value paragraph | D |
 | Business Overview lines | "Problem: [1-2 sentence problem statement]" etc. | "Problem:", "Solution:", "Business Impact:" only (bold, no brackets) | D |
 | Process Overview | Heading, then the INCLUDEPICTURE placeholder paragraph | Heading carries the INCLUDEPICTURE field; placeholder line "[Insert Lucid Chart Diagram here]" follows | D |
-| Estimated Fees section | Three justified paragraphs (50% on execution, balance on completion, change order language) | One paragraph "Meridian is estimating a total of X hours..." then the Estimated Hours and Fees table, then the "Per the consulting agreement..." invoicing paragraph | D |
-| Signature "Signor" (right cell, Meridian) | color 242424 | No color set | D |
+| Estimated Fees section | Three justified paragraphs (50% on execution, balance on completion, change order language) | One paragraph "Zypheryon is estimating a total of X hours..." then the Estimated Hours and Fees table, then the "Per the consulting agreement..." invoicing paragraph | D |
+| Signature "Signor" (right cell, Zypheryon) | color 242424 | No color set | D |
 
 ### Estimated Hours and Fees table
 | Item | Value | Src |
@@ -221,7 +221,7 @@ These rules apply to text Claude writes into a template. Everything else stays e
 |---|---|---|
 | Body text | 11pt Calibri 333333 from docDefaults; no direct run formatting | Template |
 | Tables | 10pt where the template sets sz 20; use the template's cells as prototypes | Template, decisions log |
-| 4.4 Script Outlines heading | "MRD - [Name]" (the template pipe text is replaced on fill) | Decisions log |
+| 4.4 Script Outlines heading | "ZY - [Name]" (the template pipe text is replaced on fill) | Decisions log |
 | 4.4 detail lines | Filename, Folder, Script Type, Script ID lines, in that order, then Script Parameters as a navy-header (1F3864) Name / Type / Value table using the content table treatment, then Script Outline | Decisions log, reference SDD |
 | Process flows | Lucid PNG at content width; Lucid edit link as one line "Edit in Lucid: <url>" under the 4.1 image; the INCLUDEPICTURE link is removed | Decisions log |
 | TOC | Entries rewritten from real headings; field flagged to update on open | Decisions log |
@@ -237,7 +237,7 @@ These rules apply to text Claude writes into a template. Everything else stays e
 | T&M | Native Estimated Hours and Fees table filled with the template cells; cells read `TBD` until supplied, and the fees paragraph above carries `PRICING-PROVIDE-BEFORE-SENDING` | Decisions log |
 | Process Overview | Lucid diagrams only, 6.9in wide, no narrative | Decisions log |
 | Assumptions | The 5 standard assumptions are on by default and editable per document (wording in `sow-format.md`) | Decisions log |
-| Signatures | Client signer from `client.md`; Meridian signer your authorized signatory; acceptance date left blank | Decisions log |
+| Signatures | Client signer from `client.md`; Zypheryon signer your authorized signatory; acceptance date left blank | Decisions log |
 | Formatting | Filled text inherits the template run properties (minorHAnsi, 10pt cover cells, 11pt body). Table rows are cloned from the template, not rebuilt | Template |
 
 ### All documents

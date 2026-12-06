@@ -1,6 +1,6 @@
 ---
 name: interview
-description: "The Meridian Forge design interview. Pins down trigger, source of truth, state model, failure behavior, idempotency, permissions, footprint, rollback, fallback and every data object; challenges each script's type with alternatives; records everything until the readiness checklist can pass. Use after intake is confirmed and whenever a session resumes mid-design."
+description: "The Zypheryon Forge design interview. Pins down trigger, source of truth, state model, failure behavior, idempotency, permissions, footprint, rollback, fallback and every data object; challenges each script's type with alternatives; records everything until the readiness checklist can pass. Use after intake is confirmed and whenever a session resumes mid-design."
 ---
 
 # Interview
@@ -28,7 +28,7 @@ Also always ask: expected volume per run (record it; volumes above 25,000 rows g
 
 ## Propose names and IDs
 
-Use the conventions file. Propose a feature abbreviation (3 to 8 lowercase letters or digits) and record it in `session.json`. Build IDs from it (`customscript_mrd_<type>_<abbrev>_<name>`, `custscript_mrd_<abbrev>_<purpose>`, `custrecord_mrd_<abbrev>_<purpose>`, and so on). Check each against the length budget in conventions section 0.6 and shorten before the user sees it. Script file names are `mrd_<type>_<name>.js` with no client code.
+Use the conventions file. Propose a feature abbreviation (3 to 8 lowercase letters or digits) and record it in `session.json`. Build IDs from it (`customscript_zy_<type>_<abbrev>_<name>`, `custscript_zy_<abbrev>_<purpose>`, `custrecord_zy_<abbrev>_<purpose>`, and so on). Check each against the length budget in conventions section 0.6 and shorten before the user sees it. Script file names are `zy_<type>_<name>.js` with no client code.
 
 ## Challenge the design
 
@@ -59,7 +59,7 @@ Do not fill the gap. Add an open question with a named owner (for example "clien
 
 ## Saved searches
 
-They are queues and data sources. For each, capture: ID (`customsearch_mrd_<abbrev>_<purpose>`), record type, every filter (including the exclusion that removes processed or errored records), and every result column with its snake_case label (a column labelled `internal_id` is required whenever the script needs record IDs). They are delivered as written specs; never as XML.
+They are queues and data sources. For each, capture: ID (`customsearch_zy_<abbrev>_<purpose>`), record type, every filter (including the exclusion that removes processed or errored records), and every result column with its snake_case label (a column labelled `internal_id` is required whenever the script needs record IDs). They are delivered as written specs; never as XML.
 
 ## Testable requirements
 

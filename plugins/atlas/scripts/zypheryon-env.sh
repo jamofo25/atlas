@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# meridian-env.sh - prints facts about this machine as key=value lines. Safe to run anywhere.
+# zypheryon-env.sh - prints facts about this machine as key=value lines. Safe to run anywhere.
 #   os=macos|windows|linux|wsl|unknown
-#   downloads=<absolute path>          (set MERIDIAN_DEV_DOWNLOADS to override, used by tests)
+#   downloads=<absolute path>          (set ZYPHERYON_DEV_DOWNLOADS to override, used by tests)
 #   plugin=<release stamp> | plugin=development copy
 #   perl=ok | perl=missing:<modules>
 #   suitecloud=<version> | suitecloud=none      (informational; true SDF validation needs an account anyway)
@@ -19,7 +19,7 @@ os_kind() {
 }
 
 downloads_dir() {
-  if [ -n "${MERIDIAN_DEV_DOWNLOADS:-}" ]; then echo "$MERIDIAN_DEV_DOWNLOADS"; return; fi
+  if [ -n "${ZYPHERYON_DEV_DOWNLOADS:-}" ]; then echo "$ZYPHERYON_DEV_DOWNLOADS"; return; fi
   case "$1" in
     macos|linux) echo "${XDG_DOWNLOAD_DIR:-$HOME/Downloads}" ;;
     windows)

@@ -1,13 +1,13 @@
 # Estimate sheets
 
-Every SDD produces an estimate sheet, and no SOW or CO is drafted until the project has one. The sheet is the Meridian estimation template (`templates/estimation-template.xlsx`) filled with rows, like the template'stt's ACME Assembly Unbuild example.
+Every SDD produces an estimate sheet, and no SOW or CO is drafted until the project has one. The sheet is the Zypheryon estimation template (`templates/estimation-template.xlsx`) filled with rows, like the template'stt's ACME Assembly Unbuild example.
 
 | Rule | Value |
 |---|---|
 | Project Oversight % | 15% by default (Detailed Summary B17). The user may change it per estimate |
 | Rate (B20) and discount (B23) | Pricing: filled only when the effective role is lead or pm AND the user supplies the numbers. Otherwise left blank, so fee formulas evaluate to 0, and a note is written in Detailed Summary B34 |
 | LOE sign-off | Reminder only: "Confirm the delivery lead has signed off on the LOE before sending the SOW" |
-| File name | `Meridian - <Client> - <Project or feature> Estimate.xlsx`, saved by the deliver skill (type Estimate) into the project's Contracts or SOW subfolder |
+| File name | `Zypheryon - <Client> - <Project or feature> Estimate.xlsx`, saved by the deliver skill (type Estimate) into the project's Contracts or SOW subfolder |
 
 ### `scripts/build_estimate.py`
 openpyxl is vendored in `scripts/vendor/` (openpyxl and et_xmlfile, both MIT, pure Python) and put on `sys.path` by the script. No pip install is needed.
@@ -22,7 +22,7 @@ openpyxl is vendored in `scripts/vendor/` (openpyxl and et_xmlfile, both MIT, pu
 
 What `build` does to each tab (Functional, Technical NetSuite, Integration):
 1. Clears the template's data rows.
-2. Writes N rows from row 2 with IDs `MRD.001` onward and a row SUM formula in the Total column, styling every row like template row 2. A tab with no rows gets one row named "None" with zeros, like the example's Integration tab.
+2. Writes N rows from row 2 with IDs `ZY.001` onward and a row SUM formula in the Total column, styling every row like template row 2. A tab with no rows gets one row named "None" with zeros, like the example's Integration tab.
 3. Writes the Total row at N+2 with SUM formulas over rows 2 to N+1, styled like the template's Total row.
 4. Points every reference in Detailed Summary rows 5 to 11 at the new Total row.
 5. Sets B17 to the oversight %, B20 and B23 to the rate and discount (blank when not supplied), and `fullCalcOnLoad` so Excel recalculates on open.

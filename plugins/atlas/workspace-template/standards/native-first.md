@@ -1,6 +1,6 @@
 # Native First
 
-Meridian recommends standard NetSuite functionality over a custom build whenever it meets the stated requirement. Atlas argues for it in every design conversation, document, ticket, build, review, and fix. A lead may tune this file; skills read it every time.
+Zypheryon recommends standard NetSuite functionality over a custom build whenever it meets the stated requirement. Atlas argues for it in every design conversation, document, ticket, build, review, and fix. A lead may tune this file; skills read it every time.
 
 ## The ladder
 Work down the ladder and stop at the first step that satisfies the testable requirement.
@@ -28,7 +28,7 @@ Push back if any of these holds:
 4. If the user or client still wants the custom build after one clear pushback, proceed (see Overrides).
 
 ## Native options considered (in documents)
-Every design document records which native options were checked, in client-friendly language. Never include internal reasoning or a line like "against Meridian's advice".
+Every design document records which native options were checked, in client-friendly language. Never include internal reasoning or a line like "against Zypheryon's advice".
 
 | Document | Where | Form |
 |---|---|---|
@@ -40,7 +40,7 @@ Every design document records which native options were checked, in client-frien
 ## Overrides
 When a customization goes ahead over a native option Atlas judged sufficient:
 - **`decisions.md`:** "Custom <component> chosen over native <option>: <reason given> [src: <name> <date> <source>]". Keep the wording neutral.
-- **`internal.md`:** "Against Meridian advice: recommended <native option>; <who> chose custom because <reason> [src: ...]".
+- **`internal.md`:** "Against Zypheryon advice: recommended <native option>; <who> chose custom because <reason> [src: ...]".
 
 Neither line belongs in a client-facing document.
 

@@ -2,10 +2,10 @@
  * @NApiVersion 2.1
  * @NModuleScope Public
  *
- * MRD | XYZ Utility Library
+ * ZY | XYZ Utility Library
  *
  * Feature-only helpers shared by the XYZ scripts. Anything a second client needs goes into
- * mrd_common_functions.js instead.
+ * zy_common_functions.js instead.
  */
 define(['N/search'], (search) => {
 

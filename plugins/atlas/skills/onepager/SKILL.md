@@ -1,6 +1,6 @@
 ---
 name: onepager
-description: "Produce a Meridian Development Request One-Pager for the Smartsheet intake form. Use for bug fixes, config changes, reporting/data requests, and minor enhancements."
+description: "Produce a Zypheryon Development Request One-Pager for the Smartsheet intake form. Use for bug fixes, config changes, reporting/data requests, and minor enhancements."
 argument-hint: "[client] [request]"
 ---
 

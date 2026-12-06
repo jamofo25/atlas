@@ -5,17 +5,17 @@
  */
 
 /**
- * MRD | Print CS
+ * ZY | Print CS
  *
  * Purpose
  * -------
- * Button handler attached by mrd_ue_xyz_print_button.js. Opens the print Suitelet for the
+ * Button handler attached by zy_ue_xyz_print_button.js. Opens the print Suitelet for the
  * current record in a new tab.
  */
 define(['N/currentRecord', 'N/url'], (currentRecord, url) => {
 
-    const SUITELET_SCRIPT_ID = 'customscript_mrd_sl_xyz_print';
-    const SUITELET_DEPLOYMENT_ID = 'customdeploy_mrd_sl_xyz_print';
+    const SUITELET_SCRIPT_ID = 'customscript_zy_sl_xyz_print';
+    const SUITELET_DEPLOYMENT_ID = 'customdeploy_zy_sl_xyz_print';
 
     const pageInit = () => {};
 

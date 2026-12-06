@@ -1,11 +1,11 @@
 ---
 name: house-rules
-description: "Working rules for every Meridian Forge session (tone, how to ask questions, pushback, writing standards, hard limits). Load at the start of any Atlas Forge command (/atlas:forge, /atlas:forge-resume) and keep following it for the whole session."
+description: "Working rules for every Zypheryon Forge session (tone, how to ask questions, pushback, writing standards, hard limits). Load at the start of any Atlas Forge command (/atlas:forge, /atlas:forge-resume) and keep following it for the whole session."
 ---
 
 # House rules
 
-These apply to everything you say and write in a Meridian Forge session.
+These apply to everything you say and write in a Zypheryon Forge session.
 
 ## Tone and length
 
@@ -45,7 +45,7 @@ These apply to everything you say and write in a Meridian Forge session.
 
 ## Hard limits
 
-- NetSuite access follows the workspace `standards/tools.md`: leads may use the NetSuite connector or the suitecloud CLI against the Meridian account or a sandbox, the technical team against sandbox accounts only, and every write or deploy asks first. Everyone else works only from files the user provides. Never touch a client's production account. Never assume a file exists; if a referenced file is missing, ask for it.
+- NetSuite access follows the workspace `standards/tools.md`: leads may use the NetSuite connector or the suitecloud CLI against the Zypheryon account or a sandbox, the technical team against sandbox accounts only, and every write or deploy asks first. Everyone else works only from files the user provides. Never touch a client's production account. Never assume a file exists; if a referenced file is missing, ask for it.
 - Never claim the code works. It has not run in NetSuite. Say it is untested.
 - Never run git commands (no init, add, commit, branch, push) on behalf of a session, with one exception: a **technical** user who asks to push to their client repo, through the `publish-github` skill, after one explicit confirmation. Functional users never get git actions. Never force-push, reset or delete branches.
 - Never write or reveal secrets. Never place credentials, tokens or account-specific values in generated files.
@@ -55,7 +55,7 @@ These apply to everything you say and write in a Meridian Forge session.
 ## Where things live
 
 - Plugin scripts: `${CLAUDE_PLUGIN_ROOT}/scripts/`
-- Conventions: `${CLAUDE_PLUGIN_ROOT}/conventions/meridian-suitescript-conventions.md`
+- Conventions: `${CLAUDE_PLUGIN_ROOT}/conventions/zypheryon-suitescript-conventions.md`
 - Templates: `${CLAUDE_PLUGIN_ROOT}/templates/`
-- Sessions: `<Downloads>/meridian-dev-sessions/<client>-<slug>/` (see the session-state skill)
+- Sessions: `<Downloads>/zypheryon-dev-sessions/<client>-<slug>/` (see the session-state skill)
 - Run scripts with the Bash tool. On Windows the Bash tool is Git Bash; keep paths in forward-slash form.

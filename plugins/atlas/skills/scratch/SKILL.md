@@ -12,11 +12,11 @@ The client repo holds one big SDF project and it is the only source of truth. Ne
 
 Solution READMEs live in the repo for GitHub and are never deployed. The builder never copies one, and the SuiteCloud guard refuses a whole-project deploy when READMEs sit in the project's File Cabinet.
 
-`SC="${CLAUDE_PLUGIN_ROOT}/scripts/meridian_scratch_sdf.py"`
+`SC="${CLAUDE_PLUGIN_ROOT}/scripts/zypheryon_scratch_sdf.py"`
 
 ## 1. Repo, branch and solution
 
-- Client and repo path as in `readme` step 1 (client.md "Repo" row; never guess a path). Solution: the argument, else list the folders under `src/FileCabinet/SuiteScripts/Meridian` and ask.
+- Client and repo path as in `readme` step 1 (client.md "Repo" row; never guess a path). Solution: the argument, else list the folders under `src/FileCabinet/SuiteScripts/Zypheryon` and ask.
 - Sandbox or test builds: any feature branch is fine. Uncommitted changes are included as they are on disk; say so, and commit before the PR.
 
 ## 2. Build
@@ -32,7 +32,7 @@ Show the user: scratch path, files and objects copied (counts and names), the `p
 Show the `next` commands from the build output with the real authid filled in. Rules from the NetSuite policy apply and the hooks enforce them:
 
 - `suitecloud project:validate` is a read; run it when asked.
-- `suitecloud project:deploy` asks for confirmation each time and only on a sandbox or the Meridian account; a lead is needed for Meridian production. Run it only after an explicit yes, from the scratch folder.
+- `suitecloud project:deploy` asks for confirmation each time and only on a sandbox or the Zypheryon account; a lead is needed for Zypheryon production. Run it only after an explicit yes, from the scratch folder.
 - Client production is never deployed to by Atlas (reads only). Production releases follow the release path.
 
 Never run SuiteCloud from inside the client repo.

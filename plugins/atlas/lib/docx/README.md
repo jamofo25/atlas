@@ -1,6 +1,6 @@
 # lib/docx: template-fill engine
 
-Fills the six Meridian templates in `templates/` from a `data.json`. Untouched parts (styles, theme, fontTable, headers, footers, sectPr) stay byte-identical to the template.
+Fills the six Zypheryon templates in `templates/` from a `data.json`. Untouched parts (styles, theme, fontTable, headers, footers, sectPr) stay byte-identical to the template.
 
 ## Run
 ```
@@ -11,7 +11,7 @@ node lib/docx/filled-text.js <same key> <out.docx> | python3 scripts/lint_voice.
 lib/docx/render-check.sh <docx> <outdir>                                          # soffice to pdf, pdftoppm -r 80 png
 lib/docx/build-all.sh                                                             # all fixtures into lib/docx/out/ plus check.js
 ```
-PNG paths in data.json resolve relative to the data.json file. PNGs must be real PNGs (the engine rejects other formats). `templates/meridian-logo.png` is a JPEG with a .png name; fixtures use `fixtures/standin-diagram.png`.
+PNG paths in data.json resolve relative to the data.json file. PNGs must be real PNGs (the engine rejects other formats). `templates/zypheryon-logo.png` is a JPEG with a .png name; fixtures use `fixtures/standin-diagram.png`.
 
 ## Engine behavior
 | Rule | Behavior |
@@ -40,16 +40,16 @@ PNG paths in data.json resolve relative to the data.json file. PNGs must be real
 | processFlow | {png, title?, width?}[] | Required. 4.1 images at 6.5in |
 | technical | {title, details, components?: {component,type,purpose}[], keyLogic?: string[]} | 4.2; omit for not-applicable |
 | integrations | {system, relationship, notes}[] | 4.3 |
-| scripts | {name, filename, folder, scriptType, scriptId, deployments?, parameters?: {name,type,value}[], fieldMappings?, outline: {function, description?, input?, steps?: string[], output?, payload?: {request?, response?}}[]}[] | 4.4. Heading is "MRD - name". No parameters means the Script Parameters label and table are omitted |
+| scripts | {name, filename, folder, scriptType, scriptId, deployments?, parameters?: {name,type,value}[], fieldMappings?, outline: {function, description?, input?, steps?: string[], output?, payload?: {request?, response?}}[]}[] | 4.4. Heading is "ZY - name". No parameters means the Script Parameters label and table are omitted |
 | scripts[].deployments | {appliesTo, context, audience, status, logLevel}[] | Optional. Label "Deployments:" plus 5-column table, before Script Parameters |
 | scripts[].searches | ignored | Not rendered (2026-11-04). Name searches in Script Parameters and in the function steps that run them |
 | scripts[].fieldMappings | {function?, action?, source, target, rule, when?}[] | Legacy. Rows whose `function` matches an outline function move under that function. Only untagged or unmatched rows render at script level as "Field Mappings:" (Function, Action, Source, Target, Rule; `when` fills Function). New SDDs use `outline[].mappings` |
-| Type rule (all builders) | | Calibri 11pt default (docDefaults, Normal, TOC1 and TOC2 in Calibri 11pt; heading sizes unchanged). In every table, shaded cells (navy or gray header and label cells) are 11pt (sz 22) and all other cells are 10pt (sz 20), set by `setAllTablesType` and `applyBrandType` in engine.js. Exempt: the one-pager banner and the SOW/CO signature block. The deployment package builder (`scripts/meridian-docx-build.pl`) applies the same rule |
+| Type rule (all builders) | | Calibri 11pt default (docDefaults, Normal, TOC1 and TOC2 in Calibri 11pt; heading sizes unchanged). In every table, shaded cells (navy or gray header and label cells) are 11pt (sz 22) and all other cells are 10pt (sz 20), set by `setAllTablesType` and `applyBrandType` in engine.js. Exempt: the one-pager banner and the SOW/CO signature block. The deployment package builder (`scripts/zypheryon-docx-build.pl`) applies the same rule |
 | scripts[].outline[] | {function, description?, input?, steps?, output?, mappings?: {action, source, target, rule}[], payload?} | Per function, in order: bold function and description; "Input:" bullet; steps as plain level-1 bullets with no numbers (any leading "1." is stripped); a step may be `{text, children: node[]}` to indent IF/ELSE branches and loop bodies, nesting to level 3; "Output:" bullet; then, only when the function has mappings (its own plus tagged script-level rows), a "Field mappings (name):" table (Action, Source, Target, Rule); then, only when `payload.request` or `payload.response` is given, a Request/Response table labeled "Payload (name):" with the JSON text one line per paragraph (missing side prints n/a) |
 | scripts[].operations | {volume, governance, errors, logging, idempotency, killSwitch} | "Errors, Volume, and Governance:" plus Item/Detail table after the outline. Always rendered with six rows (Expected volume, Governance estimate, Error handling, Logging, Idempotency key, Turn off (kill switch)); missing values and a missing `operations` print TBD. Empty or absent arrays above omit their label and table; missing cells print TBD. Cells are plain text
 | customRecords | string[] | 5.1 paragraphs |
 | customFields | {record, fields: {label,id,type,purpose}[]}[] | 5.2 |
-| approvers | {name, organization, role, date?, decision?}[] | Used exactly as given; no default approver is added. Include the Meridian technical lead for the project here |
+| approvers | {name, organization, role, date?, decision?}[] | Used exactly as given; no default approver is added. Include the Zypheryon technical lead for the project here |
 | conditions | string[] | Conditions bullets |
 | documentControl | {date, author, version, change}[] | Required |
 | lucidLinks | (string or {url})[] | One line "Edit in Lucid: <url>" each, directly under the 4.1 process flow images |
@@ -81,7 +81,7 @@ Template chosen by `kind` ("sow" or "co") and `pricing` ("ff" or "tm").
 | fees (T&M) | {estimatedFees, oversightPct?, hours: {design, configuration, development, uat, training, cutover, support, oversight, total}} | oversightPct (for example 15) relabels the template's "Project Oversight 20%" row; omit to keep the template label. Hours come from the project's estimate sheet (`scripts/build_estimate.py read`). Native table cells; a missing value or the pricing placeholder shows `TBD`. If any cell is TBD, the paragraph above the table gets "Hours and fees: PRICING-PROVIDE-BEFORE-SENDING." appended unless it already contains the marker. Real numbers pass through |
 | clientSigner | string | Required. Name under the client "By:" line |
 | clientLegalName | string | Optional party name, defaults to client |
-| meridianSigner | string | Defaults to "Authorized Signatory" |
+| zypheryonSigner | string | Defaults to "Authorized Signatory" |
 The acceptance line is written as "this ____ day of ________ 20__".
 
 Minimal example:

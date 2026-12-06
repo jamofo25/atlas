@@ -30,8 +30,8 @@ class Secrets(unittest.TestCase):
     def test_clean(self):
         for s in (
             "Jane will review the password reset flow with the client on Friday.",
-            "Deploy customscript_mrd_ue_so_validate with custscript_mrd_approver_param_long_name.",
-            "script_id: customscript_mrd_mr_invoice_rollup_nightly",
+            "Deploy customscript_zy_ue_so_validate with custscript_zy_approver_param_long_name.",
+            "script_id: customscript_zy_mr_invoice_rollup_nightly",
             "Internal ID 1234567 for the saved search, record 98765.",
             "See https://example.com/docs/some/very/long/path/with-key-name-abcdefghijklmnop123456",
             "Commit 270dbd4f3a9c8e1b2d4f6a8c0e2b4d6f8a0c2e4b has the token fix",

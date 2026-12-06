@@ -25,7 +25,7 @@ async function buildSdd(data, opts = {}) {
   const protoFile = X.clone(X.findPara(body, /^Filename:/));
   const protoScriptId = X.clone(X.findPara(body, /^Script ID:/));
   const protoScriptType = X.clone(X.findPara(body, /^Script Type:/));
-  const protoEbs = X.clone(X.findPara(body, /^MRD \|/));
+  const protoEbs = X.clone(X.findPara(body, /^ZY \|/));
   const protoParamsLabel = X.clone(X.findPara(body, 'Script Parameters:'));
   const protoOutlineLabel = X.clone(X.findPara(body, 'Script Outline:'));
 
@@ -201,7 +201,7 @@ async function buildSdd(data, opts = {}) {
     const out = [];
     scripts.forEach((s, si) => {
       if (si > 0) out.push(X.clone(spacer));
-      const e = X.clone(protoEbs); X.setRunsText(e, [`MRD - ${C.need(s, 'name', 'scripts[].name')}`]); out.push(e);
+      const e = X.clone(protoEbs); X.setRunsText(e, [`ZY - ${C.need(s, 'name', 'scripts[].name')}`]); out.push(e);
       const mk = (proto, lead, value) => {
         const p = X.clone(proto);
         X.stripFields(p); X.mergeRuns(p);

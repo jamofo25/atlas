@@ -13,8 +13,8 @@ Read `~/.atlas/config.json` and the profile it names. If either is missing, stop
 3. Map items to the RAIDE template:
    | Source item | Type | Assigned To | Status | Details starts with |
    |---|---|---|---|---|
-   | Risk, Issue, Decision, Action, Enhancement | same | Meridian owner if stated | as stated, else Not Started | |
-   | Escalation | Issue, Priority URGENT | Meridian owner if stated | as stated | "Escalation:" |
+   | Risk, Issue, Decision, Action, Enhancement | same | Zypheryon owner if stated | as stated, else Not Started | |
+   | Escalation | Issue, Priority URGENT | Zypheryon owner if stated | as stated | "Escalation:" |
    | Client-owned action | Action | blank | In Progress - At Client | "[Client owner name]:" |
    | Owner unclear | as above | blank | Not Started | "Owner TBD." |
    Never assign an owner or due date that wasn't stated.
