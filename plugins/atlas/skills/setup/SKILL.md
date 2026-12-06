@@ -7,6 +7,13 @@ description: "First-run setup for Atlas. Chooses the workspace folder and option
 
 Mandatory first run. Re-running edits the existing profile: read it first, show the current values, and ask only what the user wants to change. Chat is casual and brief. Use AskUserQuestion for every question, batched, several rounds. Never write an absolute `/Users/...` path into any workspace file; paths live only in `~/.atlas/config.json`.
 
+## 0pre. Config bundle (optional fast path)
+If the user has an `atlas-config.json` file (exported from Atlas Admin) or a URL to one (e.g. from GitHub Pages), import it first:
+`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/import_config.py" --file <path> --workspace "<workspace path>"`
+or
+`python3 "${CLAUDE_PLUGIN_ROOT}/scripts/import_config.py" --url <url> --workspace "<workspace path>"`
+This pre-fills brand identity, team roster, guardrail settings, and integration config. The rest of setup still runs — the bundle seeds the data, setup verifies and completes it. If the user doesn't have a bundle, skip this step entirely.
+
 ## 0. Python first (blocking)
 Run `python3 --version`. Atlas's safety rails are Python hooks. If Python is missing they fail open, so nothing stops a send or a delete. If the command fails or opens an install prompt, tell the user to install Xcode Command Line Tools (`xcode-select --install`, which they run themselves), and stop setup until `python3 --version` works.
 

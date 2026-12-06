@@ -3,7 +3,7 @@
   "displayName": "Atlas",
   "description": "Consulting-team assistant for NetSuite delivery: meeting recaps, email drafts, one-pagers, SDDs, SOWs and change orders, estimates, decks, RAIDE, daily plan, dev tickets, NetSuite review, debug and query help, and a Forge (SuiteScript, SDF project and deployment package from an approved design). Works from any workspace folder.",
   "author": {
-    "name": "Atlas Contributors"
+    "name": "Zypheryon Ltd"
   },
   "license": "MIT",
   "version": "1.0.0"
