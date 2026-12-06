@@ -18,11 +18,27 @@ export function ExportScreen() {
 
   const allReady = checks.every((c) => c.ok);
 
+  const buildExportData = () => {
+    const data = getExportData() as Record<string, unknown>;
+    const legalGated = ['template-sow-fixed.docx', 'template-sow-tm.docx', 'template-change-order.docx'];
+    const templateMap: Record<string, string> = {};
+    for (const t of templates) {
+      const key = t.name.replace(/[\s-]+/g, '').replace(/^(.)/, (c) => c.toLowerCase());
+      templateMap[key] = t.status === 'not-reviewed' ? 'not_reviewed' : t.status;
+    }
+    return {
+      ...data,
+      legalGated,
+      templateStatus: templateMap,
+    };
+  };
+
   const handleExport = async () => {
     const zip = new JSZip();
     const folder = zip.folder('atlas-bundle')!;
+    const exportData = buildExportData();
 
-    folder.file('atlas-config.json', JSON.stringify(getExportData(), null, 2));
+    folder.file('atlas-config.json', JSON.stringify(exportData, null, 2));
 
     if (brand.logo) {
       const response = await fetch(brand.logo);
@@ -45,6 +61,12 @@ export function ExportScreen() {
 
     const blob = await zip.generateAsync({ type: 'blob' });
     saveAs(blob, `atlas-bundle-v${useStore.getState().bundleVersion}.zip`);
+  };
+
+  const handleExportJson = () => {
+    const exportData = buildExportData();
+    const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: 'application/json' });
+    saveAs(blob, 'atlas-config.json');
   };
 
   return (
@@ -110,6 +132,17 @@ export function ExportScreen() {
         >
           Download atlas-bundle.zip
         </button>
+        <button
+          onClick={handleExportJson}
+          disabled={!allReady}
+          className={`px-6 py-3 rounded-xl text-sm font-semibold transition-colors ${
+            allReady
+              ? 'bg-white text-navy-700 border border-navy-300 hover:bg-navy-50'
+              : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
+          }`}
+        >
+          Export atlas-config.json
+        </button>
         {!allReady && (
           <p className="text-sm text-amber-600">Complete the checks above before exporting.</p>
         )}
@@ -122,6 +155,15 @@ export function ExportScreen() {
           <li>Each consultant runs <code className="bg-blue-100 px-1 rounded text-xs">/setup</code> in Claude Code — it reads the bundle automatically</li>
           <li>Run <code className="bg-blue-100 px-1 rounded text-xs">/doctor</code> to verify everything is configured</li>
         </ol>
+      </div>
+
+      <div className="bg-navy-50 border border-navy-200 rounded-xl p-4">
+        <h3 className="text-sm font-semibold text-navy-900 mb-2">Atlas Companion extension</h3>
+        <p className="text-sm text-navy-800 mb-2">
+          Export <code className="bg-navy-100 px-1 rounded text-xs">atlas-config.json</code> and host it
+          (e.g. on GitHub Pages) so the Atlas Companion browser extension can display your config
+          in a read-only sidebar panel. The extension polls the URL every 15 minutes.
+        </p>
       </div>
     </div>
   );
