@@ -31,7 +31,7 @@ export function GuardrailsScreen() {
         <p className="text-gray-500 mt-1">Configure the safety hooks that protect your team from accidental actions.</p>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="bg-white rounded-xl border border-gray-200 p-6">
           <div className="flex items-center gap-2 mb-1">
             <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wider">Tool Guard</h2>

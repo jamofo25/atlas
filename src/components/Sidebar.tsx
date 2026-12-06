@@ -40,22 +40,27 @@ const STATUS_DOT: Record<string, string> = {
   empty: '',
 };
 
-export function Sidebar() {
+function SidebarContent({ onNavigate }: { onNavigate?: () => void }) {
   const { currentScreen, setScreen, brand } = useStore();
   const statuses = useScreenStatus();
 
+  const navigate = (screen: Screen) => {
+    setScreen(screen);
+    onNavigate?.();
+  };
+
   return (
-    <aside className="w-64 min-h-screen bg-navy-700 text-white flex flex-col">
+    <>
       <div className="p-6 flex items-center gap-3">
         <div
-          className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-lg"
+          className="w-10 h-10 rounded-lg flex items-center justify-center text-white font-bold text-lg flex-shrink-0"
           style={{ background: brand.brandColor || '#1F3864' }}
         >
           {brand.short ? brand.short[0].toUpperCase() : 'A'}
         </div>
-        <div>
-          <div className="font-semibold text-sm leading-tight">{brand.short || 'Atlas'} Admin</div>
-          <div className="text-xs text-navy-200">{brand.company || 'Configure your plugin'}</div>
+        <div className="min-w-0">
+          <div className="font-semibold text-sm leading-tight truncate">{brand.short || 'Atlas'} Admin</div>
+          <div className="text-xs text-navy-200 truncate">{brand.company || 'Configure your plugin'}</div>
         </div>
       </div>
 
@@ -67,7 +72,7 @@ export function Sidebar() {
               {i === 1 && <div className="text-[10px] font-semibold text-navy-400 uppercase tracking-widest px-3 pt-4 pb-1">Configure</div>}
               {i === 6 && <div className="text-[10px] font-semibold text-navy-400 uppercase tracking-widest px-3 pt-4 pb-1">Deploy</div>}
               <button
-                onClick={() => setScreen(screen)}
+                onClick={() => navigate(screen)}
                 className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                   currentScreen === screen
                     ? 'bg-white/15 text-white'
@@ -91,6 +96,64 @@ export function Sidebar() {
         <div className="text-xs text-navy-200">Bundle version</div>
         <div className="text-sm font-semibold">{useStore.getState().bundleVersion}</div>
       </div>
-    </aside>
+    </>
+  );
+}
+
+export function Sidebar({ mobileOpen, onClose }: { mobileOpen: boolean; onClose: () => void }) {
+  return (
+    <>
+      {/* Desktop sidebar */}
+      <aside className="hidden md:flex w-64 min-h-screen bg-navy-700 text-white flex-col flex-shrink-0">
+        <SidebarContent />
+      </aside>
+
+      {/* Mobile overlay */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-40 md:hidden" onClick={onClose}>
+          <div className="absolute inset-0 bg-black/50" />
+          <aside
+            className="relative w-72 max-w-[80vw] h-full bg-navy-700 text-white flex flex-col overflow-y-auto"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={onClose}
+              className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-lg text-navy-200 hover:text-white hover:bg-white/10"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+            <SidebarContent onNavigate={onClose} />
+          </aside>
+        </div>
+      )}
+    </>
+  );
+}
+
+export function MobileHeader({ onMenuOpen }: { onMenuOpen: () => void }) {
+  const { brand, currentScreen } = useStore();
+
+  const screenLabel = NAV.find((n) => n.screen === currentScreen)?.label ?? 'Dashboard';
+
+  return (
+    <header className="md:hidden sticky top-0 z-30 bg-navy-700 text-white flex items-center gap-3 px-4 py-3">
+      <button
+        onClick={onMenuOpen}
+        className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/10"
+      >
+        <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" strokeWidth={2} stroke="currentColor">
+          <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+        </svg>
+      </button>
+      <div
+        className="w-7 h-7 rounded-md flex items-center justify-center text-white font-bold text-xs flex-shrink-0"
+        style={{ background: brand.brandColor || '#1F3864' }}
+      >
+        {brand.short ? brand.short[0].toUpperCase() : 'A'}
+      </div>
+      <span className="text-sm font-semibold truncate">{screenLabel}</span>
+    </header>
   );
 }

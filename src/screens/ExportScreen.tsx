@@ -120,11 +120,11 @@ export function ExportScreen() {
         </pre>
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4">
         <button
           onClick={handleExport}
           disabled={!allReady}
-          className={`px-6 py-3 rounded-xl text-sm font-semibold transition-colors ${
+          className={`px-6 py-3 rounded-xl text-sm font-semibold transition-colors text-center ${
             allReady
               ? 'bg-navy-700 text-white hover:bg-navy-800 shadow-lg shadow-navy-700/25'
               : 'bg-gray-200 text-gray-400 cursor-not-allowed'
@@ -135,7 +135,7 @@ export function ExportScreen() {
         <button
           onClick={handleExportJson}
           disabled={!allReady}
-          className={`px-6 py-3 rounded-xl text-sm font-semibold transition-colors ${
+          className={`px-6 py-3 rounded-xl text-sm font-semibold transition-colors text-center ${
             allReady
               ? 'bg-white text-navy-700 border border-navy-300 hover:bg-navy-50'
               : 'bg-gray-100 text-gray-400 cursor-not-allowed border border-gray-200'
