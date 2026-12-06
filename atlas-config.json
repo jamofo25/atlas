@@ -1,0 +1,47 @@
+{
+  "bundleVersion": "1.0.0",
+  "exportedAt": "2026-12-06T02:00:00Z",
+  "brand": {
+    "company": "Pinnacle Corp",
+    "short": "Pinnacle",
+    "prefix": "pn",
+    "org": "pinnacle-corp",
+    "color": "#1F3864"
+  },
+  "team": [
+    { "name": "James Foster", "email": "james@example.com", "role": "Lead", "clients": ["Acme Inc", "GlobalTech"] },
+    { "name": "Sarah Chen", "email": "sarah@example.com", "role": "Consultant", "clients": ["Acme Inc"] },
+    { "name": "Mike Torres", "email": "mike@example.com", "role": "Technical", "clients": ["GlobalTech"] }
+  ],
+  "templates": {
+    "sowFixedFee": "reviewed",
+    "sowTimeAndMaterials": "locked",
+    "changeOrder": "not_reviewed",
+    "onePager": "reviewed",
+    "deck": "reviewed",
+    "deploymentPackage": "not_reviewed"
+  },
+  "legalGated": ["sowFixedFee", "sowTimeAndMaterials", "changeOrder"],
+  "guardrails": {
+    "toolGuard": true,
+    "networkGuard": true,
+    "gitGuard": true,
+    "authGuard": true,
+    "workspaceGuard": true,
+    "clientGuard": true,
+    "auditLog": true,
+    "toolGuardRules": {
+      "emailSend": true,
+      "calendarWrite": false,
+      "smartsheetWrite": false,
+      "teamsPost": false,
+      "netsuiteDelete": true
+    }
+  },
+  "integrations": {
+    "smartsheet": true,
+    "microsoft365": true,
+    "readAi": false,
+    "lucid": true
+  }
+}
