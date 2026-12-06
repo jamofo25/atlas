@@ -1,0 +1,1 @@
+{"name":"atlas-kit","owner":{"name":"Your Company"},"description":"Atlas: a consulting-team assistant for NetSuite delivery work","plugins":[{"name":"atlas","source":"./plugins/atlas","description":"Meeting recaps, email drafts, one-pagers, SDDs, SOWs, estimates, RAIDE, dev launchpad and NetSuite review, from a plain workspace folder."}]}

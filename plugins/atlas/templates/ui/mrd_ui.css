@@ -1,0 +1,280 @@
+/* ==========================================================================
+   mrd-ui: Meridian NetSuite UI framework (draft v0.1)
+   Zero dependencies. System fonts. Light and dark. Prefix: mrd-
+   Sections: 1 Tokens, 2 Base, 3 Layout, 4 Surfaces, 5 Controls, 6 Data,
+             7 Feedback, 8 Overlays, 9 Motion and accessibility
+   ========================================================================== */
+
+/* 1. Tokens ---------------------------------------------------------------- */
+.mrd-app {
+  /* Meridian brand */
+  --mrd-navy: #1F3864;
+  --mrd-blue: #2E75B6;
+  --mrd-blue-press: #245f95;
+  --mrd-tint: #E8F1FA;
+
+  /* Surfaces and text (light) */
+  --mrd-bg: #F4F6F9;
+  --mrd-surface: #FFFFFF;
+  --mrd-surface-2: #F8FAFC;
+  --mrd-text: #1B1F27;
+  --mrd-muted: #667085;
+  --mrd-line: rgba(16, 24, 40, .08);
+  --mrd-glass: rgba(255, 255, 255, .72);
+  --mrd-scrim: rgba(16, 24, 40, .38);
+
+  /* Status */
+  --mrd-ok: #1E8E5A;      --mrd-ok-bg: #E6F5EE;
+  --mrd-warn: #B7791F;    --mrd-warn-bg: #FDF3E1;
+  --mrd-danger: #D14343;  --mrd-danger-bg: #FCEBEB;
+
+  /* Shape and depth */
+  --mrd-r-sm: 10px; --mrd-r-md: 14px; --mrd-r-lg: 22px; --mrd-r-pill: 999px;
+  --mrd-shadow-1: 0 1px 2px rgba(16,24,40,.05), 0 1px 3px rgba(16,24,40,.06);
+  --mrd-shadow-2: 0 4px 12px rgba(16,24,40,.07), 0 12px 32px rgba(16,24,40,.08);
+  --mrd-shadow-3: 0 24px 64px rgba(16,24,40,.22);
+
+  /* Type */
+  --mrd-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mrd-font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Motion */
+  --mrd-ease: cubic-bezier(.2, .8, .2, 1);
+  --mrd-t: 180ms;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mrd-app:not([data-theme="light"]) {
+    --mrd-blue: #5AA2E0; --mrd-blue-press: #7fb6e8; --mrd-tint: rgba(90,162,224,.14);
+    --mrd-bg: #0E1116; --mrd-surface: #171B22; --mrd-surface-2: #1D222B;
+    --mrd-text: #ECEFF4; --mrd-muted: #98A2B3; --mrd-line: rgba(255,255,255,.09);
+    --mrd-glass: rgba(23,27,34,.72); --mrd-scrim: rgba(0,0,0,.55);
+    --mrd-ok: #4CC38A; --mrd-ok-bg: rgba(76,195,138,.14);
+    --mrd-warn: #F0B454; --mrd-warn-bg: rgba(240,180,84,.14);
+    --mrd-danger: #F07878; --mrd-danger-bg: rgba(240,120,120,.14);
+    --mrd-shadow-1: 0 1px 2px rgba(0,0,0,.4);
+    --mrd-shadow-2: 0 8px 28px rgba(0,0,0,.45);
+    --mrd-shadow-3: 0 28px 72px rgba(0,0,0,.6);
+  }
+}
+.mrd-app[data-theme="dark"] {
+  --mrd-blue: #5AA2E0; --mrd-blue-press: #7fb6e8; --mrd-tint: rgba(90,162,224,.14);
+  --mrd-bg: #0E1116; --mrd-surface: #171B22; --mrd-surface-2: #1D222B;
+  --mrd-text: #ECEFF4; --mrd-muted: #98A2B3; --mrd-line: rgba(255,255,255,.09);
+  --mrd-glass: rgba(23,27,34,.72); --mrd-scrim: rgba(0,0,0,.55);
+  --mrd-ok: #4CC38A; --mrd-ok-bg: rgba(76,195,138,.14);
+  --mrd-warn: #F0B454; --mrd-warn-bg: rgba(240,180,84,.14);
+  --mrd-danger: #F07878; --mrd-danger-bg: rgba(240,120,120,.14);
+  --mrd-shadow-1: 0 1px 2px rgba(0,0,0,.4);
+  --mrd-shadow-2: 0 8px 28px rgba(0,0,0,.45);
+  --mrd-shadow-3: 0 28px 72px rgba(0,0,0,.6);
+}
+
+/* 2. Base ------------------------------------------------------------------ */
+.mrd-app, .mrd-app *, .mrd-app *::before, .mrd-app *::after { box-sizing: border-box; }
+.mrd-app {
+  font: 15px/1.5 var(--mrd-font);
+  color: var(--mrd-text);
+  background: var(--mrd-bg);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -.003em;
+  min-height: 100vh;
+}
+.mrd-app h1, .mrd-app h2, .mrd-app h3, .mrd-app p { margin: 0; }
+.mrd-h1 { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -.022em; }
+.mrd-h2 { font-size: 17px; font-weight: 650; letter-spacing: -.012em; }
+.mrd-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--mrd-blue); }
+.mrd-muted { color: var(--mrd-muted); }
+.mrd-num { font-variant-numeric: tabular-nums; }
+
+/* 3. Layout ---------------------------------------------------------------- */
+.mrd-container { max-width: 1120px; margin: 0 auto; padding: 28px 24px 64px; }
+.mrd-stack > * + * { margin-top: 20px; }
+.mrd-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.mrd-spacer { flex: 1; }
+.mrd-grid { display: grid; gap: 16px; }
+.mrd-grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+
+.mrd-topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 24px;
+  background: var(--mrd-glass);
+  -webkit-backdrop-filter: saturate(180%) blur(18px); backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--mrd-line);
+}
+.mrd-mark {
+  width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center;
+  background: linear-gradient(145deg, var(--mrd-blue), var(--mrd-navy)); color: #fff;
+  font-weight: 700; font-size: 15px; box-shadow: var(--mrd-shadow-1);
+}
+
+/* 4. Surfaces -------------------------------------------------------------- */
+.mrd-card {
+  background: var(--mrd-surface); border-radius: var(--mrd-r-lg);
+  border: 1px solid var(--mrd-line); box-shadow: var(--mrd-shadow-1);
+  padding: 20px;
+}
+.mrd-card-flush { padding: 0; overflow: hidden; }
+.mrd-card-head { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--mrd-line); }
+.mrd-stat { display: flex; flex-direction: column; gap: 6px; }
+.mrd-stat-label { font-size: 13px; color: var(--mrd-muted); font-weight: 500; }
+.mrd-stat-value { font-size: 30px; font-weight: 700; letter-spacing: -.025em; line-height: 1.1; }
+.mrd-stat-delta { font-size: 13px; font-weight: 600; }
+.mrd-stat-delta.is-up { color: var(--mrd-ok); } .mrd-stat-delta.is-down { color: var(--mrd-danger); }
+
+/* 5. Controls -------------------------------------------------------------- */
+.mrd-btn {
+  appearance: none; border: 1px solid var(--mrd-line); cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 38px; padding: 0 16px; border-radius: var(--mrd-r-pill);
+  font: 600 14px/1 var(--mrd-font); color: var(--mrd-text); background: var(--mrd-surface);
+  box-shadow: var(--mrd-shadow-1);
+  transition: transform var(--mrd-t) var(--mrd-ease), background var(--mrd-t), box-shadow var(--mrd-t);
+}
+.mrd-btn:hover { background: var(--mrd-surface-2); }
+.mrd-btn:active { transform: scale(.97); }
+.mrd-btn-primary { background: var(--mrd-blue); border-color: transparent; color: #fff; }
+.mrd-btn-primary:hover { background: var(--mrd-blue-press); }
+.mrd-btn-ghost { background: transparent; box-shadow: none; border-color: transparent; color: var(--mrd-blue); }
+.mrd-btn-danger { background: var(--mrd-danger-bg); color: var(--mrd-danger); border-color: transparent; box-shadow: none; }
+.mrd-btn[disabled] { opacity: .45; pointer-events: none; }
+.mrd-btn svg, .mrd-icon { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.mrd-input, .mrd-select {
+  height: 38px; padding: 0 14px; border-radius: var(--mrd-r-sm);
+  border: 1px solid var(--mrd-line); background: var(--mrd-surface-2); color: var(--mrd-text);
+  font: 400 14px var(--mrd-font); width: 100%;
+  transition: border-color var(--mrd-t), box-shadow var(--mrd-t), background var(--mrd-t);
+}
+.mrd-input::placeholder { color: var(--mrd-muted); }
+.mrd-input:focus, .mrd-select:focus { outline: none; background: var(--mrd-surface); border-color: var(--mrd-blue); box-shadow: 0 0 0 4px color-mix(in srgb, var(--mrd-blue) 22%, transparent); }
+.mrd-field { display: flex; flex-direction: column; gap: 6px; }
+.mrd-label { font-size: 13px; font-weight: 600; }
+.mrd-hint { font-size: 12px; color: var(--mrd-muted); }
+.mrd-search { position: relative; min-width: 240px; }
+.mrd-search .mrd-input { padding-left: 38px; border-radius: var(--mrd-r-pill); }
+.mrd-search .mrd-icon { position: absolute; left: 13px; top: 11px; color: var(--mrd-muted); }
+
+/* Segmented control */
+.mrd-seg { display: inline-flex; padding: 3px; gap: 2px; border-radius: var(--mrd-r-pill); background: color-mix(in srgb, var(--mrd-muted) 14%, transparent); }
+.mrd-seg button {
+  appearance: none; border: 0; background: transparent; cursor: pointer; color: var(--mrd-muted);
+  padding: 6px 14px; border-radius: var(--mrd-r-pill); font: 600 13px var(--mrd-font);
+  transition: background var(--mrd-t), color var(--mrd-t), box-shadow var(--mrd-t);
+}
+.mrd-seg button[aria-pressed="true"] { background: var(--mrd-surface); color: var(--mrd-text); box-shadow: var(--mrd-shadow-1); }
+
+/* 6. Data ------------------------------------------------------------------ */
+.mrd-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.mrd-table th {
+  text-align: left; font-size: 12px; font-weight: 600; color: var(--mrd-muted);
+  text-transform: uppercase; letter-spacing: .05em; padding: 12px 20px; background: var(--mrd-surface-2);
+  border-bottom: 1px solid var(--mrd-line);
+}
+.mrd-table td { padding: 14px 20px; border-bottom: 1px solid var(--mrd-line); }
+.mrd-table tbody tr { transition: background var(--mrd-t); cursor: pointer; }
+.mrd-table tbody tr:hover { background: var(--mrd-tint); }
+.mrd-table tbody tr:last-child td { border-bottom: 0; }
+.mrd-table .is-right { text-align: right; }
+.mrd-table-wrap { overflow-x: auto; }
+
+.mrd-badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: var(--mrd-r-pill); font-size: 12px; font-weight: 600; }
+.mrd-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mrd-badge-ok { color: var(--mrd-ok); background: var(--mrd-ok-bg); }
+.mrd-badge-warn { color: var(--mrd-warn); background: var(--mrd-warn-bg); }
+.mrd-badge-danger { color: var(--mrd-danger); background: var(--mrd-danger-bg); }
+.mrd-badge-info { color: var(--mrd-blue); background: var(--mrd-tint); }
+
+.mrd-progress { height: 8px; border-radius: var(--mrd-r-pill); background: color-mix(in srgb, var(--mrd-muted) 18%, transparent); overflow: hidden; }
+.mrd-progress > i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--mrd-blue), var(--mrd-navy)); transition: width 600ms var(--mrd-ease); }
+
+.mrd-empty { text-align: center; padding: 48px 24px; color: var(--mrd-muted); }
+.mrd-empty strong { display: block; color: var(--mrd-text); font-size: 16px; margin-bottom: 4px; }
+
+/* 7. Feedback -------------------------------------------------------------- */
+.mrd-skeleton { border-radius: var(--mrd-r-sm); background: linear-gradient(90deg, var(--mrd-surface-2) 25%, var(--mrd-line) 37%, var(--mrd-surface-2) 63%); background-size: 400% 100%; animation: mrd-shimmer 1.4s ease infinite; }
+@keyframes mrd-shimmer { 0% { background-position: 100% 50%; } 100% { background-position: 0 50%; } }
+
+.mrd-toasts { position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%); z-index: 10060; display: grid; gap: 10px; justify-items: center; pointer-events: none; }
+.mrd-toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 10px; padding: 12px 18px;
+  border-radius: var(--mrd-r-pill); background: var(--mrd-text); color: var(--mrd-bg);
+  font-size: 14px; font-weight: 500; box-shadow: var(--mrd-shadow-2);
+  animation: mrd-toast-in 320ms var(--mrd-ease);
+}
+@keyframes mrd-toast-in { from { opacity: 0; transform: translateY(12px) scale(.96); } }
+
+/* 7b. Meridian loader --------------------------------------------------------- */
+/* Required on every Suitelet HTML app and injected overlay that loads data.
+   Markup: templates/ui/mrd_loader.html. Helper: templates/ui/mrd_loader.js.
+   Full viewport by default. Add .is-contained inside a positioned parent
+   (for example a sheet) to cover only that parent. */
+.mrd-loader {
+  position: fixed; inset: 0; z-index: 10070; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+  background: #F7FAFC; color: var(--mrd-muted);
+  transition: opacity 200ms ease;
+}
+.mrd-loader.is-contained { position: absolute; z-index: 5; border-radius: inherit; }
+.mrd-loader.is-leaving { opacity: 0; pointer-events: none; }
+.mrd-loader[hidden] { display: none; }
+.mrd-app[data-theme="dark"] .mrd-loader { background: var(--mrd-bg); }
+@media (prefers-color-scheme: dark) { .mrd-app:not([data-theme="light"]) .mrd-loader { background: var(--mrd-bg); } }
+.mrd-loader-art { width: min(380px, 78vw); height: auto; overflow: visible; }
+.mrd-loader-word { fill: var(--mrd-text); }
+.mrd-loader-word-stroke { fill: none; stroke: var(--mrd-text); }
+.mrd-loader-track { fill: none; stroke: color-mix(in srgb, var(--mrd-text) 12%, transparent); stroke-width: 30; }
+.mrd-loader-arc { fill: none; stroke-width: 30; stroke-dasharray: 18 82; transform-origin: 383px 376px; animation: mrd-loader-dash 1.5s ease-in-out infinite; }
+.mrd-loader-spin { transform-origin: 383px 376px; animation: mrd-loader-spin 1.5s linear infinite; }
+.mrd-loader-caption { margin: 0; max-width: 80vw; text-align: center; font-size: 18px; font-weight: 600; letter-spacing: .01em; color: var(--mrd-muted); }
+@keyframes mrd-loader-spin { to { transform: rotate(360deg); } }
+/* Arc grows then shrinks while it turns (pathLength is 100) */
+@keyframes mrd-loader-dash {
+  0%   { stroke-dasharray: 14 86; stroke-dashoffset: 0; }
+  50%  { stroke-dasharray: 62 38; stroke-dashoffset: -12; }
+  100% { stroke-dasharray: 14 86; stroke-dashoffset: -98; }
+}
+@keyframes mrd-loader-pulse { 50% { opacity: .45; } }
+/* Reduced motion: no spinning, a slow fade instead (overrides the global rule in section 9) */
+@media (prefers-reduced-motion: reduce) {
+  .mrd-app .mrd-loader-spin { animation: none !important; }
+  .mrd-app .mrd-loader-arc { animation: mrd-loader-pulse 1.8s ease-in-out infinite !important; stroke-dasharray: 62 38; }
+}
+
+/* 8. Overlays (modal and side sheet) --------------------------------------- */
+/* Host wrapper for overlays injected into a native NetSuite record page */
+.mrd-app.mrd-host { background: transparent; min-height: 0; }
+.mrd-overlay {
+  position: fixed; inset: 0; z-index: 10050; display: none; align-items: center; justify-content: center; padding: 24px;
+  background: var(--mrd-scrim); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.mrd-overlay.is-open { display: flex; animation: mrd-fade 200ms ease; }
+.mrd-sheet {
+  width: min(560px, 100%); max-height: calc(100vh - 48px); overflow: auto;
+  background: var(--mrd-surface); border-radius: 26px; box-shadow: var(--mrd-shadow-3);
+  border: 1px solid var(--mrd-line);
+  animation: mrd-pop 320ms var(--mrd-ease);
+}
+.mrd-sheet-head { display: flex; align-items: flex-start; gap: 12px; padding: 24px 24px 8px; }
+.mrd-sheet-body { padding: 8px 24px 20px; display: grid; gap: 16px; }
+.mrd-sheet-foot { display: flex; justify-content: flex-end; gap: 10px; padding: 16px 24px; background: var(--mrd-surface-2); border-top: 1px solid var(--mrd-line); }
+.mrd-close { margin-left: auto; width: 30px; height: 30px; padding: 0; border-radius: 50%; }
+@keyframes mrd-fade { from { opacity: 0; } }
+@keyframes mrd-pop { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+/* Right side panel variant: add .mrd-overlay-right to the overlay */
+.mrd-overlay-right { justify-content: flex-end; align-items: stretch; padding: 12px; }
+.mrd-overlay-right .mrd-sheet { width: min(440px, 100%); max-height: none; height: 100%; animation: mrd-slide 380ms var(--mrd-ease); }
+@keyframes mrd-slide { from { transform: translateX(32px); opacity: 0; } }
+
+/* 9. Motion and accessibility --------------------------------------------- */
+.mrd-app :focus-visible { outline: 3px solid color-mix(in srgb, var(--mrd-blue) 55%, transparent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  .mrd-app *, .mrd-app *::before, .mrd-app *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+}
+@media (max-width: 640px) {
+  .mrd-container { padding: 20px 16px 48px; }
+  .mrd-h1 { font-size: 24px; }
+  .mrd-overlay { align-items: flex-end; padding: 0; }
+  .mrd-sheet { border-radius: 26px 26px 0 0; max-height: 92vh; }
+}

@@ -1,0 +1,6 @@
+# Copy to .gitignore in the SDF project
+project.json
+.DS_Store
+Thumbs.db
+node_modules/
+*.log

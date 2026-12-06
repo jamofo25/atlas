@@ -1,0 +1,20 @@
+<itemcustomfield scriptid="{{FIELD_ID}}">
+  <accesslevel>2</accesslevel>
+  <applyformatting>F</applyformatting>
+  <checkspelling>F</checkspelling>
+  <defaultchecked>F</defaultchecked>
+  <description>{{FIELD_HELP}}</description>
+  <displaytype>NORMAL</displaytype>
+  <fieldtype>{{FIELD_TYPE}}</fieldtype>
+  <help>{{FIELD_HELP}}</help>
+  <isformula>F</isformula>
+  <ismandatory>F</ismandatory>
+  <label>{{FIELD_LABEL}}</label>
+  <searchlevel>2</searchlevel>
+  <selectrecordtype>{{SELECT_RECORD_TYPE}}</selectrecordtype>
+  <showinlist>F</showinlist>
+  <storevalue>T</storevalue>
+  <subtab>ITEMMAIN</subtab>
+  <!-- DELETE: documentation-derived shape, not validated against a real export. Set each applies-to flag that matches the item types in the design to T and omit the rest. Flags: appliestogroup, appliestokit, appliestoinventory (needs INVENTORY feature), appliestoitemassembly (needs ASSEMBLIES feature), appliestononinventory, appliestoothercharge, appliestopricelist, appliestoservice, appliestospecificitems. Leave SELECT_RECORD_TYPE out entirely unless the field type is SELECT or MULTISELECT. -->
+  <appliestoinventory>T</appliestoinventory>
+</itemcustomfield>

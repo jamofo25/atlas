@@ -1,0 +1,12 @@
+{
+  "name": "meridian-docx",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Template-fill engine for Meridian branded .docx output",
+  "main": "engine.js",
+  "bin": { "meridian-docx": "cli.js" },
+  "dependencies": {
+    "@xmldom/xmldom": "^0.8.10",
+    "jszip": "^3.10.1"
+  }
+}

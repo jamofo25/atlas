@@ -1,0 +1,28 @@
+<!-- Meridian loader. Paste inside the page's .mrd-app container, as the first child, so it covers the page until data arrives.
+     Styles come from mrd_ui.css (section 7b). Helper: mrd_loader.js.
+     Edit only the caption text: say what is loading, for example "Loading reconciliation data".
+     Inside a sheet or card, add the class is-contained to the outer div and keep the parent position: relative. -->
+<div class="mrd-loader" id="mrd-loader" role="status" aria-live="polite" aria-busy="true">
+  <svg class="mrd-loader-art" viewBox="60 216 480 320" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mrd-loader-grad" gradientUnits="userSpaceOnUse" x1="250" y1="376" x2="516" y2="376">
+        <stop offset="0" stop-color="#4A7DFF"/>
+        <stop offset="1" stop-color="#4CC3E8"/>
+      </linearGradient>
+    </defs>
+    <!-- Ring: grey track plus a gradient arc that grows, shrinks and turns -->
+    <circle class="mrd-loader-track" cx="383" cy="376" r="137"/>
+    <g class="mrd-loader-spin">
+      <circle class="mrd-loader-arc" cx="383" cy="376" r="137" pathLength="100" stroke="url(#mrd-loader-grad)"/>
+    </g>
+    <!-- MERIDIAN wordmark, drawn in the recording's 3x crop space and scaled into place -->
+    <g transform="translate(60 312) scale(.3333)">
+      <path class="mrd-loader-word" d="M35 35H190V90H90V140H150V190H90V245H190V300H35Z"/>
+      <path class="mrd-loader-word" d="M238 35H440V90H366V300H312V90H238Z"/>
+      <path class="mrd-loader-word" d="M490 35H545V140H645V35H700V300H645V190H545V300H490Z"/>
+      <circle class="mrd-loader-word-stroke" cx="872" cy="168" r="107" stroke-width="55"/>
+      <path class="mrd-loader-word-stroke" stroke-width="52" d="M1215 85C1190 62 1160 58 1140 58C1095 58 1072 85 1072 112C1072 150 1110 158 1148 168C1195 180 1228 192 1228 228C1228 262 1195 278 1148 278C1110 278 1075 262 1055 236"/>
+    </g>
+  </svg>
+  <p class="mrd-loader-caption" id="mrd-loader-caption">Loading</p>
+</div>

@@ -1,0 +1,15 @@
+<customlist scriptid="{{LIST_ID}}">
+  <description>{{DESCRIPTION}}</description>
+  <isinactive>F</isinactive>
+  <ismatrixoption>F</ismatrixoption>
+  <isordered>T</isordered>
+  <name>{{LIST_NAME}}</name>
+  <customvalues>
+    <!-- DELETE: one customvalue per list value; scriptid is a bare integer string "1", "2", ...; every abbreviation must be unique within the list; references to a value use [scriptid={{LIST_ID}}.1] -->
+    <customvalue scriptid="1">
+      <abbreviation>{{ABBREV_1}}</abbreviation>
+      <isinactive>F</isinactive>
+      <value>{{VALUE_1}}</value>
+    </customvalue>
+  </customvalues>
+</customlist>

@@ -1,0 +1,18 @@
+<crmcustomfield scriptid="{{FIELD_ID}}">
+  <accesslevel>2</accesslevel>
+  <applyformatting>F</applyformatting>
+  <checkspelling>F</checkspelling>
+  <defaultchecked>F</defaultchecked>
+  <description>{{FIELD_HELP}}</description>
+  <displaytype>NORMAL</displaytype>
+  <fieldtype>{{FIELD_TYPE}}</fieldtype>
+  <help>{{FIELD_HELP}}</help>
+  <isformula>F</isformula>
+  <ismandatory>F</ismandatory>
+  <label>{{FIELD_LABEL}}</label>
+  <searchlevel>2</searchlevel>
+  <selectrecordtype>{{SELECT_RECORD_TYPE}}</selectrecordtype>
+  <storevalue>T</storevalue>
+  <!-- DELETE: documentation-derived shape, not validated against a real export. Set each applies-to flag that matches the CRM records in the design to T and omit the rest. Flags: appliestocampaign (MARKETING feature), appliestocase (SUPPORT feature), appliestoevent, appliestoissue (ISSUEDB feature), appliestophonecall, appliestoprojecttask (ADVANCEDJOBS feature), appliestotask. Leave SELECT_RECORD_TYPE out entirely unless the field type is SELECT or MULTISELECT. -->
+  <appliestotask>T</appliestotask>
+</crmcustomfield>

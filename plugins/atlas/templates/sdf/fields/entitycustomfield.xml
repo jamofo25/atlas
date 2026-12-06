@@ -1,0 +1,19 @@
+<entitycustomfield scriptid="{{FIELD_ID}}">
+  <accesslevel>2</accesslevel>
+  <applyformatting>F</applyformatting>
+  <checkspelling>F</checkspelling>
+  <defaultchecked>F</defaultchecked>
+  <description>{{FIELD_HELP}}</description>
+  <displaytype>NORMAL</displaytype>
+  <fieldtype>{{FIELD_TYPE}}</fieldtype>
+  <help>{{FIELD_HELP}}</help>
+  <isformula>F</isformula>
+  <ismandatory>F</ismandatory>
+  <label>{{FIELD_LABEL}}</label>
+  <searchlevel>2</searchlevel>
+  <selectrecordtype>{{SELECT_RECORD_TYPE}}</selectrecordtype>
+  <showinlist>F</showinlist>
+  <storevalue>T</storevalue>
+  <!-- DELETE: documentation-derived shape, not validated against a real export. Set each applies-to flag that matches the entities in the design to T and omit the rest. Flags: appliestocontact, appliestocustomer, appliestoemployee, appliestogenericrsrc, appliestogroup, appliestoothername, appliestopartner, appliestopricelist, appliestoproject, appliestoprojecttemplate, appliestostatement, appliestovendor, appliestowebsite. Leave SELECT_RECORD_TYPE out entirely unless the field type is SELECT or MULTISELECT. -->
+  <appliestocustomer>T</appliestocustomer>
+</entitycustomfield>

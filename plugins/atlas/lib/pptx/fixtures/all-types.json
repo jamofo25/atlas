@@ -1,0 +1,249 @@
+{
+  "title": "Fixture: every archetype",
+  "client": "Sample Client",
+  "author": "Atlas",
+  "speakerNotes": true,
+  "slides": [
+    {
+      "type": "cover",
+      "headline": "Bridging the gap between **people**, **process**, and **technology**.",
+      "subtitle": "Company introduction for Sample Client",
+      "notes": "Thank them for the time and set the agenda."
+    },
+    {
+      "type": "agenda",
+      "eyebrow": "Today",
+      "title": "What we will cover",
+      "items": [
+        { "title": "Who we are", "text": "A short introduction to the team and how we work." },
+        { "title": "Where NetSuite fits", "text": "The systems you keep and the ones we add." },
+        { "title": "How we get there", "text": "Sequencing, governance, and the first ninety days." },
+        { "title": "Next steps", "text": "Owners and dates for the follow-up." }
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "Introduction",
+      "title": "Who we are",
+      "lede": "ERP implementation specialists focused on intentional, **business-first deployments** for scaling organizations.",
+      "items": [
+        { "label": "Implement", "bullets": ["ERP implementations, support and optimization", "Full scale project and program management"] },
+        { "label": "Optimize", "bullets": ["Business process definition and improvement", "End user training and enablement"] },
+        { "label": "Integrate", "bullets": ["Third party integration design and development", "Custom development and automations"] },
+        { "label": "Advise", "bullets": ["ERP solution architecture", "Fractional executive services"] }
+      ]
+    },
+    {
+      "type": "cards",
+      "eyebrow": "Managed services",
+      "title": "How we support scaling organizations",
+      "lede": "Managed services that grow with the organization, from as-needed help to embedded partnership.",
+      "items": [
+        { "title": "Flex", "text": "On-demand expertise with no commitment.", "foot": { "label": "Best fit", "text": "Teams with in-house admins who need specialist depth quickly." } },
+        { "title": "Starter", "text": "A named consultant providing foundational coverage.", "foot": { "label": "Best fit", "text": "Organizations establishing a stable foundation after go-live." } },
+        { "title": "Growth", "style": "highlight", "badge": "Recommended", "text": "Adds integration monitoring, performance remediation, and advanced module expertise.", "foot": { "label": "Best fit", "text": "Expanding operations with a widening module footprint." } },
+        { "title": "Thrive", "style": "dark", "text": "Dedicated resources, release regression testing, quarterly business reviews.", "foot": { "label": "Best fit", "text": "Enterprise operations where NetSuite is mission critical." } }
+      ],
+      "band": { "equation": ["Your WMS untouched", "Accounting that ties", "Scale with confidence"] }
+    },
+    {
+      "type": "section",
+      "eyebrow": "From here on, it is about you",
+      "headline": "How Meridian solves **Sample Client's** challenges.",
+      "items": [
+        { "title": "Where NetSuite fits", "text": "The warehouse system stays. NetSuite takes the financials." },
+        { "title": "Inventory that ties to the accounting", "text": "Unit cost and margin you can trust." },
+        { "title": "How the systems connect", "text": "Integration architecture, flow by flow." }
+      ]
+    },
+    {
+      "type": "statement",
+      "eyebrow": "The point",
+      "title": "One set of numbers",
+      "body": "Operations and finance stop reconciling to each other. **Every unit carries its cost** from receipt to sale, and the ledger matches the warehouse every day.",
+      "callout": { "label": "Why it matters", "text": "Month-end close no longer depends on a spreadsheet bridge between two systems." }
+    },
+    {
+      "type": "bullets",
+      "eyebrow": "Discovery",
+      "title": "What we heard",
+      "lede": "Themes from the four discovery sessions.",
+      "bullets": [
+        "Inventory value is reconciled by hand every month",
+        { "text": "Integrations are point to point and unmonitored", "sub": ["Two marketplace connectors fail silently", "No retry or alerting"] },
+        "Reporting lives in a separate data warehouse the finance team cannot change"
+      ],
+      "aside": { "label": "Open question", "title": "Who owns item master data?", "text": "Today both teams edit items. We need one owner before design." }
+    },
+    {
+      "type": "steps",
+      "eyebrow": "Methodology",
+      "title": "Implementation methodology",
+      "lede": "Five steps, each with its own exit criteria.",
+      "items": [
+        { "title": "Initiate", "bullets": ["Weekly status and communication protocols", "Project kickoff", "Preliminary NetSuite setup"] },
+        { "title": "Analyze and design", "bullets": ["Discovery and process design", "Revalidate scope", "Requirements sign-off"] },
+        { "title": "Build and validate", "bullets": ["Configuration workshops", "Iterative configuration", "UAT preparation and execution"] },
+        { "title": "Convert and deploy", "bullets": ["Production configuration", "Regression testing", "Open transaction cutover"] },
+        { "title": "Support and optimize", "bullets": ["Post go-live stabilization", "Month-end close support", "Future phase planning"] }
+      ]
+    },
+    {
+      "type": "steps",
+      "eyebrow": "Methodology",
+      "title": "How we work",
+      "lead": { "label": "Phase zero", "title": "Assessment before commitment", "text": "Stakeholder discovery, process reviews, findings and recommendations, draft statement of work." },
+      "items": [
+        { "title": "Initiate", "text": "Kickoff, team alignment, and confirmation of scope." },
+        { "title": "Design", "text": "Requirements become a documented, approved blueprint." },
+        { "title": "Build", "text": "Configuration and integrations developed to specification." },
+        { "title": "Validate", "text": "End-to-end testing against real business scenarios." },
+        { "title": "Train and cut over", "text": "Users trained and data migrated before cutover." },
+        { "title": "Go-live and support", "text": "Production launch with hypercare." }
+      ],
+      "band": { "label": "Governance", "text": "Structured project plan and a RAIDE log with client edit access, for accountability and proactive oversight." }
+    },
+    {
+      "type": "stats",
+      "eyebrow": "Experience",
+      "title": "Proven with organizations at scale",
+      "stats": [
+        { "value": "40+", "text": "Combined years of ERP leadership experience across the team." },
+        { "value": "6", "text": "Core industries served, from distribution to life sciences." },
+        { "value": "5X", "text": "Revenue growth at clients with NetSuite at the center." }
+      ],
+      "tags": { "label": "Industries we serve", "items": ["Wholesale Distribution", "Manufacturing", "Life Sciences", "Reverse Logistics", "Professional Services", "Consumer Retail"] },
+      "footnote": "Figures as of November 2026."
+    },
+    {
+      "type": "stats",
+      "eyebrow": "Experience",
+      "title": "Where we have done this before",
+      "dark": true,
+      "stats": [
+        { "value": "40 flows", "text": "Marketplace integration flows running on NetSuite for one omni-channel client." },
+        { "value": "3PL", "text": "Inventory operations fully outsourced, with integrations for every core process." }
+      ],
+      "cards": [
+        { "label": "Reverse logistics", "text": "Device-level returns, triage, and disposition alongside proprietary warehouse systems." },
+        { "label": "Integration-heavy", "text": "Omni-channel presence with four marketplaces." },
+        { "label": "Multi-entity", "text": "Multi-subsidiary environments with intercompany and consolidated reporting." }
+      ]
+    },
+    {
+      "type": "split",
+      "eyebrow": "Architecture",
+      "title": "Where NetSuite fits",
+      "lede": "The warehouse system stays the system of record for the warehouse. NetSuite becomes the system of record for the financials.",
+      "connector": "Defined event and cost handoffs",
+      "left": [
+        { "style": "dark", "label": "Keep as-is", "title": "Warehouse system", "text": "Inbound triage, disposition, serialized inventory, outbound fulfillment." },
+        { "style": "highlight", "label": "Add", "title": "NetSuite", "text": "Ledger, AP and AR, inventory valuation, COGS, consolidated reporting." }
+      ],
+      "right": [
+        { "title": "Your WMS is the advantage", "text": "Process informs technology, not the reverse.", "titleSize": 21 },
+        { "title": "Serialization without duplication", "text": "Full serial records where you want them, metadata where you do not.", "titleSize": 21 },
+        { "title": "Scoped to what you need", "text": "No warehouse re-implementation and a shorter timeline.", "titleSize": 21 },
+        { "style": "dark", "text": "The accounting layer never becomes a dependency for the warehouse product." }
+      ]
+    },
+    {
+      "type": "architecture",
+      "eyebrow": "Integration architecture",
+      "title": "The integration picture",
+      "lede": "NetSuite owns costing, pricing, and GL impact. The WMS executes physical inventory events.",
+      "left": { "label": "System of record", "title": "NetSuite", "text": "Accounting and order management.", "foot": { "text": "Owns PO, SO, receipts, fulfillments, invoices, transfers, builds, adjustments." } },
+      "center": {
+        "title": "Integration layer: mapped, monitored, centrally managed",
+        "rows": [
+          { "name": "Master data sync", "text": "Items, locations, vendors, customers, UOM" },
+          { "name": "Procure to pay", "text": "PO out as expected receipt; receipt back" },
+          { "name": "Outbound fulfillment", "text": "Order released for pick; ship confirmation back" },
+          { "name": "Inventory transfers", "text": "Transfer order out; physical move back" },
+          { "name": "Inventory adjustments", "text": "Counts, shrink, damage with reason codes" }
+        ]
+      },
+      "right": { "label": "Execution", "title": "WMS", "text": "Physical inventory events only: receive, put away, pick, pack, ship.", "foot": { "text": "Never owns costing, pricing, or GL impact." } }
+    },
+    {
+      "type": "flow",
+      "eyebrow": "The real solve",
+      "title": "Tying inventory to the accounting",
+      "label": "Unit cost lifecycle",
+      "highlight": 3,
+      "steps": [
+        { "title": "Acquire", "text": "Purchase or trade-in captured at landed cost." },
+        { "title": "Triage", "text": "Grade and disposition posted as an event." },
+        { "title": "Uplift", "text": "Repair, parts, and labor added to cost basis." },
+        { "title": "Sell", "text": "COGS relieved at true cost per channel." },
+        { "title": "Report", "text": "Margin by grade, channel, and department." }
+      ],
+      "cards": [
+        { "label": "Balance sheet", "title": "Tied to physical inventory", "text": "Quantity and value reconcile to the GL continuously." },
+        { "label": "Profit and loss", "title": "Traceable to item and customer", "text": "Margin readable where the decision gets made." },
+        { "label": "Service lines", "title": "Reported on their own", "text": "Each line carries its own revenue, cost, and margin." }
+      ]
+    },
+    {
+      "type": "table",
+      "eyebrow": "RAIDE summary",
+      "title": "Open risks and decisions",
+      "columns": ["ID", "Item", "Owner", "Due", "Status"],
+      "widths": [1, 6, 2, 1.4, 1.4],
+      "rows": [
+        ["R-01", "Item master ownership is split between operations and finance", "Owner TBD", "11.20.2026", "Open"],
+        ["D-02", "Middleware or custom code for the marketplace connectors", "Sample Client", "11.25.2026", "Open"],
+        ["A-03", "Send current chart of accounts and subsidiary list", "Sample Client", "11.18.2026", "In progress"],
+        ["I-04", "Sandbox refresh scheduled before design workshops", "Meridian", "11.19.2026", "Closed"]
+      ]
+    },
+    {
+      "type": "chart",
+      "eyebrow": "Budget",
+      "title": "Hours by phase",
+      "chartType": "column",
+      "categories": ["Design", "Build", "Validate", "Cutover", "Support"],
+      "series": [
+        { "name": "Estimate", "values": [120, 340, 160, 80, 60] },
+        { "name": "Actual", "values": [132, 310, 40, 0, 0] }
+      ],
+      "showValues": true,
+      "aside": { "label": "Takeaway", "title": "Build is under budget", "text": "Design ran 12 hours over; build is tracking 30 hours under with two weeks left." }
+    },
+    {
+      "type": "chart",
+      "eyebrow": "Adoption",
+      "title": "Ticket mix this quarter",
+      "chartType": "donut",
+      "categories": ["How-to", "Bug", "Enhancement", "Data"],
+      "series": [{ "name": "Tickets", "values": [42, 18, 25, 15] }]
+    },
+    {
+      "type": "image",
+      "eyebrow": "Process",
+      "title": "Order to cash, future state",
+      "png": "../../docx/fixtures/standin-diagram.png",
+      "caption": "Edit in Lucid for the full-size version."
+    },
+    {
+      "type": "timeline",
+      "eyebrow": "Plan",
+      "title": "First ninety days",
+      "periods": ["Wk 1", "Wk 2", "Wk 3", "Wk 4", "Wk 5", "Wk 6", "Wk 7", "Wk 8", "Wk 9", "Wk 10", "Wk 11", "Wk 12"],
+      "today": 3.5,
+      "items": [
+        { "name": "Kickoff", "start": 1, "milestone": true },
+        { "name": "Discovery sessions", "start": 1, "end": 3, "status": "done" },
+        { "name": "Solution design", "start": 3, "end": 6, "status": "active" },
+        { "name": "Design sign-off", "start": 6, "milestone": true },
+        { "name": "Configuration", "start": 6, "end": 10, "status": "planned" },
+        { "name": "Integration build", "start": 7, "end": 11, "status": "planned" },
+        { "name": "UAT", "start": 10, "end": 12, "status": "planned" }
+      ]
+    },
+    {
+      "type": "closing",
+      "subtitle": "Meridian Consulting, headquartered in Plano, Texas"
+    }
+  ]
+}

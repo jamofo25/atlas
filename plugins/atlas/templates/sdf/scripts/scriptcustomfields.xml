@@ -1,0 +1,36 @@
+<scriptcustomfields>
+    <scriptcustomfield scriptid="{{PARAM_ID}}">
+      <accesslevel>2</accesslevel>
+      <aidescription></aidescription>
+      <applyformatting>F</applyformatting>
+      <checkspelling>F</checkspelling>
+      <defaultchecked>F</defaultchecked>
+      <defaultselection></defaultselection>
+      <defaultvalue></defaultvalue>
+      <description>{{PARAM_HELP}}</description>
+      <displayheight></displayheight>
+      <displaytype>NORMAL</displaytype>
+      <displaywidth></displaywidth>
+      <dynamicdefault></dynamicdefault>
+      <fieldtype>{{FIELD_TYPE}}</fieldtype>
+      <help>{{PARAM_HELP}}</help>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>{{PARAM_LABEL}}</label>
+      <linktext></linktext>
+      <maxlength></maxlength>
+      <maxvalue></maxvalue>
+      <minvalue></minvalue>
+      <onparentdelete>{{ON_PARENT_DELETE}}</onparentdelete>
+      <searchlevel>2</searchlevel>
+      <selectrecordtype>{{SELECT_RECORD_TYPE}}</selectrecordtype>
+      <setting></setting>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <!-- DELETE: one scriptcustomfield block per parameter. Value guide:
+      FIELD_TYPE TEXT, TEXTAREA, CLOBTEXT, INTEGER, CHECKBOX, DATE: leave ON_PARENT_DELETE and SELECT_RECORD_TYPE empty.
+      FIELD_TYPE SELECT for a saved search: SELECT_RECORD_TYPE -119, ON_PARENT_DELETE NO_ACTION. Parameter ID pattern custscript_mrd_<abbrev>_<purpose>.
+      FIELD_TYPE SELECT for a standard record: SELECT_RECORD_TYPE is the negative record ID (-10 Item, -4 Employee), ON_PARENT_DELETE SET_NULL.
+      FIELD_TYPE SELECT for a custom list or record: SELECT_RECORD_TYPE [scriptid=customlist_mrd_x], ON_PARENT_DELETE NO_ACTION.
+      API secret references are an ID string parameter named custscript_mrd_<abbrev>_secret, TEXT, never the secret itself. -->
+  </scriptcustomfields>

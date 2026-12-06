@@ -1,0 +1,309 @@
+{
+  "client": "Northwind Components",
+  "project": "NetSuite Support - 4521",
+  "customization": "Vendor Return Authorization Workflow",
+  "problem": "Warehouse staff create vendor returns by hand, and approvals are tracked in email.",
+  "solution": "A return authorization form with automated approval routing and a nightly status sync.",
+  "impact": "Fewer lost returns and faster vendor credits.",
+  "assumptions": [
+    "Northwind will provide the approver list before development starts.",
+    "Existing vendor records contain a valid email address."
+  ],
+  "currentState": [
+    "Warehouse staff email a spreadsheet to purchasing.",
+    "Purchasing keys the return into a vendor bill credit.",
+    "Approval status lives in email threads."
+  ],
+  "desiredState": [
+    "Warehouse staff submit returns from a single form.",
+    "Approvers receive a task and respond in NetSuite.",
+    "Return status is visible on the vendor record."
+  ],
+  "openQuestions": [
+    {
+      "question": "Which return reasons require a second approver?",
+      "owner": "Owner TBD"
+    },
+    {
+      "question": "Should returns above a dollar threshold route to finance?",
+      "owner": "Pat Lindqvist (Northwind)"
+    }
+  ],
+  "inScope": [
+    "Return authorization form",
+    "Approval routing",
+    "Nightly status sync"
+  ],
+  "outOfScope": [],
+  "functionalRequirements": [
+    {
+      "name": "Return Intake",
+      "requirements": [
+        "The form requires a vendor, an item, a quantity, and a return reason.",
+        "Quantity cannot exceed the quantity received on the original purchase order.",
+        "Submitting the form creates a return record in Pending Approval status."
+      ]
+    },
+    {
+      "name": "Approval Routing",
+      "requirements": [
+        "A task is created for each approver on the return record.",
+        "The return moves to Approved only when all approvers accept.",
+        "A rejection returns the record to the requester with the rejection comment."
+      ]
+    },
+    {
+      "name": "Status Sync",
+      "requirements": [
+        "A nightly job updates the vendor record with the count of open returns.",
+        "Closed returns are excluded from the open count."
+      ]
+    }
+  ],
+  "processFlow": [
+    {
+      "png": "standin-diagram.png"
+    }
+  ],
+  "technical": {
+    "title": "Return Authorization with Scripted Routing",
+    "details": "A custom record holds the return. A user event script validates quantity and creates approval tasks. A scheduled script syncs status nightly.",
+    "components": [
+      {
+        "component": "Return Authorization",
+        "type": "Custom Record",
+        "purpose": "Holds the return header and lines."
+      },
+      {
+        "component": "Return Intake Form",
+        "type": "Suitelet",
+        "purpose": "Collects return details from the warehouse."
+      },
+      {
+        "component": "Return Validation",
+        "type": "User Event",
+        "purpose": "Validates quantity and creates tasks."
+      }
+    ],
+    "keyLogic": [
+      "Quantity is compared with the purchase order received quantity at submit.",
+      "Approval tasks are created once per approver."
+    ]
+  },
+  "integrations": [
+    {
+      "system": "Vendor email",
+      "relationship": "Outbound notification",
+      "notes": "Sent from the NetSuite email template."
+    }
+  ],
+  "scripts": [
+    {
+      "name": "Return Validation",
+      "filename": "mrd_ue_return_validation.js",
+      "folder": "SuiteScripts/Northwind/UserEvents",
+      "scriptType": "User Event",
+      "scriptId": "customscript_mrd_ue_return_validation",
+      "parameters": [
+        {
+          "name": "Approver Role",
+          "type": "List/Record",
+          "value": "TBD"
+        },
+        {
+          "name": "Max Quantity Variance",
+          "type": "Integer",
+          "value": "0"
+        },
+        {
+          "name": "Notify Requester",
+          "type": "Checkbox",
+          "value": "Yes"
+        }
+      ],
+      "deployments": [
+        {
+          "appliesTo": "Purchase Order",
+          "context": "UI, CSV Import; beforeSubmit on create and edit",
+          "audience": "Purchasing, Purchasing Manager",
+          "status": "Testing",
+          "logLevel": "Debug"
+        },
+        {
+          "appliesTo": "Vendor Return Authorization",
+          "context": "UI; afterSubmit on create",
+          "audience": "All roles",
+          "status": "Released",
+          "logLevel": "Error"
+        }
+      ],
+      "fieldMappings": [
+        {
+          "function": "beforeSubmit",
+          "action": "Read",
+          "source": "purchaseorder.line.quantityreceived",
+          "target": "returnauthorization.line.custcol_mrd_xyz_recv_qty",
+          "rule": "Copy as is"
+        },
+        {
+          "function": "beforeSubmit",
+          "action": "Update",
+          "source": "salesorder.custbody_mrd_xyz_flag",
+          "target": "returnauthorization.custbody_mrd_xyz_flag",
+          "rule": "Copy; blank becomes false"
+        },
+        {
+          "function": "beforeSubmit",
+          "action": "Transform",
+          "source": "vendor.custentity_mrd_open_returns",
+          "target": "returnauthorization.custbody_mrd_open_returns",
+          "rule": "Copy current count"
+        },
+        {
+          "when": "After save",
+          "source": "returnauthorization.trandate",
+          "target": "task.duedate",
+          "rule": "Add 3 business days"
+        }
+      ],
+      "operations": {
+        "volume": "About 40 purchase orders per day; peak 150.",
+        "governance": "About 25 units per run; limit is 1,000.",
+        "errors": "Log the error and block the save with a plain message; the approval task step is retried once.",
+        "logging": "Script log at Error in production; Debug while testing.",
+        "idempotency": "Return Authorization ID plus approver internal ID.",
+        "killSwitch": "Set the deployment status to Not Scheduled."
+      },
+      "outline": [
+        {
+          "function": "beforeSubmit(context)",
+          "description": "Validates the quantity on each line.",
+          "input": "context.newRecord, the Vendor Return Authorization being saved.",
+          "steps": [
+            "Load the purchase order received quantity with the open PO lines search (script parameter; Type is Purchase Order, mainline false, internal ID is the current record; reads Line ID, Quantity, Quantity Received).",
+            "Map the line values as shown in the field mappings below.",
+            {
+              "text": "IF the return quantity is higher than the received quantity:",
+              "children": [
+                "Block the save with a plain message.",
+                "ELSE continue to the next line."
+              ]
+            },
+            "Set the open returns count on the header."
+          ],
+          "output": "None. The save is blocked or allowed."
+        },
+        {
+          "function": "afterSubmit(context)",
+          "description": "Creates approval tasks.",
+          "steps": [
+            "Read the approver list from the parameter.",
+            "Create one task per approver."
+          ],
+          "mappings": [
+            {
+              "action": "Create",
+              "source": "script parameter Approver Role",
+              "target": "task.assigned",
+              "rule": "First active employee in role"
+            }
+          ]
+        },
+        {
+          "function": "post(requestBody)",
+          "description": "RESTlet entry point that lets the Northwind portal submit a return.",
+          "input": "JSON request body with the vendor, purchase order, and lines.",
+          "steps": [
+            "Validate the vendor and purchase order IDs.",
+            "Create the Return Authorization record.",
+            "Build the response with the new record ID."
+          ],
+          "output": "JSON with the status and the new internal ID.",
+          "payload": {
+            "request": "{\n  \"vendorId\": \"1042\",\n  \"purchaseOrderId\": \"88231\",\n  \"reasonCode\": \"DAMAGED\",\n  \"lines\": [\n    { \"lineId\": 1, \"quantity\": 2 }\n  ]\n}",
+            "response": "{\n  \"success\": true,\n  \"returnAuthId\": \"5521\",\n  \"tranId\": \"RA-00077\",\n  \"errors\": []\n}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Return Status Sync",
+      "filename": "mrd_ss_return_status_sync.js",
+      "folder": "SuiteScripts/Northwind/Scheduled",
+      "scriptType": "Scheduled",
+      "scriptId": "customscript_mrd_ss_return_status_sync",
+      "parameters": [],
+      "outline": [
+        {
+          "function": "execute(context)",
+          "description": "Counts open returns per vendor and writes the count.",
+          "steps": [
+            "Search open returns grouped by vendor.",
+            "Update the vendor count field."
+          ]
+        }
+      ]
+    }
+  ],
+  "customRecords": [
+    "Return Authorization (customrecord_mrd_return_auth): one record per return with a link to the vendor and purchase order."
+  ],
+  "customFields": [
+    {
+      "record": "Return Authorization",
+      "fields": [
+        {
+          "label": "Vendor",
+          "id": "custrecord_mrd_ra_vendor",
+          "type": "List/Record",
+          "purpose": "Vendor receiving the return."
+        },
+        {
+          "label": "Reason",
+          "id": "custrecord_mrd_ra_reason",
+          "type": "List/Record",
+          "purpose": "Why the item is returned."
+        }
+      ]
+    },
+    {
+      "record": "Vendor",
+      "fields": [
+        {
+          "label": "Open Returns",
+          "id": "custentity_mrd_open_returns",
+          "type": "Integer Number",
+          "purpose": "Count of open returns."
+        }
+      ]
+    }
+  ],
+  "approvers": [
+    {
+      "name": "Alex Rivera",
+      "organization": "Meridian Consulting",
+      "role": "Technical Lead"
+    },
+    {
+      "name": "Pat Lindqvist",
+      "organization": "Northwind Components",
+      "role": "Purchasing Manager"
+    }
+  ],
+  "conditions": [
+    "Approver list is confirmed before build starts."
+  ],
+  "documentControl": [
+    {
+      "date": "10/07/2026",
+      "author": "Alex Rivera",
+      "version": "1.0",
+      "change": "Initial Draft"
+    }
+  ],
+  "lucidLinks": [
+    {
+      "url": "https://lucid.app/lucidchart/example-northwind-return"
+    }
+  ]
+}

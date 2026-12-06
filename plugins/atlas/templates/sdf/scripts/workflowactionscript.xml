@@ -1,0 +1,26 @@
+<workflowactionscript scriptid="{{SCRIPT_ID}}">
+  <description>{{DESCRIPTION}}</description>
+  <isinactive>F</isinactive>
+  <name>{{SCRIPT_NAME}}</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <notifyuser>F</notifyuser>
+  <returnrecordtype></returnrecordtype>
+  <returntype></returntype>
+  <scriptfile>[/SuiteScripts/Meridian/{{FEATURE_FOLDER}}/{{SCRIPT_FILE}}]</scriptfile>
+  <!-- DELETE: insert the scriptcustomfields fragment here when the script has parameters; remove this marker -->
+  <scriptdeployments>
+    <scriptdeployment scriptid="{{DEPLOY_ID}}">
+      <allemployees>T</allemployees>
+      <allpartners>F</allpartners>
+      <allroles>T</allroles>
+      <audslctrole></audslctrole>
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <recordtype>{{RECORD_TYPE}}</recordtype>
+      <runasrole>{{RUN_AS_ROLE}}</runasrole>
+      <status>RELEASED</status>
+    </scriptdeployment>
+  </scriptdeployments>
+</workflowactionscript>

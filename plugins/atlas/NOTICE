@@ -1,0 +1,3 @@
+Atlas is released under the MIT License (see LICENSE).
+Vendored libraries under scripts/vendor and lib/*/vendor keep their own licenses (see the LICENSE files beside them).
+The SOW and change-order templates contain sample commercial terms, not legal advice: have counsel review them before use.

@@ -1,0 +1,38 @@
+<mapreducescript scriptid="{{SCRIPT_ID}}">
+  <description>{{DESCRIPTION}}</description>
+  <isinactive>F</isinactive>
+  <name>{{SCRIPT_NAME}}</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <scriptfile>[/SuiteScripts/Meridian/{{FEATURE_FOLDER}}/{{SCRIPT_FILE}}]</scriptfile>
+  <!-- DELETE: insert the scriptcustomfields fragment here; every Map/Reduce reads its saved search from a parameter; remove this marker -->
+  <scriptdeployments>
+    <scriptdeployment scriptid="{{DEPLOY_ID}}">
+      <buffersize>1</buffersize>
+      <concurrencylimit>1</concurrencylimit>
+      <!-- DELETE: one child element per script parameter, named after the parameter ID, holding its value (for example [scriptid=customsearch_mrd_x]); leave empty when the value is set in the account -->
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <queueallstagesatonce>T</queueallstagesatonce>
+      <runasrole>{{RUN_AS_ROLE}}</runasrole>
+      <status>{{STATUS}}</status>
+      <title>{{TITLE}}</title>
+      <yieldaftermins>60</yieldaftermins>
+      <recurrence>
+        <!-- DELETE: keep exactly one of the two blocks below. Times use HH:mm:00Z, dates yyyy-MM-dd. A deployment with status NOTSCHEDULED may still carry a recurrence block -->
+        <daily>
+          <everyxdays>1</everyxdays>
+          <repeat></repeat>
+          <startdate>{{START_DATE}}</startdate>
+          <starttime>{{START_TIME}}</starttime>
+        </daily>
+        <single>
+          <repeat></repeat>
+          <startdate>{{START_DATE}}</startdate>
+          <starttime>{{START_TIME}}</starttime>
+        </single>
+      </recurrence>
+    </scriptdeployment>
+  </scriptdeployments>
+</mapreducescript>
