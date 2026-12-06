@@ -35,18 +35,26 @@ Show the user what Atlas can do, organized by what they're trying to accomplish.
 | RAIDE log | "update RAIDE for Acme" | `/atlas:raide` |
 | Client context | "what do we know about Acme" | `/atlas:client-context` |
 
-### Technical
+### Technical — Build
 | What you need | Just say | Skill |
 |---|---|---|
-| Write SuiteScript | "build a user event for order defaults" | `/atlas:generate-code` |
+| Put an agent on a build | "build me a user event for order defaults" | `/atlas:build` |
+| Interactive design + build | "forge the approval flow from the SDD" | `/atlas:forge` |
+| Deploy to NetSuite | "deploy to sandbox" | `/atlas:deploy` |
+| Write SuiteScript directly | "write a map/reduce for restock updates" | `/atlas:generate-code` |
 | SDF project scaffold | "scaffold an SDF project for Acme" | `/atlas:generate-sdf` |
-| Full Forge build | "forge the approval flow from the SDD" | `/atlas:forge` |
+
+### Technical — Operate
+| What you need | Just say | Skill |
+|---|---|---|
 | Debug an error | "debug this NetSuite error" | `/atlas:debug` |
 | SuiteQL query | "query open invoices by customer" | `/atlas:query` |
 | Code review | "review my branch" | `/atlas:review` |
 | PR review | "review PR 42" | `/atlas:pr-review` |
 | Dev ticket | "write a dev ticket for the restock script" | `/atlas:dev-ticket` |
 | Dev board triage | "triage the dev board" | `/atlas:devboard` |
+| Check script health | "how are our scripts doing in sandbox" | agent: `netsuite-ops` |
+| NetSuite admin task | "look up the field ID for X on a sales order" | agent: `netsuite-admin` |
 
 ### Management
 | What you need | Just say | Skill |
