@@ -53,7 +53,7 @@ export const useStore = create<AppState & Actions>()(
         lucid: false,
       },
       bundleVersion: 1,
-      currentScreen: 'brand',
+      currentScreen: 'dashboard',
 
       setBrand: (brand) => set((s) => ({ brand: { ...s.brand, ...brand } })),
 

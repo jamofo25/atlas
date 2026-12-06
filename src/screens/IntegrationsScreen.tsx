@@ -78,39 +78,37 @@ export function IntegrationsScreen() {
           ))}
         </IntegrationCard>
 
-        <div className="space-y-6">
-          <IntegrationCard
-            title="Microsoft 365"
-            description="Outlook email and Teams messaging"
-            enabled={integrations.microsoft365.outlook || integrations.microsoft365.teams}
-            onToggle={(v) => setIntegrations({ microsoft365: { outlook: v, teams: v } })}
-          >
-            <div className="flex items-center gap-6">
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={integrations.microsoft365.outlook} onChange={(e) => setIntegrations({ microsoft365: { ...integrations.microsoft365, outlook: e.target.checked } })} className="rounded border-gray-300" />
-                Outlook
-              </label>
-              <label className="flex items-center gap-2 text-sm">
-                <input type="checkbox" checked={integrations.microsoft365.teams} onChange={(e) => setIntegrations({ microsoft365: { ...integrations.microsoft365, teams: e.target.checked } })} className="rounded border-gray-300" />
-                Teams
-              </label>
-            </div>
-          </IntegrationCard>
+        <IntegrationCard
+          title="Microsoft 365"
+          description="Outlook email and Teams messaging"
+          enabled={integrations.microsoft365.outlook || integrations.microsoft365.teams}
+          onToggle={(v) => setIntegrations({ microsoft365: { outlook: v, teams: v } })}
+        >
+          <div className="flex items-center gap-6">
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={integrations.microsoft365.outlook} onChange={(e) => setIntegrations({ microsoft365: { ...integrations.microsoft365, outlook: e.target.checked } })} className="rounded border-gray-300" />
+              Outlook
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" checked={integrations.microsoft365.teams} onChange={(e) => setIntegrations({ microsoft365: { ...integrations.microsoft365, teams: e.target.checked } })} className="rounded border-gray-300" />
+              Teams
+            </label>
+          </div>
+        </IntegrationCard>
 
-          <IntegrationCard
-            title="Read AI"
-            description="Meeting transcription and analysis"
-            enabled={integrations.readAi}
-            onToggle={(v) => setIntegrations({ readAi: v })}
-          />
+        <IntegrationCard
+          title="Read AI"
+          description="Meeting transcription and analysis"
+          enabled={integrations.readAi}
+          onToggle={(v) => setIntegrations({ readAi: v })}
+        />
 
-          <IntegrationCard
-            title="Lucid"
-            description="Diagram and flowchart integration"
-            enabled={integrations.lucid}
-            onToggle={(v) => setIntegrations({ lucid: v })}
-          />
-        </div>
+        <IntegrationCard
+          title="Lucid"
+          description="Diagram and flowchart integration"
+          enabled={integrations.lucid}
+          onToggle={(v) => setIntegrations({ lucid: v })}
+        />
       </div>
     </div>
   );

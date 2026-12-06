@@ -25,7 +25,3 @@ body {
   min-height: 100vh;
   background: #F8F9FB;
 }
-
-@media (prefers-color-scheme: dark) {
-  body { background: #0E192D; }
-}

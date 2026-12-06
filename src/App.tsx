@@ -1,4 +1,5 @@
 import { Sidebar } from './components/Sidebar';
+import { DashboardScreen } from './screens/DashboardScreen';
 import { BrandScreen } from './screens/BrandScreen';
 import { TeamScreen } from './screens/TeamScreen';
 import { TemplatesScreen } from './screens/TemplatesScreen';
@@ -8,6 +9,7 @@ import { ExportScreen } from './screens/ExportScreen';
 import { useStore } from './store/store';
 
 const SCREENS = {
+  dashboard: DashboardScreen,
   brand: BrandScreen,
   team: TeamScreen,
   templates: TemplatesScreen,

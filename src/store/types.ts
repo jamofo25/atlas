@@ -54,4 +54,4 @@ export interface AppState {
   currentScreen: Screen;
 }
 
-export type Screen = 'brand' | 'team' | 'guardrails' | 'templates' | 'integrations' | 'export';
+export type Screen = 'dashboard' | 'brand' | 'team' | 'guardrails' | 'templates' | 'integrations' | 'export';
